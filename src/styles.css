@@ -789,3 +789,55 @@ html,body{overflow-x:clip}
 .modes.m4 button[aria-pressed="true"] .mico{opacity:1}
 .mico path.on[d$="z"]{fill:currentColor;stroke-width:1}
 @media (max-width:420px){.modes.m4{grid-template-columns:1fr 1fr}.modes.m4 button{flex-direction:row;justify-content:center;gap:8px}}
+
+/* ---------- Look: text size, list view, corners, spacing ---------- */
+html[data-fs="l"] :is(#app,#panel,#cook){zoom:1.1}
+html[data-fs="xl"] :is(#app,#panel,#cook){zoom:1.2}
+
+html[data-view="big"] .list{grid-template-columns:1fr}
+@media (min-width:640px){html[data-view="big"] .list{grid-template-columns:1fr 1fr}}
+html[data-view="big"] .list .card.rcard{aspect-ratio:16/10}
+html[data-view="big"] :is(.list,.lane) .card.rcard .t{font-size:18px}
+html[data-view="big"] :is(.list,.lane) .card.rcard .m{font-size:13.5px}
+html[data-view="big"] .lane .card.rcard{flex-basis:clamp(240px,78vw,340px);aspect-ratio:16/10}
+
+html[data-view="compact"] .list{grid-template-columns:1fr;gap:8px}
+@media (min-width:640px){html[data-view="compact"] .list{grid-template-columns:1fr 1fr}}
+html[data-view="compact"] .list .card.rcard{aspect-ratio:auto;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:8px 52px 8px 8px;background:var(--surface)}
+html[data-view="compact"] .list .card.rcard .dimg{position:relative;inset:auto;width:64px;height:64px;border-radius:12px;overflow:hidden}
+html[data-view="compact"] .list .card.rcard .ov{position:static;padding:0;background:none;color:var(--ink);gap:3px}
+html[data-view="compact"] .list .card.rcard .t{color:var(--ink);text-shadow:none;font-size:14.5px}
+html[data-view="compact"] .list .card.rcard .m{color:var(--muted);opacity:1;white-space:normal}
+html[data-view="compact"] .list .card.rcard .m b{color:var(--ink)}
+html[data-view="compact"] .list .card.rcard .fav{top:50%;right:10px;margin-top:-17px;background:var(--soft);box-shadow:none}
+html[data-view="compact"] .list .card.rcard .bdgs{display:none}
+html[data-view="compact"] .lane .card.rcard{flex-basis:clamp(112px,30vw,150px)}
+html[data-view="compact"] .lane .card.rcard .t{font-size:12.5px}
+html[data-view="compact"] .lane .card.rcard .m{font-size:11px}
+html[data-view="compact"] .lane .card.rcard .fav{width:28px;height:28px;font-size:15px;top:6px;right:6px}
+
+html[data-rad="soft"]{--radius:10px}
+html[data-rad="sharp"]{--radius:3px}
+html[data-rad="soft"] :is(.alts button,.autop,.bar,.bar i,.bdg,.best,.bkpaste textarea,.bnav a,.box,.btn,.card,.card img,.card.dish,.card.dish .dimg,.card.rcard,.chc,.chip,.ckbody .sti li,.ckprog,.ckprog i,.coach.mini,.ctmini,.custom,.daynav .iconbtn,.dimg,.dtag,.entries,.field input,.filters select,.fltbtn,.gcard,.genbox,.genic,.genrow .btn,.genrow input,.ghead .dimg,.hero .dimg.big,.hero img,.hicon,.iconbtn,.ing,.ing li .sw,.kbar,.lang,.langs button,.macros div,.mcard,.mebox,.modes button,.pick,.pill,.qty button,.qty input,.rbtn,.report,.results button,.rmain,.rtag,.search button,.search input,.seg,.seg button,.sel,.sheet .panel,.slot,.sti li,.streaks div,.stt,.sumcard,.sw button,.tab,.tablewrap,.tg,.toast,.vbadge,.water,.wdays button,details.box2,details.fl summary,details.fl summary b,details.fl[open],ul.shop){border-radius:8px !important}
+html[data-rad="sharp"] :is(.alts button,.autop,.bar,.bar i,.bdg,.best,.bkpaste textarea,.bnav a,.box,.btn,.card,.card img,.card.dish,.card.dish .dimg,.card.rcard,.chc,.chip,.ckbody .sti li,.ckprog,.ckprog i,.coach.mini,.ctmini,.custom,.daynav .iconbtn,.dimg,.dtag,.entries,.field input,.filters select,.fltbtn,.gcard,.genbox,.genic,.genrow .btn,.genrow input,.ghead .dimg,.hero .dimg.big,.hero img,.hicon,.iconbtn,.ing,.ing li .sw,.kbar,.lang,.langs button,.macros div,.mcard,.mebox,.modes button,.pick,.pill,.qty button,.qty input,.rbtn,.report,.results button,.rmain,.rtag,.search button,.search input,.seg,.seg button,.sel,.sheet .panel,.slot,.sti li,.streaks div,.stt,.sumcard,.sw button,.tab,.tablewrap,.tg,.toast,.vbadge,.water,.wdays button,details.box2,details.fl summary,details.fl summary b,details.fl[open],ul.shop){border-radius:3px !important}
+html[data-rad] .card.rcard .dimg{border-radius:0 !important}
+html[data-rad="soft"][data-view="compact"] .list .card.rcard .dimg{border-radius:6px !important}
+html[data-rad="sharp"][data-view="compact"] .list .card.rcard .dimg{border-radius:2px !important}
+
+html[data-dens="compact"] .list{gap:8px}
+html[data-dens="compact"] .lane{gap:8px}
+html[data-dens="compact"] .lsec{margin-top:12px}
+html[data-dens="compact"] :is(.sumcard,.mcard,.mebox,.gcard,.genbox){padding:12px}
+html[data-dens="compact"] :is(.water,.slot){padding:9px 12px}
+html[data-dens="compact"] :is(.ing li,.entry,ul.shop li){padding-top:7px;padding-bottom:7px}
+html[data-dens="compact"] .steps>li{margin-bottom:8px}
+html[data-dens="compact"] .modes button{padding-top:8px;padding-bottom:8px}
+
+.modes.n2{grid-template-columns:1fr 1fr}
+.modes.n4{grid-template-columns:repeat(4,1fr)}
+.modes.n4 button,.modes.n3 button{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.modes.ic button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 4px}
+.modes.ic button[aria-pressed="true"] .mico{opacity:1}
+@media (max-width:420px){.modes.n4{grid-template-columns:1fr 1fr}}
+.modes button{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.slh{flex-wrap:wrap}

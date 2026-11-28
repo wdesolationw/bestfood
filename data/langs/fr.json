@@ -367,7 +367,19 @@
     "recRest": "Reste de la recette (sauces, épices, ajustement des macros)",
     "chkUp": "Le poids augmente : {d} kg en 2 semaines. Je propose de baisser l'objectif de {x} kcal.",
     "meterT": "Compteur de calories",
-    "meter": {"ring": "Anneau", "bars": "Barres", "scale": "Échelle", "gauge": "Jauge"}
+    "meter": {"ring": "Anneau", "bars": "Barres", "scale": "Échelle", "gauge": "Jauge"},
+    "lk": {
+      "fsT": "Taille du texte",
+      "fs": {"m": "Normale", "l": "Grande", "xl": "Très grande"},
+      "viewT": "Affichage des recettes",
+      "view": {"grid": "Grille", "big": "Grand", "compact": "Liste"},
+      "cfT": "Sur la carte",
+      "cf": {"k": "Calories", "p": "Protéines", "t": "Temps", "c": "Cuisine"},
+      "radT": "Coins",
+      "rad": {"round": "Arrondis", "soft": "Doux", "sharp": "Carrés"},
+      "densT": "Densité",
+      "dens": {"normal": "Normale", "compact": "Compacte"}
+    }
   },
   "quick": ["pâtes", "riz", "poulet", "fromage blanc", "banane", "chocolat"],
   "stop": ["avec", "et", "de", "du", "des", "le", "la", "les", "au", "aux", "un", "une"],

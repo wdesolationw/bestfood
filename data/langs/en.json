@@ -362,7 +362,19 @@
     "recRest": "Rest of the recipe (sauces, spices, macro adjustment)",
     "chkUp": "Weight is going up: {d} kg in 2 weeks. I suggest lowering your target by {x} kcal.",
     "meterT": "Calorie counter",
-    "meter": {"ring": "Ring", "bars": "Bars", "scale": "Scale", "gauge": "Gauge"}
+    "meter": {"ring": "Ring", "bars": "Bars", "scale": "Scale", "gauge": "Gauge"},
+    "lk": {
+      "fsT": "Text size",
+      "fs": {"m": "Normal", "l": "Large", "xl": "Extra large"},
+      "viewT": "Recipe list view",
+      "view": {"grid": "Grid", "big": "Large", "compact": "List"},
+      "cfT": "On the card",
+      "cf": {"k": "Calories", "p": "Protein", "t": "Time", "c": "Cuisine"},
+      "radT": "Corners",
+      "rad": {"round": "Round", "soft": "Soft", "sharp": "Sharp"},
+      "densT": "Spacing",
+      "dens": {"normal": "Normal", "compact": "Compact"}
+    }
   },
   "quick": ["pasta", "rice", "chicken", "cottage cheese", "banana", "chocolate"],
   "stop": ["with", "and", "the", "a", "of", "in"],

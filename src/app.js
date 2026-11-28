@@ -40,7 +40,8 @@ function itemLine(k, g) { const T = t(); let s = `${fname(k)}`; if (FOOD[k] && (
 const catName = i => L().cats[i][0], catShort = i => L().cats[i][1], catSub = i => L().cats[i][2];
 /* ---------- theme ---------- */
 const PAL = {mint: ["#1D5A4B", "#5FC4A6"], ocean: ["#1F5FA8", "#6AA8F0"], berry: ["#A3245A", "#F07AAE"], sunset: ["#B4471A", "#FF9A5C"], lavender: ["#5B3FB0", "#A994F5"], graphite: ["#2E3338", "#D5DBE0"]};
-let look = Object.assign({mode: "auto", pal: "mint", custom: "", meter: "ring"}, load("brfy-look", {}));
+const LOOK0 = {mode: "auto", pal: "mint", custom: "", meter: "ring", fs: "m", view: "grid", cf: ["k", "p", "t"], rad: "round", dens: "normal"};
+let look = Object.assign(JSON.parse(JSON.stringify(LOOK0)), load("brfy-look", {}));
 const hex2rgb = h => { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const rgb2hex = a => "#" + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 function rgb2hsl([r, g, b]) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2;
@@ -73,6 +74,7 @@ function applyLook() {
   st.setProperty("--line", T.line); st.setProperty("--hot", T.hot); st.setProperty("--hot-soft", T.hotSoft);
   st.setProperty("--accent", acc); st.setProperty("--accent-ink", cr("#FFFFFF", acc) >= 4.5 ? "#FFFFFF" : hsl(h, 30, 8));
   st.setProperty("--soft", mix(acc, T.surface, dark ? .18 : .12)); st.colorScheme = dark ? "dark" : "light";
+  const ds = document.documentElement.dataset; ds.fs = look.fs || "m"; ds.view = look.view || "grid"; ds.rad = look.rad || "round"; ds.dens = look.dens || "normal";
 }
 function saveLook() { store.set("brfy-look", JSON.stringify(look)); applyLook(); }
 applyLook();
@@ -244,7 +246,7 @@ function dishOfDay(A) {
   const x = RX(r), m = recipeMacros(r);
   return `<section class="dotd"><div class="card rcard wide" role="link" tabindex="0" data-id="${r.id}"><div class="dimg">${recImg(r)}</div>
     <span class="dtag">${esc(T.dotd)}</span>
-    <div class="ov"><p class="t">${esc(x.title)}</p><div class="m"><b>${r0(m[0])}</b> ${esc(T.kcal)} · ${esc(T.p)} ${r.base.p == null ? "?" : r0(m[1])}${r.time < 600 ? ` · ${r.time} ${esc(T.min)}` : ""}</div></div></div></section>`;
+    <div class="ov"><p class="t">${esc(x.title)}</p>${cardMeta(r, m)}</div></div></section>`;
 }
 /* ---------- cooking mode ---------- */
 const cook = {on: false, i: 0, rid: null, timer: null, wake: null};
@@ -282,6 +284,13 @@ setInterval(() => { const tm = cook.timer; if (!tm || tm.paused) return; const l
 document.addEventListener("keydown", e => { if (!cook.on) return; if (e.key === "Escape") closeCook(); else if (e.key === "ArrowRight") $("#ckNext") && $("#ckNext").click(); else if (e.key === "ArrowLeft") $("#ckPrev") && $("#ckPrev").click(); });
 (() => { let x0 = null; document.addEventListener("touchstart", e => { if (cook.on && e.target.closest("#cook .ckbody")) x0 = e.touches[0].clientX; }, {passive: true});
   document.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) { const b = $(dx < 0 ? "#ckNext" : "#ckPrev"); b && !b.disabled && b.click(); } }, {passive: true}); })();
+// The line under a recipe card's title; which parts show is a Look setting.
+function cardMeta(r, m) {
+  const T = t(), cf = look.cf || LOOK0.cf, cu = (r.cuis || [])[0], s = [
+    cf.includes("k") && `<b>${r0(m[0])}</b> ${esc(T.kcal)}`, cf.includes("p") && `${esc(T.p)} ${r.base.p == null ? "?" : r0(m[1])}`,
+    cf.includes("t") && r.time < 600 && `${r.time} ${esc(T.min)}`, cf.includes("c") && cu && (T.cu || {})[cu] && esc(T.cu[cu])].filter(Boolean).join(" · ");
+  return s ? `<div class="m">${s}</div>` : "";
+}
 function recCard(r) {
   if (DOTD === null) { DOTD = (dotdPick(R.filter(o => !warnOf(o).length)) || {}).id || 0; }
   const T = t(), x = RX(r), m = recipeMacros(r), w = warnOf(r);
@@ -290,7 +299,7 @@ function recCard(r) {
     <div class="dimg">${recImg(r)}</div>
     <button class="fav" data-f="${r.id}" aria-pressed="${favs.has(r.id)}" aria-label="${esc(T.favaria)}">${favs.has(r.id) ? "★" : "☆"}</button>
     ${badges ? `<div class="bdgs">${badges}</div>` : ""}
-    <div class="ov">${DOTD === r.id ? `<span class="dtag in">${esc(T.dotd)}</span>` : ""}<p class="t">${esc(x.title)}</p><div class="m"><b>${r0(m[0])}</b> ${esc(T.kcal)} · ${esc(T.p)} ${r.base.p == null ? "?" : r0(m[1])}${r.time < 600 ? ` · ${r.time} ${esc(T.min)}` : ""}</div></div></div>`;
+    <div class="ov">${DOTD === r.id ? `<span class="dtag in">${esc(T.dotd)}</span>` : ""}<p class="t">${esc(x.title)}</p>${cardMeta(r, m)}</div></div>`;
 }
 const vt = {id: null}, laneX = {}; let listY = 0;
 const saveListPos = () => { listY = scrollY; document.querySelectorAll(".lane").forEach(l => laneX[l.dataset.ln] = l.scrollLeft); };
@@ -446,6 +455,13 @@ function goalBars(tot, compact) {
   }).join("") + `</div>`;
 }
 const METERS = ["ring", "bars", "scale", "gauge"];
+const viewIco = v => `<svg class="mico" viewBox="0 0 32 20" aria-hidden="true">${{
+  grid: `<rect x="5" y="2" width="10" height="7" rx="1.5"/><rect x="17" y="2" width="10" height="7" rx="1.5"/><rect x="5" y="11" width="10" height="7" rx="1.5"/><rect x="17" y="11" width="10" height="7" rx="1.5"/>`,
+  big: `<rect x="4" y="2" width="24" height="12" rx="2"/><path d="M4 18h16"/>`,
+  compact: `<rect x="4" y="2" width="5" height="5" rx="1"/><path d="M12 4.5h16"/><rect x="4" y="8" width="5" height="5" rx="1"/><path d="M12 10.5h16"/><rect x="4" y="14" width="5" height="5" rx="1"/><path d="M12 16.5h16"/>`}[v]}</svg>`;
+const radIco = v => `<svg class="mico" viewBox="0 0 32 20" aria-hidden="true"><rect x="6" y="3" width="20" height="14" rx="${{round: 7, soft: 3.5, sharp: .5}[v]}"/></svg>`;
+// Re-draw what is on screen after a card setting changes (cards show on the home list and under a recipe).
+const relook = () => { const h = location.hash; if (!h || h === "#") renderList(); else rerender(); };
 const meterIco = m => `<svg class="mico" viewBox="0 0 32 20" aria-hidden="true">${{
   ring: `<circle cx="16" cy="10" r="7.5"/><path class="on" d="M16 2.5a7.5 7.5 0 0 1 6.5 11.2"/>`,
   bars: `<rect x="3" y="7" width="26" height="6" rx="3"/><path class="on" d="M6 10h8"/><path class="on2" d="M14 10h6"/>`,
@@ -815,6 +831,10 @@ function renderSheet() {
     h += `<p class="lbl">${esc(T.palette)}</p><div class="sw">` + Object.keys(PAL).map(p => `<button data-pal="${p}" aria-pressed="${!look.custom && look.pal === p}"><i style="background:${PAL[p][dark ? 1 : 0]}"></i>${esc(T.pal[p])}</button>`).join("") + `</div>`;
     h += `<div class="custom" data-on="${!!look.custom}"><input type="color" id="cc" value="${look.custom || PAL[look.pal][0]}"><label for="cc">${esc(T.custom)}</label></div>`;
     h += `<p class="lbl">${esc(T.meterT)}</p><div class="modes m4">` + METERS.map(m => `<button data-meter="${m}" aria-pressed="${(look.meter || "ring") === m}">${meterIco(m)}<span>${esc(T.meter[m])}</span></button>`).join("") + `</div>`;
+    const opt = (key, vals, ico) => `<p class="lbl">${esc(T.lk[key + "T"])}</p><div class="modes${ico ? " ic" : ""} n${vals.length}">` + vals.map(v => `<button data-lk="${key}" data-lv="${v}" aria-pressed="${(look[key] || LOOK0[key]) === v}">${ico ? ico(v) : ""}<span>${esc(T.lk[key][v])}</span></button>`).join("") + `</div>`;
+    h += opt("fs", ["m", "l", "xl"]) + opt("view", ["grid", "big", "compact"], viewIco);
+    h += `<p class="lbl">${esc(T.lk.cfT)}</p><div class="modes n4">` + ["k", "p", "t", "c"].map(v => `<button data-cf="${v}" aria-pressed="${(look.cf || LOOK0.cf).includes(v)}">${esc(T.lk.cf[v])}</button>`).join("") + `</div>`;
+    h += opt("rad", ["round", "soft", "sharp"], radIco) + opt("dens", ["normal", "compact"]);
     h += `<div class="preview"><span class="pill">520 ${esc(T.kcal)}</span><span class="pill p">${esc(T.p)} 42</span><span class="pill o">${esc(T.plus)}</span><button class="btn main" tabindex="-1">${esc(T.withP)}</button></div>`;
     h += `<button class="linkbtn" id="lookReset">${esc(T.resetLook)}</button>`;
   } else if (sheetKind === "swap") {
@@ -1598,10 +1618,12 @@ document.addEventListener("click", e => {
   if (el.closest("#lookBtn")) { openSheet("look"); return; }
   if (el.id === "sheet" || el.closest("#sheetDone")) { closeSheet(); return; }
   const lb = el.closest("[data-lang]"); if (lb) { lang = lb.dataset.lang; store.set("brfy-lang", lang); $("#q").value = ""; state.q = ""; $("#qx").hidden = true; route(); renderSheet(); return; }
+  const lk = el.closest("[data-lk]"); if (lk) { look[lk.dataset.lk] = lk.dataset.lv; saveLook(); renderSheet(); return; }
+  const cfb = el.closest("[data-cf]"); if (cfb) { const c = cfb.dataset.cf, cur = look.cf || LOOK0.cf.slice(); look.cf = cur.includes(c) ? cur.filter(x => x !== c) : cur.concat(c); saveLook(); renderSheet(); relook(); return; }
   const mtr = el.closest("[data-meter]"); if (mtr) { look.meter = mtr.dataset.meter; saveLook(); renderSheet(); if (location.hash === "#day") renderDay(); return; }
   const md = el.closest("[data-mode]"); if (md) { look.mode = md.dataset.mode; saveLook(); renderSheet(); return; }
   const pl = el.closest("[data-pal]"); if (pl) { look.pal = pl.dataset.pal; look.custom = ""; saveLook(); renderSheet(); return; }
-  if (el.closest("#lookReset")) { look = {mode: "auto", pal: "mint", custom: "", meter: "ring"}; saveLook(); renderSheet(); return; }
+  if (el.closest("#lookReset")) { look = JSON.parse(JSON.stringify(LOOK0)); saveLook(); relook(); renderSheet(); return; }
   const al = el.closest("[data-alt]"); if (al) { const {rid, idx} = sheetCtx; (swaps[rid] = swaps[rid] || {})[idx] = al.dataset.alt; saveSwaps(); closeSheet(); renderRecipe(rid); return; }
   if (el.closest("#altReset")) { const {rid, idx} = sheetCtx; if (swaps[rid]) { delete swaps[rid][idx]; if (!Object.keys(swaps[rid]).length) delete swaps[rid]; } saveSwaps(); closeSheet(); renderRecipe(rid); return; }
   const pk = el.closest("[data-pk]"); if (pk) { sheetCtx.key = pk.dataset.pk; sheetCtx.g = +pk.dataset.pg || PORTION[pk.dataset.pk] || 100; renderSheet(); const g = $("#pg"); g && g.focus(); return; }

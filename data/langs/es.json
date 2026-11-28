@@ -367,7 +367,19 @@
     "recRest": "Resto de la receta (salsas, especias, ajuste de macros)",
     "chkUp": "El peso está subiendo: {d} kg en 2 semanas. Te sugiero bajar el objetivo {x} kcal.",
     "meterT": "Contador de calorías",
-    "meter": {"ring": "Anillo", "bars": "Barras", "scale": "Escala", "gauge": "Velocímetro"}
+    "meter": {"ring": "Anillo", "bars": "Barras", "scale": "Escala", "gauge": "Velocímetro"},
+    "lk": {
+      "fsT": "Tamaño del texto",
+      "fs": {"m": "Normal", "l": "Grande", "xl": "Muy grande"},
+      "viewT": "Vista de recetas",
+      "view": {"grid": "Cuadrícula", "big": "Grande", "compact": "Lista"},
+      "cfT": "En la tarjeta",
+      "cf": {"k": "Calorías", "p": "Proteína", "t": "Tiempo", "c": "Cocina"},
+      "radT": "Esquinas",
+      "rad": {"round": "Redondas", "soft": "Suaves", "sharp": "Rectas"},
+      "densT": "Densidad",
+      "dens": {"normal": "Normal", "compact": "Compacta"}
+    }
   },
   "quick": ["pasta", "arroz", "pollo", "requesón", "plátano", "chocolate"],
   "stop": ["con", "y", "de", "el", "la", "en", "un", "una"],
