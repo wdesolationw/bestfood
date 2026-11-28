@@ -374,7 +374,8 @@
       "rad": {"round": "Round", "soft": "Soft", "sharp": "Sharp"},
       "densT": "Spacing",
       "dens": {"normal": "Normal", "compact": "Compact"}
-    }
+    },
+    "storeT": "Dairy products by brand"
   },
   "quick": ["pasta", "rice", "chicken", "cottage cheese", "banana", "chocolate"],
   "stop": ["with", "and", "the", "a", "of", "in"],
@@ -3143,7 +3144,9 @@
     "biscuits": "Maria biscuits",
     "sundried": "Sun-dried tomatoes",
     "quesosauce": "Salsa con queso",
-    "pastasauce": "Tomato pasta sauce"
+    "pastasauce": "Tomato pasta sauce",
+    "sp_hyper_pud_van": "Protein pudding, vanilla, lactose-free",
+    "st_prostokv_tvorog01": "Soft cottage cheese 0.1%"
   },
   "gen": {
     "types": ["Salad", "Bowl", "Pasta", "Wrap", "Omelet", "Oatmeal", "Smoothie", "Plate", "Sandwich"],

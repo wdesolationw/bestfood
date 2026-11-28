@@ -379,7 +379,8 @@
       "rad": {"round": "Arrondis", "soft": "Doux", "sharp": "Carrés"},
       "densT": "Densité",
       "dens": {"normal": "Normale", "compact": "Compacte"}
-    }
+    },
+    "storeT": "Produits laitiers par marque"
   },
   "quick": ["pâtes", "riz", "poulet", "fromage blanc", "banane", "chocolat"],
   "stop": ["avec", "et", "de", "du", "des", "le", "la", "les", "au", "aux", "un", "une"],
@@ -3179,7 +3180,9 @@
     "biscuits": "Biscuits Maria",
     "sundried": "Tomates séchées",
     "quesosauce": "Sauce salsa con queso",
-    "pastasauce": "Sauce tomate pour pâtes"
+    "pastasauce": "Sauce tomate pour pâtes",
+    "sp_hyper_pud_van": "Pudding protéiné vanille, sans lactose",
+    "st_prostokv_tvorog01": "Fromage blanc 0,1 %"
   },
   "gen": {
     "types": ["Salade", "Bowl", "Pâtes", "Wrap", "Omelette", "Porridge", "Smoothie", "Assiette", "Sandwich"],

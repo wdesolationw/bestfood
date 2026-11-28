@@ -201,8 +201,10 @@ function findFood(q) {
   let br = Object.values(BRANDS).filter(v => { const m = ws.filter(w => norm(v.name + " " + v.alias).split(" ").some(a => a.startsWith(w))); m.forEach(w => bw.add(w)); return m.length; }).flatMap(v => v.items);
   const rest = ws.filter(w => !bw.has(w)); // "антре лобиани": brand + dish narrows to that dish
   if (rest.length) { const f = br.filter(k => { const n = norm(fname(k) + " " + LANGS.en.food[k]); return rest.every(w => n.includes(w)); }); if (f.length) br = f; }
-  const brandHit = new Set(br);
-  const hit = keys.filter(k => brandHit.has(k) || norm(fname(k)).includes(q) || norm(LANGS.en.food[k]).includes(q));
+  const brandHit = new Set(br), dec = x => x.replace(/(\d)\./g, "$1,"), qd = dec(q), wd = ws.map(dec);  // "0.1" finds "0,1%"
+  // whole phrase first; otherwise every word somewhere in the name, in any order ("мягкий творог", "творог 0,1")
+  const hit = keys.filter(k => { if (brandHit.has(k)) return true; const n = dec(norm(fname(k)) + " " + norm(LANGS.en.food[k] || ""));
+    return n.includes(qd) || (wd.length > 1 && wd.every(w => n.includes(w))); });
   hit.sort((a, b) => (brandHit.has(b) - brandHit.has(a)) || (norm(fname(a)).indexOf(q) - norm(fname(b)).indexOf(q)));
   return hit.slice(0, brandHit.size ? 30 : 12);
 }
@@ -879,8 +881,10 @@ function fillProd() {
     (sheetCtx.stdg && STD[sheetCtx.stdg] ? resultsHTML(STD[sheetCtx.stdg], "data-pk") : "") +
     `<p class="lbl">${esc(T.sportT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.sport).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
     (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].sport ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
-    `<p class="lbl">${esc(T.cafesT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => !v.sport).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name === "Pizza" ? T.cafesPizza || "Pizza" : v.name)}</button>`).join("") + `</div>` +
-    (sheetCtx.brand && BRANDS[sheetCtx.brand] && !BRANDS[sheetCtx.brand].sport ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
+    `<p class="lbl">${esc(T.storeT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.store).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
+    (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].store ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
+    `<p class="lbl">${esc(T.cafesT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => !v.sport && !v.store).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name === "Pizza" ? T.cafesPizza || "Pizza" : v.name)}</button>`).join("") + `</div>` +
+    (sheetCtx.brand && BRANDS[sheetCtx.brand] && !BRANDS[sheetCtx.brand].sport && !BRANDS[sheetCtx.brand].store ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
     `<p class="lbl">${esc(T.localT)}</p>` + LOCAL.map(k => `<button data-pk="${k}"><span>${esc(fname(k))}</span><small>1 ${esc(T.pcs)} ≈ ${PORTION[k]} ${esc(T.grams)} · ${r0(FOOD[k][0] * PORTION[k] / 100)} ${esc(T.kcal)}</small></button>`).join("");
 }
 function fillPick() {

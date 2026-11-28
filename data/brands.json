@@ -354,5 +354,19 @@
     "est": false,
     "sport": true,
     "items": ["sp_alpro_yog_soy"]
+  },
+  "sp_hyper": {
+    "name": "Hyper",
+    "alias": "hyper хайпер хайпэр ehrmann эрманн high protein пудинг",
+    "est": false,
+    "sport": true,
+    "items": ["sp_hyper_pud_van"]
+  },
+  "st_prostokv": {
+    "name": "Простоквашино",
+    "alias": "простоквашино prostokvashino простоквашина danone данон",
+    "est": false,
+    "store": true,
+    "items": ["st_prostokv_tvorog01"]
   }
 }

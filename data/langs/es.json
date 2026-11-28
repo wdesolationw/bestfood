@@ -379,7 +379,8 @@
       "rad": {"round": "Redondas", "soft": "Suaves", "sharp": "Rectas"},
       "densT": "Densidad",
       "dens": {"normal": "Normal", "compact": "Compacta"}
-    }
+    },
+    "storeT": "Lácteos por marca"
   },
   "quick": ["pasta", "arroz", "pollo", "requesón", "plátano", "chocolate"],
   "stop": ["con", "y", "de", "el", "la", "en", "un", "una"],
@@ -3171,7 +3172,9 @@
     "biscuits": "Galletas María",
     "sundried": "Tomates secos",
     "quesosauce": "Salsa con queso",
-    "pastasauce": "Salsa de tomate para pasta"
+    "pastasauce": "Salsa de tomate para pasta",
+    "sp_hyper_pud_van": "Pudin proteico de vainilla, sin lactosa",
+    "st_prostokv_tvorog01": "Requesón cremoso 0,1 %"
   },
   "gen": {
     "types": ["Ensalada", "Bowl", "Pasta", "Wrap", "Tortilla", "Avena", "Batido", "Plato", "Sándwich"],

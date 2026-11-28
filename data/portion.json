@@ -299,5 +299,7 @@
   "ent_espresso": 30,
   "ent_matcha": 350,
   "ent_tea": 300,
-  "ent_cookie": 40
+  "ent_cookie": 40,
+  "sp_hyper_pud_van": 200,
+  "st_prostokv_tvorog01": 120
 }

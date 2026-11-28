@@ -32,7 +32,8 @@
     "alfredo",
     "creamsoup",
     "pesto",
-    "quesosauce"
+    "quesosauce",
+    "st_prostokv_tvorog01"
   ],
   "gluten": [
     "pasta",
@@ -124,6 +125,8 @@
     "creamsoup",
     "pesto",
     "oyster",
-    "quesosauce"
+    "quesosauce",
+    "sp_hyper_pud_van",
+    "st_prostokv_tvorog01"
   ]
 }
