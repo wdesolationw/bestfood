@@ -16,7 +16,12 @@ let lang = (() => {
   return LANGS.en ? "en" : ORDER[0];
 })();
 const L = () => LANGS[lang];
-const t = () => L().ui;
+const t = () => { const u = L().ui; if (!KJ()) return u;  // energy in kJ: same texts, other unit word
+  return u._kj || (u._kj = Object.assign(Object.create(u), {kcal: u.lk.kj, g: [u.lk.kj, ...u.g.slice(1)]})); };
+// Units (Look): energy kcal/kJ and food weights g/oz. Inputs always stay in kcal and grams.
+const KJ = () => typeof look !== "undefined" && look.en === "kj", OZ = () => typeof look !== "undefined" && look.wu === "oz";
+const ek = v => KJ() ? v * 4.184 : v;
+const wv = g => OZ() ? fnum(Math.round(g / 28.35 * 10) / 10) : fnum(rg(g)), wu = () => OZ() ? t().lk.oz : t().grams;
 const BRANDS = DATA.brands || {}, BRANDOF = {}; Object.entries(BRANDS).forEach(([b, v]) => v.items.forEach(k => BRANDOF[k] = b));
 const fname = k => (BRANDOF[k] && BRANDOF[k] !== "pizza" ? BRANDS[BRANDOF[k]].name + " · " : "") + (L().food[k] || LANGS.en.food[k] || k);
 const NUMC = () => ["en", "ka"].includes(lang) ? "." : ",";
@@ -28,7 +33,7 @@ function RX(r) {
 }
 function ingTxt(r, x, i, k, byIdx) {
   const s = x.ing[i], e = byIdx[i], T = t(); if (s == null || /^<b>/.test(s)) return "";
-  if (e && (e.key !== e.key0 || e.g !== e.g0) && e.why !== "warn") return e.g > 0 ? `<b>${esc(fname(e.key))}</b>: ${fnum(rg(e.g * k))} ${esc(T.grams)}` : "";
+  if (e && (e.key !== e.key0 || e.g !== e.g0) && e.why !== "warn") return e.g > 0 ? `<b>${esc(fname(e.key))}</b>: ${wv(e.g * k)} ${esc(wu())}` : "";
   return r.gen && e ? esc(itemLine(e.key0, e.g0 * k)) : scaleText(s, k);
 }
 function stepIng(r, x, si, k, byIdx) {
@@ -36,11 +41,12 @@ function stepIng(r, x, si, k, byIdx) {
   return a.length ? `<ul class="sti">${a.map(z => `<li>${z}</li>`).join("")}</ul>` : "";
 }
 function ingCtx(r) { const byIdx = {}; effItems(r).forEach(e => byIdx[e.idx] = e); return {k: servOf(r) / r.n, byIdx}; }
-function itemLine(k, g) { const T = t(); let s = `${fname(k)}`; if (FOOD[k] && (FOOD[k][0] > 0 || g > 0) && !["spices", "khmeli"].includes(k)) s += `: ${fnum(rg(g))} ${T.grams}`; if (k === "egg" && g > 0) s += ` (${fnum(Math.max(1, Math.round(g / 55)))} ${T.pcs})`; return s; }
+function itemLine(k, g) { const T = t(); let s = `${fname(k)}`; if (FOOD[k] && (FOOD[k][0] > 0 || g > 0) && !["spices", "khmeli"].includes(k)) s += `: ${wv(g)} ${wu()}`; if (k === "egg" && g > 0) s += ` (${fnum(Math.max(1, Math.round(g / 55)))} ${T.pcs})`; return s; }
 const catName = i => L().cats[i][0], catShort = i => L().cats[i][1], catSub = i => L().cats[i][2];
 /* ---------- theme ---------- */
 const PAL = {mint: ["#1D5A4B", "#5FC4A6"], ocean: ["#1F5FA8", "#6AA8F0"], berry: ["#A3245A", "#F07AAE"], sunset: ["#B4471A", "#FF9A5C"], lavender: ["#5B3FB0", "#A994F5"], graphite: ["#2E3338", "#D5DBE0"]};
-const LOOK0 = {mode: "auto", pal: "mint", custom: "", meter: "ring", fs: "m", view: "grid", cf: ["k", "p", "t"], rad: "round", dens: "normal"};
+const LOOK0 = {mode: "auto", pal: "mint", custom: "", meter: "ring", fs: "m", view: "grid", cf: ["k", "p", "t"], rad: "round", dens: "normal",
+  start: "r", nav: ["r", "day", "mine", "me"], mc: "classic", mcc: ["#F2862E", "#8C6CEB", "#1FA2C8"], font: "base", motion: "auto", en: "kcal", wu: "g", dFrom: "21:00", dTo: "07:00"};
 let look = Object.assign(JSON.parse(JSON.stringify(LOOK0)), load("brfy-look", {}));
 const hex2rgb = h => { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const rgb2hex = a => "#" + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
@@ -51,7 +57,9 @@ function hsl(h, s, l) { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a 
 const lum = hx => { const c = hex2rgb(hx).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const mix = (a, b, p) => { const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex(x.map((v, i) => v * p + y[i] * (1 - p))); };
 const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const hm = x => { const [a, b] = String(x || "0:0").split(":").map(Number); return (a || 0) * 60 + (b || 0); };
 function isDark() {
+  if (look.mode === "sched") { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(), a = hm(look.dFrom), b = hm(look.dTo); return a <= b ? m >= a && m < b : m >= a || m < b; }
   if (look.mode !== "auto") return look.mode === "dark";
   const a = document.documentElement.getAttribute("data-theme");
   if (a === "dark") return true; if (a === "light") return false;
@@ -74,10 +82,18 @@ function applyLook() {
   st.setProperty("--line", T.line); st.setProperty("--hot", T.hot); st.setProperty("--hot-soft", T.hotSoft);
   st.setProperty("--accent", acc); st.setProperty("--accent-ink", cr("#FFFFFF", acc) >= 4.5 ? "#FFFFFF" : hsl(h, 30, 8));
   st.setProperty("--soft", mix(acc, T.surface, dark ? .18 : .12)); st.colorScheme = dark ? "dark" : "light";
-  const ds = document.documentElement.dataset; ds.fs = look.fs || "m"; ds.view = look.view || "grid"; ds.rad = look.rad || "round"; ds.dens = look.dens || "normal";
+  // macro colours: classic, colour-blind safe (Okabe–Ito), theme hues, or the user's own
+  const MC = {classic: [["#F2862E", "#8C6CEB", "#1FA2C8"], ["#FF9F55", "#A88DFF", "#4CC3E6"]], cb: [["#0072B2", "#E69F00", "#009E73"], ["#56B4E9", "#F0B840", "#3CC9A0"]]};
+  const mcs = look.mc === "custom" ? look.mcc : look.mc === "theme" ? [0, 120, 240].map(d => hsl((h + d) % 360, Math.max(45, s), dark ? 66 : 46)) : (MC[look.mc] || MC.classic)[dark ? 1 : 0];
+  ["--c-p", "--c-f", "--c-c"].forEach((v, i) => st.setProperty(v, mcs[i]));
+  const FONTS = {base: null, serif: ["Lora:wght@400;500;600;700", '"Lora","Noto Serif Georgian",Georgia,serif', "Noto+Serif+Georgian:wght@400;600;700"], round: ["Nunito:wght@400;600;700;800", '"Nunito","Noto Sans Georgian",system-ui,sans-serif', ""]};
+  const fo = FONTS[look.font]; st.setProperty("--font-body", fo ? fo[1] : '"Manrope","Noto Sans Georgian",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif');
+  if (fo && !document.getElementById("font-" + look.font)) { const l = document.createElement("link"); l.rel = "stylesheet"; l.id = "font-" + look.font; l.href = "https://fonts.googleapis.com/css2?family=" + fo[0] + (fo[2] ? "&family=" + fo[2] : "") + "&display=swap"; document.head.appendChild(l); }
+  const ds = document.documentElement.dataset; ds.motion = look.motion || "auto"; ds.fs = look.fs || "m"; ds.view = look.view || "grid"; ds.rad = look.rad || "round"; ds.dens = look.dens || "normal";
 }
 function saveLook() { store.set("brfy-look", JSON.stringify(look)); applyLook(); }
 applyLook();
+let lastDark = isDark(); setInterval(() => { if (look.mode === "sched" && isDark() !== lastDark) { lastDark = isDark(); applyLook(); } }, 60000);
 if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener("change", applyLook) : mq.addListener(applyLook)); }
 new MutationObserver(applyLook).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 
@@ -89,7 +105,7 @@ const add4 = (a, b, m = 1) => a.map((v, i) => v + (b[i] || 0) * m);
 const ratio = (a, b) => RATIO[a + ">" + b] || 1;
 const rg = g => g >= 20 ? Math.round(g / 5) * 5 : g >= 3 ? Math.round(g) : Math.round(g * 10) / 10;
 const r0 = v => Math.round(v);
-const fmtM = m => `${r0(m[0])} ${t().kcal} · ${t().p} ${r0(m[1])} · ${t().fL} ${r0(m[2])} · ${t().cL} ${r0(m[3])}`;
+const fmtM = m => `${r0(ek(m[0]))} ${t().kcal} · ${t().p} ${r0(m[1])} · ${t().fL} ${r0(m[2])} · ${t().cL} ${r0(m[3])}`;
 
 /* ---------- state ---------- */
 const state = {fopen: false, cat: -1, quick: false, cuis: null, veg: "any", base: null, kcal: "any", prot: "any", sort: "def", q: "", fav: false, protOn: {}, mode: {}, serv: {},
@@ -158,7 +174,9 @@ const hasSwaps = r => Object.keys(swaps[r.id] || {}).length > 0;
 const warnOf = r => effItems(r).filter(e => e.why === "warn").map(e => e.key).concat((r.shop || []).map(x => x[0]).filter(k => banned(k) && !OMIT.has(k)));  // shop-only extras (sauces etc.) cannot be swapped
 const autoOf = r => effItems(r).some(e => e.why === "allerg");
 const FR = {"½": ".5", "¼": ".25", "¾": ".75", "⅓": ".33", "⅔": ".67"};
-function scaleText(s, k) {
+const ozText = s => !OZ() ? s : s.replace(/(\d+(?:[.,]\d+)?)\s*(кг|kg|კგ|гр|г|g|გ)(?![\p{L}])/gu, (m, n, u) => wv(parseFloat(n.replace(",", ".")) * (/^(кг|kg|კგ)$/.test(u) ? 1000 : 1)) + " " + wu());
+function scaleText(s, k) { return ozText(scaleText0(s, k)); }
+function scaleText0(s, k) {
   if (Math.abs(k - 1) < 1e-6) return s;
   return s.replace(/\s*\([^)]*\)/g, "").replace(/(\d*)([½¼¾⅓⅔])/g, (m, a, f) => (a ? +a : 0) + +FR[f] + "")
     .replace(/\d+(?:[.,]\d+)?/g, (m, off, str) => {
@@ -205,7 +223,8 @@ function findFood(q) {
   // whole phrase first; otherwise every word somewhere in the name, in any order ("мягкий творог", "творог 0,1")
   const hit = keys.filter(k => { if (brandHit.has(k)) return true; const n = dec(norm(fname(k)) + " " + norm(LANGS.en.food[k] || ""));
     return n.includes(qd) || (wd.length > 1 && wd.every(w => n.includes(w))); });
-  hit.sort((a, b) => (brandHit.has(b) - brandHit.has(a)) || (norm(fname(a)).indexOf(q) - norm(fname(b)).indexOf(q)));
+  const at = k => { const i = norm(fname(k)).indexOf(q); return i < 0 ? 1e9 : i; };  // the product actually named in the query comes first
+  hit.sort((a, b) => (brandHit.has(b) - brandHit.has(a)) || (at(a) - at(b)));
   return hit.slice(0, brandHit.size ? 30 : 12);
 }
 let toastT = null;
@@ -230,7 +249,8 @@ function chrome(route) {
   $("#qx").setAttribute("aria-label", T.clear); $("#tabs").setAttribute("aria-label", T.cats); $("#foot").textContent = T.foot;
   $("#langCode").textContent = lang.toUpperCase(); $("#fltBtn").setAttribute("aria-label", T.fl); $("#langBtn").setAttribute("aria-label", T.langT); $("#lookBtn").setAttribute("aria-label", T.look);
   const names = {r: T.navR, day: T.navFood, mine: T.navMine, me: T.navMe};
-  document.querySelectorAll("[data-nav]").forEach(a => { a.querySelector("span").textContent = names[a.dataset.nav]; if (a.dataset.nav === route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const nord = look.nav || LOOK0.nav;
+  document.querySelectorAll("[data-nav]").forEach(a => { a.style.order = Math.max(0, nord.indexOf(a.dataset.nav)); a.querySelector("span").textContent = names[a.dataset.nav]; if (a.dataset.nav === route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 function renderTabs() {
   const T = t(), allOn = state.cat < 0 && !state.fav && !state.quick;
@@ -289,7 +309,7 @@ document.addEventListener("keydown", e => { if (!cook.on) return; if (e.key === 
 // The line under a recipe card's title; which parts show is a Look setting.
 function cardMeta(r, m) {
   const T = t(), cf = look.cf || LOOK0.cf, cu = (r.cuis || [])[0], s = [
-    cf.includes("k") && `<b>${r0(m[0])}</b> ${esc(T.kcal)}`, cf.includes("p") && `${esc(T.p)} ${r.base.p == null ? "?" : r0(m[1])}`,
+    cf.includes("k") && `<b>${r0(ek(m[0]))}</b> ${esc(T.kcal)}`, cf.includes("p") && `${esc(T.p)} ${r.base.p == null ? "?" : r0(m[1])}`,
     cf.includes("t") && r.time < 600 && `${r.time} ${esc(T.min)}`, cf.includes("c") && cu && (T.cu || {})[cu] && esc(T.cu[cu])].filter(Boolean).join(" · ");
   return s ? `<div class="m">${s}</div>` : "";
 }
@@ -352,9 +372,9 @@ function macroBlock(r) {
   const cells = [m[0], raw.p == null ? null : m[1], raw.f == null ? null : m[2], raw.c == null ? null : m[3]];
   const src = mode === "classic" ? T.calc : T[r.src];
   const kc = [cells[1] * 4, cells[2] * 9, cells[3] * 4], ok = cells.slice(1).every(c => c != null), ks = ok ? kc.reduce((a, b) => a + b, 0) : 0;
-  return `<div class="mcard"><div class="ring">${donut(ok ? kc.map((v, i) => [v, MACC[i]]) : [])}<div class="rc"><b>${r0(m[0])}</b><span>${esc(T.kcal)}</span></div></div>
+  return `<div class="mcard"><div class="ring">${donut(ok ? kc.map((v, i) => [v, MACC[i]]) : [])}<div class="rc"><b>${r0(ek(m[0]))}</b><span>${esc(T.kcal)}</span></div></div>
     <div class="mleg">${[1, 2, 3].map(i => `<div class="ml"><i style="background:${MACC[i - 1]}"></i><span>${esc(macName(i - 1))}</span><b>${cells[i] == null ? "–" : r0(cells[i]) + " " + esc(T.grams)}</b><small>${ok && ks ? Math.round(kc[i - 1] / ks * 100) + "%" : ""}</small></div>`).join("")}</div></div>
-  <p class="macnote">${esc(T.perOne)} · ${esc(T.whole)} (${k}): ${r0(m[0] * k)} ${esc(T.kcal)}. ${esc(src)}</p>`;
+  <p class="macnote">${esc(T.perOne)} · ${esc(T.whole)} (${k}): ${r0(ek(m[0] * k))} ${esc(T.kcal)}. ${esc(src)}</p>`;
 }
 function renderRecipe(id) {
   const r = R.find(x => x.id === id); if (!r) return renderList();
@@ -369,7 +389,7 @@ function renderRecipe(id) {
     <button class="rbtn" id="toShop" aria-label="${esc(T.addShop)}" title="${esc(T.addShop)}">${ico('<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>')}</button>
     <button class="rmain" id="toDay">${esc(T.addDay)}</button></div></div>
   <div class="hero"><div class="dimg big">${recImg(r)}</div><label class="phbtn" for="rphIn" title="${esc(T.myPhoto)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="vh">${esc(T.myPhoto)}</span></label><input type="file" id="rphIn" accept="image/*" hidden>${rphoto[r.id] ? `<button class="linkbtn phreset" id="rphReset">${esc(T.photoReset)}</button>` : ""}</div>
-  <div class="rstats"><div><span>${esc(T.goalK)}</span><b>${r0(mm[0])}</b></div><div><span>${esc(macName(0))}</span><b>${r.base.p == null ? "–" : r0(mm[1]) + " " + esc(T.grams)}</b></div>${r.time < 600 ? `<div><span>${esc(T.timeL)}</span><b>${r.time} ${esc(T.min)}</b></div>` : ""}<div><span>${esc(T.servings)}</span><b>${servOf(r)}</b></div></div>
+  <div class="rstats"><div><span>${esc(T.goalK)}</span><b>${r0(ek(mm[0]))}</b></div><div><span>${esc(macName(0))}</span><b>${r.base.p == null ? "–" : r0(mm[1]) + " " + esc(T.grams)}</b></div>${r.time < 600 ? `<div><span>${esc(T.timeL)}</span><b>${r.time} ${esc(T.min)}</b></div>` : ""}<div><span>${esc(T.servings)}</span><b>${servOf(r)}</b></div></div>
   <h1 class="rtitle">${esc(x.title)}</h1>
   <div class="rtags">${tags.map(([k, l]) => `<button class="rtag" data-tg="${esc(k)}">${esc(l)}</button>`).join("")}</div>`;
   h += `<div class="seg" role="group" aria-label="${esc(T.ver)}"><button data-md="fit" aria-pressed="${mode === "fit"}">${esc(T.modeFit)}</button><button data-md="classic" aria-pressed="${mode === "classic"}">${esc(T.modeClassic)}</button></div>`;
@@ -387,7 +407,7 @@ function renderRecipe(id) {
     const btn = e && (SUBS[e.key0] || []).length ? `<button class="sw" data-swap="${i}" aria-label="${esc(T.swapT)}">⇄</button>` : "";
     if (e && (e.key !== e.key0 || e.g !== e.g0) && e.why !== "warn") {
       const tag = {classic: T.modeClassic, swap: T.swapped, allerg: T.notEatT}[e.why];
-      const newTxt = e.g > 0 ? `<b>${esc(fname(e.key))}</b>: ${fnum(rg(e.g * k))} ${esc(T.grams)}` : `<b>—</b>`;
+      const newTxt = e.g > 0 ? `<b>${esc(fname(e.key))}</b>: ${wv(e.g * k)} ${esc(wu())}` : `<b>—</b>`;
       return `<li class="swp" data-i="${i}"><span><s>${r.gen ? esc(itemLine(e.key0, e.g0 * k)) : scaleText(s, k)}</s><br>→ ${newTxt} <small class="tg">${esc(tag)}</small></span>${btn}</li>`;
     }
     const txt = r.gen && e ? esc(itemLine(e.key0, e.g0 * k)) : scaleText(s, k);
@@ -448,7 +468,7 @@ const lastWeight = () => { const ks = Object.keys(weights).sort(); return ks.len
 const waterGoal = () => { const w = lastWeight(); return w ? Math.round(w * 30 / 250) * 250 : 2000; };
 function goalBars(tot, compact) {
   const T = t(), bars = [];
-  if (+goal.k > 0) bars.push([T.goalK, tot[0], +goal.k, T.kcal]);
+  if (+goal.k > 0) bars.push([T.goalK, ek(tot[0]), ek(+goal.k), T.kcal]);
   if (+goal.p > 0) bars.push([T.goalP, tot[1], +goal.p, T.grams]);
   if (!bars.length) return "";
   return `<div class="goal">` + bars.map(([n, v, g, u]) => {
@@ -461,6 +481,9 @@ const viewIco = v => `<svg class="mico" viewBox="0 0 32 20" aria-hidden="true">$
   grid: `<rect x="5" y="2" width="10" height="7" rx="1.5"/><rect x="17" y="2" width="10" height="7" rx="1.5"/><rect x="5" y="11" width="10" height="7" rx="1.5"/><rect x="17" y="11" width="10" height="7" rx="1.5"/>`,
   big: `<rect x="4" y="2" width="24" height="12" rx="2"/><path d="M4 18h16"/>`,
   compact: `<rect x="4" y="2" width="5" height="5" rx="1"/><path d="M12 4.5h16"/><rect x="4" y="8" width="5" height="5" rx="1"/><path d="M12 10.5h16"/><rect x="4" y="14" width="5" height="5" rx="1"/><path d="M12 16.5h16"/>`}[v]}</svg>`;
+const mcIco = v => { const c = {classic: LOOK0.mcc, cb: ["#0072B2", "#E69F00", "#009E73"], theme: ["var(--accent)", "var(--accent)", "var(--accent)"], custom: look.mcc || LOOK0.mcc}[v];
+  return `<span class="mcdots">${c.map((x, i) => `<i style="background:${x}${v === "theme" ? ";opacity:" + [1, .6, .3][i] : ""}"></i>`).join("")}</span>`; };
+const fontIco = v => `<b class="fico" style="font-family:${{base: "Manrope,sans-serif", serif: "Lora,Georgia,serif", round: "Nunito,sans-serif"}[v]}">Aa</b>`;
 const radIco = v => `<svg class="mico" viewBox="0 0 32 20" aria-hidden="true"><rect x="6" y="3" width="20" height="14" rx="${{round: 7, soft: 3.5, sharp: .5}[v]}"/></svg>`;
 // Re-draw what is on screen after a card setting changes (cards show on the home list and under a recipe).
 const relook = () => { const h = location.hash; if (!h || h === "#") renderList(); else rerender(); };
@@ -473,7 +496,7 @@ const meterIco = m => `<svg class="mico" viewBox="0 0 32 20" aria-hidden="true">
 const meterMax = (v, gk) => gk ? gk * 1.25 : Math.max(500, Math.ceil(v * 1.15 / 500) * 500);
 function kcalMeter(tot, gk) {
   const T = t(), st = METERS.includes(look.meter) ? look.meter : "ring", left = gk - tot[0], over = gk && left < 0;
-  const num = gk ? r0(Math.abs(left)) : r0(tot[0]), cap = esc(gk ? (over ? T.over : T.left) : T.kcal), cls = over ? "up" : "";
+  const num = gk ? r0(ek(Math.abs(left))) : r0(ek(tot[0])), cap = esc(gk ? (over ? T.over : T.left) : T.kcal), cls = over ? "up" : "";
   if (st === "ring") {
     const ring = gk ? donut([[tot[0], over ? "var(--hot)" : "var(--accent)"]], gk, "donut big") : donut([[tot[1] * 4, MACC[0]], [tot[2] * 9, MACC[1]], [tot[3] * 4, MACC[2]]], 0, "donut big");
     return `<div class="ring big">${ring}<div class="rc"><b class="${cls}">${num}</b><span>${cap}</span></div></div>`;
@@ -510,7 +533,7 @@ function daySummary(tot) {
   const rows = gk ? [[T.goal, gk], [T.eaten || LANGS.en.ui.eaten, tot[0]], [over ? T.over : T.left, Math.abs(left)]] : [[T.eaten || LANGS.en.ui.eaten, tot[0]]];
   const gm = [+goal.p || 0, +goal.f || 0, +goal.c || 0];
   return `<div class="sumcard"><div class="sumtop${st === "ring" ? "" : " col"}">${kcalMeter(tot, gk)}
-    <div class="sumrows">${rows.map(([n, v]) => `<div><span>${esc(n)}</span><b>${r0(v)} <small>${esc(T.kcal)}</small></b></div>`).join("")}</div></div>
+    <div class="sumrows">${rows.map(([n, v]) => `<div><span>${esc(n)}</span><b>${r0(ek(v))} <small>${esc(T.kcal)}</small></b></div>`).join("")}</div></div>
     <div class="mbars">${[0, 1, 2].map(i => { const v = tot[i + 1], g = gm[i], pct = g ? Math.min(100, v / g * 100) : 0;
       return `<div class="mb"><div class="mbh"><span>${esc(macName(i))}</span><b>${r0(v)}${g ? " / " + r0(g) : ""} ${esc(T.grams)}</b></div><div class="bar"><i style="width:${g ? pct : (v > 0 ? 100 : 0)}%;background:${MACC[i]}${g ? "" : ";opacity:.35"}"></i></div></div>`; }).join("")}</div></div>`;
 }
@@ -532,7 +555,7 @@ function renderDay() {
     return `<div class="entry"><div><div class="nm">${esc(entryName(e))}</div><div class="sub2">${e.t === "p" ? "" : fnum(e.n) + " " + esc(T.portions) + " · "}${esc(fmtM(m))}</div></div>${qty}</div>`;
   };
   h += SLOTS.map(sl => { const it = list.map((e, i) => [e, i]).filter(([e]) => entrySlot(e) === sl), kc = it.reduce((a, [e]) => a + entryMacros(e)[0], 0);
-    return `<section class="meal"><div class="mhd"><b>${esc(T.slot[sl])}</b><span>${it.length ? r0(kc) + " " + esc(T.kcal) : ""}</span><button class="rbtn madd" data-addm="${sl}" aria-label="${esc(T.addProd)} · ${esc(T.slot[sl])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>${it.length ? `<div class="entries">${it.map(([e, i]) => row(e, i)).join("")}</div>` : ""}</section>`; }).join("");
+    return `<section class="meal"><div class="mhd"><b>${esc(T.slot[sl])}</b><span>${it.length ? r0(ek(kc)) + " " + esc(T.kcal) : ""}</span><button class="rbtn madd" data-addm="${sl}" aria-label="${esc(T.addProd)} · ${esc(T.slot[sl])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>${it.length ? `<div class="entries">${it.map(([e, i]) => row(e, i)).join("")}</div>` : ""}</section>`; }).join("");
   if (!list.length) h += `<p class="hint">${esc(T.emptyDay)}</p>`;
   h += `<p class="note2">${esc(T.storageNote)}</p>`;
   $("#app").innerHTML = h;
@@ -581,7 +604,7 @@ function renderPlan(showPresets) {
   h += `<section class="autop"><div><b>${esc(T.autoPlan)}</b><p>${esc(T.autoPlanD)}</p></div><button class="btn main" id="autoPlan">${esc(state.presetArm === "auto" ? T.sureAgain : T.autoPlan)}</button></section>`;
   h += `<div class="wdays">` + [0, 1, 2, 3, 4, 5, 6].map(i => { const k = r0(dayTotal(i)[0]); return `<button data-pd="${i}" aria-pressed="${i === di}"><b>${esc(wdName(i))}</b><small>${k || "–"}</small></button>`; }).join("") + `</div>`;
   const tot = dayTotal(di);
-  h += `<div class="macros">${tot.map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${r0(v)}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>` + goalBars(tot);
+  h += `<div class="macros">${tot.map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${r0(i ? v : ek(v))}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>` + goalBars(tot);
   h += SLOTS.map(sl => `<div class="slot"><div class="slh"><b>${esc(T.slot[sl])}</b><button class="btn" data-padd="${sl}">+ ${esc(T.addBtn)}</button></div>` +
     (day[sl].length ? day[sl].map((e, j) => { const m = planEntryMac(e);
       return `<div class="entry"><div><div class="nm"><a href="${e.t === "r" ? "#recipe-" + e.id : "#dish-" + e.id}">${esc(planName(e))}</a></div><div class="sub2">${fnum(e.n)} ${esc(T.portions)} · ${esc(fmtM(m))}</div></div>
@@ -607,7 +630,7 @@ function shopFromPlan() {
   saveShop();
 }
 const SHOPORDER = ["meat", "dairy", "veg", "fruit", "grain", "other"];
-const gfmt = g => g >= 1000 ? fnum(Math.round(g / 100) / 10) + " " + t().kg : fnum(rg(g)) + " " + t().grams;
+const gfmt = g => OZ() ? wv(g) + " " + wu() : g >= 1000 ? fnum(Math.round(g / 100) / 10) + " " + t().kg : fnum(rg(g)) + " " + t().grams;
 const samt = (k, g) => gfmt(g) + (k === "egg" ? ` (${fnum(Math.max(1, Math.round(g / 55)))} ${t().pcs})` : "");
 function shopText() { const T = t(); return SHOPORDER.map(c => { const ks = Object.keys(shop.items).filter(k => SHOPCAT[k] === c); return ks.length ? `${T.shopCat[c]}:\n` + ks.map(k => `- ${fname(k)}: ${samt(k, shop.items[k])}`).join("\n") : ""; }).filter(Boolean).join("\n\n"); }
 function renderShop() {
@@ -639,7 +662,7 @@ function coachReport() {
   if (+goal.k > 0) L.push(T.rpNorm.replace("{k}", r0(+goal.k)).replace("{p}", r0(+goal.p || 0)));
   L.push("");
   ds.forEach(d => { const tt = dayTot(d), w = water[d] || 0, wd = (new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)).getDay() + 6) % 7;
-    L.push(`${wdName(wd)} ${dm(d)}: ` + (logged(d) ? `${r0(tt[0])} ${T.kcal} · ${T.p} ${r0(tt[1])} · ${T.fL} ${r0(tt[2])} · ${T.cL} ${r0(tt[3])}` : T.rpEmpty) + (w ? ` · ${T.rpWater} ${fnum(w / 1000)} ${T.liters}` : "")); });
+    L.push(`${wdName(wd)} ${dm(d)}: ` + (logged(d) ? `${r0(ek(tt[0]))} ${T.kcal} · ${T.p} ${r0(tt[1])} · ${T.fL} ${r0(tt[2])} · ${T.cL} ${r0(tt[3])}` : T.rpEmpty) + (w ? ` · ${T.rpWater} ${fnum(w / 1000)} ${T.liters}` : "")); });
   const lg = ds.filter(logged), av = i => lg.length ? r0(lg.reduce((a, d) => a + dayTot(d)[i], 0) / lg.length) : 0;
   L.push(""); if (lg.length) L.push(T.rpAvg.replace("{k}", av(0)).replace("{p}", av(1)));
   L.push(T.rpDays.replace("{n}", lg.length));
@@ -703,7 +726,7 @@ function renderStats() {
   h += `<div class="streaks"><div><b>${streak(logged)}</b><span>${esc(T.streakLog)}</span></div><div><b>${streak(onTarget)}</b><span>${esc(T.streakNorm)}</span></div></div>`;
   h += `<div class="seg" role="group"><button data-sn="7" aria-pressed="${n === 7}">${esc(T.days7)}</button><button data-sn="30" aria-pressed="${n === 30}">${esc(T.days30)}</button></div>`;
   h += `<div class="mebox schartbox">${barChart(n)}</div>`;
-  h += `<div class="rstats sx"><div><span>${esc(T.avgK)}</span><b>${avg(0)}</b></div><div><span>${esc(T.avgP)}</span><b>${avg(1)} ${esc(T.grams)}</b></div><div><span>${esc(T.daysLogged)}</span><b>${ds.length}/${n}</b></div></div>`;
+  h += `<div class="rstats sx"><div><span>${esc(T.avgK)}</span><b>${ds.length ? r0(ek(avg(0))) : "–"}</b></div><div><span>${esc(T.avgP)}</span><b>${avg(1)} ${esc(T.grams)}</b></div><div><span>${esc(T.daysLogged)}</span><b>${ds.length}/${n}</b></div></div>`;
   const c = checkIn();
   h += `<section class="mebox chk${c.warn ? " warn" : ""}"><h2>${esc(T.checkT)}</h2><p>${esc(c.msg)}</p>${c.x ? `<button class="btn main" id="chkApply" data-k="${c.k}">${esc(T.chkApply.replace("{k}", c.k))}</button>` : ""}</section>`;
   const ks = Object.keys(weights).sort(); if (ks.length >= 2) h += `<section class="mebox"><h2>${esc(T.weightT)}</h2>${weightChart()}</section>`;
@@ -724,7 +747,7 @@ function weightChart() {
 function coachMini() { const T = t(); return `<div class="coach mini"><div><b>${esc(T.coachQ)}</b><p class="subtle" style="margin:2px 0 0">${esc(T.coachQd)}</p></div><a class="btn main" href="#me-coach">${esc(T.wantProg)}</a></div>`; }
 function normOut() {
   const T = t(), n = calcNorm(); let h = "";
-  if (n) h += `<div class="macros" style="margin-top:12px">${[n.k, n.p, n.f, n.c].map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${v}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>
+  if (n) h += `<div class="macros" style="margin-top:12px">${[n.k, n.p, n.f, n.c].map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${i ? v : r0(ek(v))}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>
     <p class="macnote">${esc(T.normNote.replace("{t}", n.tdee))}${n.floor ? " " + esc(T.normFloor) : ""}</p><button class="btn main" id="setGoal" style="margin-top:8px">${esc(T.setGoal)}</button>`;
   else h += `<p class="subtle">${esc(T.normFill)}</p>`;
   return h;
@@ -732,7 +755,7 @@ function normOut() {
 function renderMe(focus) {
   const T = t(), n = calcNorm(), gk = +goal.k || 0, lw = lastWeight();
   let h = `<section class="mehead"><div class="ava"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg></div>
-    <div class="mhs"><div><b>${gk ? r0(gk) : "–"}</b><span>${esc(T.goalK)}</span></div><div><b>${+goal.p ? r0(+goal.p) : "–"}</b><span>${esc(macName(0))}, ${esc(T.grams)}</span></div><div><b>${lw ? fnum(lw) : "–"}</b><span>${esc(T.weightT)}, ${esc(T.kg)}</span></div></div></section>`;
+    <div class="mhs"><div><b>${gk ? r0(ek(gk)) : "–"}</b><span>${esc(T.goalK)}</span></div><div><b>${+goal.p ? r0(+goal.p) : "–"}</b><span>${esc(macName(0))}, ${esc(T.grams)}</span></div><div><b>${lw ? fnum(lw) : "–"}</b><span>${esc(T.weightT)}, ${esc(T.kg)}</span></div></div></section>`;
   h += `<section class="mebox"><h2>${esc(T.normT)}</h2><p class="hint">${esc(T.normD)}</p>
     <div class="modes" style="grid-template-columns:1fr 1fr"><button data-sex="f" aria-pressed="${prof.sex === "f"}">${esc(T.female)}</button><button data-sex="m" aria-pressed="${prof.sex === "m"}">${esc(T.male)}</button></div>
     <div class="grid4" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><label class="field">${esc(T.age)}<input id="pa" type="number" inputmode="numeric" value="${esc(prof.age)}"></label><label class="field">${esc(T.height)}<input id="ph" type="number" inputmode="numeric" value="${esc(prof.h)}"></label><label class="field">${esc(T.weight)}<input id="pw" type="number" inputmode="decimal" value="${esc(prof.w)}"></label></div>
@@ -796,7 +819,7 @@ function renderBuilder() {
   h += `<details class="box2"><summary>${esc(T.customProd)}</summary><div style="display:grid;gap:8px;margin-top:8px">
     <label class="field">${esc(T.name)}<input id="cpn"></label>
     <p class="subtle" style="margin:0">${esc(T.per100)}</p>
-    <div class="grid4"><label class="field">${esc(T.kcal)}<input id="cpk" type="number" inputmode="decimal" min="0"></label><label class="field">${esc(T.p)}<input id="cpp" type="number" inputmode="decimal" min="0"></label><label class="field">${esc(T.fL)}<input id="cpf" type="number" inputmode="decimal" min="0"></label><label class="field">${esc(T.cL)}<input id="cpc" type="number" inputmode="decimal" min="0"></label></div>
+    <div class="grid4"><label class="field">${esc(L().ui.kcal)}<input id="cpk" type="number" inputmode="decimal" min="0"></label><label class="field">${esc(T.p)}<input id="cpp" type="number" inputmode="decimal" min="0"></label><label class="field">${esc(T.fL)}<input id="cpf" type="number" inputmode="decimal" min="0"></label><label class="field">${esc(T.cL)}<input id="cpc" type="number" inputmode="decimal" min="0"></label></div>
     <div class="grid2"><label class="field">${esc(T.grams)}<input id="cpg" type="number" inputmode="decimal" min="0" value="100"></label><button class="btn main" id="cpAdd" style="align-self:end;height:42px">${esc(T.addBtn)}</button></div></div></details>`;
   h += `<div id="dtot"></div>`;
   h += `<div class="row2"><button class="btn main" id="dSave">${esc(T.save)}</button>${draft.id ? `<button class="btn danger" id="dDel">${esc(state.delArm ? T.delConfirm : T.del)}</button>` : ""}</div>`;
@@ -807,7 +830,7 @@ function renderBuilder() {
 function updateTotals() {
   const T = t(); if (!draft || !$("#dtot")) return;
   const tot = dishTotal(draft), per = tot.map(v => v / (draft.serv || 1));
-  $("#dtot").innerHTML = `<p class="lbl">${esc(T.oneServ)}</p><div class="macros">${per.map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${r0(v)}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>
+  $("#dtot").innerHTML = `<p class="lbl">${esc(T.oneServ)}</p><div class="macros">${per.map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${r0(i ? v : ek(v))}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>
     <p class="macnote">${esc(T.whole)}: ${esc(fmtM(tot))}</p>`;
   draft.items.forEach((it, i) => { const el = $("#di" + i); if (el) el.textContent = fmtM(itemMac(it)); });
   const pv = $("#dimgPrev"); if (pv && !draft.photo) pv.innerHTML = dishImg(draft);
@@ -828,7 +851,8 @@ function renderSheet() {
   if (sheetKind === "lang") {
     h += `<div class="langs">` + ORDER.map(c => `<button data-lang="${c}" aria-pressed="${c === lang}" lang="${c}"><b>${esc(LANGS[c].native)}</b><small>${esc(LANGS[c].name)}</small></button>`).join("") + `</div>`;
   } else if (sheetKind === "look") {
-    h += `<p class="lbl">${esc(T.mode)}</p><div class="modes">` + ["auto", "light", "dark"].map(m => `<button data-mode="${m}" aria-pressed="${look.mode === m}">${esc(T[m])}</button>`).join("") + `</div>`;
+    h += `<p class="lbl">${esc(T.mode)}</p><div class="modes n4">` + ["auto", "light", "dark", "sched"].map(m => `<button data-mode="${m}" aria-pressed="${look.mode === m}">${esc(T[m] || T.lk[m])}</button>`).join("") + `</div>`;
+    if (look.mode === "sched") h += `<div class="sched"><label>${esc(T.lk.dFrom)}<input type="time" id="dFrom" value="${esc(look.dFrom || LOOK0.dFrom)}"></label><label>${esc(T.lk.dTo)}<input type="time" id="dTo" value="${esc(look.dTo || LOOK0.dTo)}"></label></div>`;
     const dark = isDark();
     h += `<p class="lbl">${esc(T.palette)}</p><div class="sw">` + Object.keys(PAL).map(p => `<button data-pal="${p}" aria-pressed="${!look.custom && look.pal === p}"><i style="background:${PAL[p][dark ? 1 : 0]}"></i>${esc(T.pal[p])}</button>`).join("") + `</div>`;
     h += `<div class="custom" data-on="${!!look.custom}"><input type="color" id="cc" value="${look.custom || PAL[look.pal][0]}"><label for="cc">${esc(T.custom)}</label></div>`;
@@ -837,18 +861,24 @@ function renderSheet() {
     h += opt("fs", ["m", "l", "xl"]) + opt("view", ["grid", "big", "compact"], viewIco);
     h += `<p class="lbl">${esc(T.lk.cfT)}</p><div class="modes n4">` + ["k", "p", "t", "c"].map(v => `<button data-cf="${v}" aria-pressed="${(look.cf || LOOK0.cf).includes(v)}">${esc(T.lk.cf[v])}</button>`).join("") + `</div>`;
     h += opt("rad", ["round", "soft", "sharp"], radIco) + opt("dens", ["normal", "compact"]);
-    h += `<div class="preview"><span class="pill">520 ${esc(T.kcal)}</span><span class="pill p">${esc(T.p)} 42</span><span class="pill o">${esc(T.plus)}</span><button class="btn main" tabindex="-1">${esc(T.withP)}</button></div>`;
+    h += opt("mc", ["classic", "cb", "theme", "custom"], mcIco);
+    if (look.mc === "custom") h += `<div class="mcc">` + [0, 1, 2].map(i => `<label class="custom" data-on="true"><input type="color" data-mcc="${i}" value="${esc((look.mcc || LOOK0.mcc)[i])}"><span>${esc(macName(i))}</span></label>`).join("") + `</div>`;
+    h += opt("font", ["base", "serif", "round"], fontIco) + opt("motion", ["auto", "less", "off"]) + opt("en", ["kcal", "kj"]) + opt("wu", ["g", "oz"]);
+    const nn = {r: T.navR, day: T.navFood, mine: T.navMine, me: T.navMe}, nord = look.nav || LOOK0.nav;
+    h += `<p class="lbl">${esc(T.lk.startT)}</p><div class="modes n4">` + nord.map(v => `<button data-lk="start" data-lv="${v}" aria-pressed="${(look.start || "r") === v}">${esc(nn[v])}</button>`).join("") + `</div>`;
+    h += `<p class="lbl">${esc(T.lk.navT)}</p><ol class="navord">` + nord.map((v, i) => `<li><span>${esc(nn[v])}</span><button data-nmv="${v}" data-d="-1" aria-label="↑" ${i ? "" : "disabled"}>↑</button><button data-nmv="${v}" data-d="1" aria-label="↓" ${i < 3 ? "" : "disabled"}>↓</button></li>`).join("") + `</ol>`;
+    h += `<div class="preview"><span class="pill">${r0(ek(520))} ${esc(T.kcal)}</span><span class="pill p">${esc(T.p)} 42</span><span class="pill o">${esc(T.plus)}</span><button class="btn main" tabindex="-1">${esc(T.withP)}</button></div>`;
     h += `<button class="linkbtn" id="lookReset">${esc(T.resetLook)}</button>`;
   } else if (sheetKind === "swap") {
     const r = R.find(x => x.id === sheetCtx.rid), it = r.items.find(i => i[0] === sheetCtx.idx), [, key, g] = it;
     const cur = (swaps[r.id] || {})[it[0]];
-    h += `<p class="subtle" style="margin-top:-6px">${esc(fname(key))}: ${rg(g)} ${esc(T.grams)} · ${esc(T.perServ)}</p>`;
+    h += `<p class="subtle" style="margin-top:-6px">${esc(fname(key))}: ${wv(g)} ${esc(wu())} · ${esc(T.perServ)}</p>`;
     const alts = (SUBS[key] || []).filter(k => !banned(k)).map(k => { const d = add4(mac(k, g * ratio(key, k)), mac(key, g), -1).map(v => v / r.n); return {k, d, score: Math.abs(d[1]) * 4 + Math.abs(d[0]) / 8}; }).sort((a, b) => a.score - b.score);
     if (!alts.length) h += `<p>${esc(T.noSwap)}</p>`;
     else h += `<div class="alts">` + alts.map((a, i) => {
       const dk = r0(a.d[0]), dp = r0(a.d[1]), sg = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
-      return `<button data-alt="${a.k}" aria-pressed="${cur === a.k}"><span><b>${esc(fname(a.k))}</b>${i === 0 ? `<span class="best">${esc(T.swapBest)}</span>` : ""}<small>${rg(g * ratio(key, a.k))} ${esc(T.grams)}</small></span>
-        <span class="delta"><span class="${dk > 0 ? "up" : "dn"}">${sg(dk)} ${esc(T.kcal)}</span><br><span class="${dp < 0 ? "up" : "dn"}">${sg(dp)} ${esc(T.p)}</span></span></button>`;
+      return `<button data-alt="${a.k}" aria-pressed="${cur === a.k}"><span><b>${esc(fname(a.k))}</b>${i === 0 ? `<span class="best">${esc(T.swapBest)}</span>` : ""}<small>${wv(g * ratio(key, a.k))} ${esc(wu())}</small></span>
+        <span class="delta"><span class="${dk > 0 ? "up" : "dn"}">${sg(Math.round(ek(dk)))} ${esc(T.kcal)}</span><br><span class="${dp < 0 ? "up" : "dn"}">${sg(dp)} ${esc(T.p)}</span></span></button>`;
     }).join("") + `</div>`;
     if (cur) h += `<button class="linkbtn" id="altReset">${esc(T.swapReset)}</button>`;
   } else if (sheetKind === "prod") {
@@ -867,32 +897,34 @@ function renderSheet() {
   if (sheetKind === "pick") fillPick();
 }
 function resultsHTML(keys, attr) { const T = t(); return keys.map(k => { const pg = PORTION[k], B = BRANDOF[k] && BRANDS[BRANDOF[k]], est = B && B.est, west = B && B.west;
-  return `<button ${attr}="${k}"><span>${esc(fname(k))}${est ? `<em class="est">≈ ${esc(T.estT)}</em>` : west ? `<em class="est">${esc(T.westT)}</em>` : ""}</span><small>${pg ? `${west ? "≈" : ""}${pg} ${esc(T.grams)} · ${r0(FOOD[k][0] * pg / 100)} ${esc(T.kcal)} · ${esc(T.p)} ${r0(FOOD[k][1] * pg / 100)}` : `${r0(FOOD[k][0])} ${esc(T.kcal)} · ${esc(T.p)} ${r0(FOOD[k][1])} / 100 ${esc(T.grams)}`}</small></button>`; }).join(""); }
+  return `<button ${attr}="${k}"><span>${esc(fname(k))}${est ? `<em class="est">≈ ${esc(T.estT)}</em>` : west ? `<em class="est">${esc(T.westT)}</em>` : ""}</span><small>${pg ? `${west ? "≈" : ""}${wv(pg)} ${esc(wu())} · ${r0(ek(FOOD[k][0] * pg / 100))} ${esc(T.kcal)} · ${esc(T.p)} ${r0(FOOD[k][1] * pg / 100)}` : `${r0(ek(FOOD[k][0]))} ${esc(T.kcal)} · ${esc(T.p)} ${r0(FOOD[k][1])} / 100 ${esc(T.grams)}`}</small></button>`; }).join(""); }
 function fillProd() {
   const el = $("#pres"); if (!el) return; const T = t();
   if ((sheetCtx.q || "").trim()) {
     const rs = sheetCtx.target === "shop" ? [] : R.filter(r => matchQ(r, sheetCtx.q)).slice(0, 6), fs = findFood(sheetCtx.q);
-    el.innerHTML = (rs.length ? `<p class="lbl">${esc(T.navR)}</p>` + rs.map(r => { const m = recipeMacros(r); return `<button data-pdr="${r.id}"><span>${esc(RX(r).title)}</span><small>${r0(m[0])} ${esc(T.kcal)} · ${esc(T.p)} ${r0(m[1])} · ${esc(T.perServ)}</small></button>`; }).join("") + (fs.length ? `<p class="lbl">${esc(T.prodsL)}</p>` : "") : "") + resultsHTML(fs, "data-pk");
+    el.innerHTML = (rs.length ? `<p class="lbl">${esc(T.navR)}</p>` + rs.map(r => { const m = recipeMacros(r); return `<button data-pdr="${r.id}"><span>${esc(RX(r).title)}</span><small>${r0(ek(m[0]))} ${esc(T.kcal)} · ${esc(T.p)} ${r0(m[1])} · ${esc(T.perServ)}</small></button>`; }).join("") + (fs.length ? `<p class="lbl">${esc(T.prodsL)}</p>` : "") : "") + resultsHTML(fs, "data-pk");
     return;
   }
   const rec = recentFoods();
-  el.innerHTML = (rec.length ? `<p class="lbl">${esc(T.recent)}</p>` + rec.map(([k, g]) => `<button data-pk="${k}" data-pg="${r0(g)}"><span>${esc(fname(k))}</span><small>${r0(g)} ${esc(T.grams)} · ${r0(FOOD[k][0] * g / 100)} ${esc(T.kcal)}</small></button>`).join("") : "") +
+  el.innerHTML = (rec.length ? `<p class="lbl">${esc(T.recent)}</p>` + rec.map(([k, g]) => `<button data-pk="${k}" data-pg="${r0(g)}"><span>${esc(fname(k))}</span><small>${wv(g)} ${esc(wu())} · ${r0(ek(FOOD[k][0] * g / 100))} ${esc(T.kcal)}</small></button>`).join("") : "") +
     `<p class="lbl">${esc(T.stdT)}</p><div class="brandpick">` + Object.keys(STD).map(g => `<button class="chip" data-stdg="${g}" aria-pressed="${sheetCtx.stdg === g}">${esc(T.stdG[g])}</button>`).join("") + `</div>` +
     (sheetCtx.stdg && STD[sheetCtx.stdg] ? resultsHTML(STD[sheetCtx.stdg], "data-pk") : "") +
     `<p class="lbl">${esc(T.sportT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.sport).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
     (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].sport ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
     `<p class="lbl">${esc(T.storeT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.store).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
     (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].store ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
-    `<p class="lbl">${esc(T.cafesT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => !v.sport && !v.store).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name === "Pizza" ? T.cafesPizza || "Pizza" : v.name)}</button>`).join("") + `</div>` +
-    (sheetCtx.brand && BRANDS[sheetCtx.brand] && !BRANDS[sheetCtx.brand].sport && !BRANDS[sheetCtx.brand].store ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
-    `<p class="lbl">${esc(T.localT)}</p>` + LOCAL.map(k => `<button data-pk="${k}"><span>${esc(fname(k))}</span><small>1 ${esc(T.pcs)} ≈ ${PORTION[k]} ${esc(T.grams)} · ${r0(FOOD[k][0] * PORTION[k] / 100)} ${esc(T.kcal)}</small></button>`).join("");
+    `<p class="lbl">${esc(T.sweetT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.sweet).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
+    (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].sweet ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
+    `<p class="lbl">${esc(T.cafesT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => !v.sport && !v.store && !v.sweet).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name === "Pizza" ? T.cafesPizza || "Pizza" : v.name)}</button>`).join("") + `</div>` +
+    (sheetCtx.brand && BRANDS[sheetCtx.brand] && !BRANDS[sheetCtx.brand].sport && !BRANDS[sheetCtx.brand].store && !BRANDS[sheetCtx.brand].sweet ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
+    `<p class="lbl">${esc(T.localT)}</p>` + LOCAL.map(k => `<button data-pk="${k}"><span>${esc(fname(k))}</span><small>1 ${esc(T.pcs)} ≈ ${wv(PORTION[k])} ${esc(wu())} · ${r0(ek(FOOD[k][0] * PORTION[k] / 100))} ${esc(T.kcal)}</small></button>`).join("");
 }
 function fillPick() {
   const el = $("#pkres"); if (!el) return; const q = sheetCtx.q || "", T = t();
   const rs = (q ? R.filter(r => matchQ(r, q)) : R.filter(r => favs.has(r.id)).concat(R.filter(r => !favs.has(r.id)))).slice(0, 12);
   const ds = dishes.filter(d => !q || norm(d.name).includes(norm(q))).slice(0, 6);
-  el.innerHTML = ds.map(d => `<button data-pkd="${d.id}"><span>★ ${esc(d.name)}</span><small>${r0(dishTotal(d)[0] / (d.serv || 1))} ${esc(T.kcal)}</small></button>`).join("") +
-    rs.map(r => `<button data-pkr="${r.id}"><span>${esc(RX(r).title)}</span><small>${r0(recipeMacros(r)[0])} ${esc(T.kcal)}</small></button>`).join("");
+  el.innerHTML = ds.map(d => `<button data-pkd="${d.id}"><span>★ ${esc(d.name)}</span><small>${r0(ek(dishTotal(d)[0] / (d.serv || 1)))} ${esc(T.kcal)}</small></button>`).join("") +
+    rs.map(r => `<button data-pkr="${r.id}"><span>${esc(RX(r).title)}</span><small>${r0(ek(recipeMacros(r)[0]))} ${esc(T.kcal)}</small></button>`).join("");
 }
 /* ---------- dish pictures drawn from ingredients ---------- */
 const VIS = {
@@ -1542,8 +1574,8 @@ function genCard(strat) {
   let m = [0, 0, 0, 0]; items.forEach(it => m = add4(m, mac(it.key, it.g)));
   const [vn, vd] = L().gen.var[strat];
   return `<div class="gcard"><div class="ghead"><div class="dimg">${dishSVG(items, req.type, gen.seeds[strat])}</div><div><span class="vbadge v${strat}">${esc(vn)}</span><p class="t">${esc(genTitle(req, items))}</p><div class="c">${esc(vd)} · ${esc(T.oneServing)}</div></div></div>
-    <div class="macros sm">${m.map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${r0(v)}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>
-    <ul class="gl">${items.map(it => `<li><span>${esc(fname(it.key))}</span><b>${it.g} ${esc(T.grams)}</b></li>`).join("")}</ul>
+    <div class="macros sm">${m.map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${r0(i ? v : ek(v))}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>
+    <ul class="gl">${items.map(it => `<li><span>${esc(fname(it.key))}</span><b>${wv(it.g)} ${esc(wu())}</b></li>`).join("")}</ul>
     <ol class="steps sm">${genSteps(req, items).map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
     <div class="row2"><button class="btn main" data-gsave="${strat}">${esc(T.saveMine)}</button><button class="btn" data-gday="${strat}">${esc(T.addDay)}</button><button class="btn" data-reroll="${strat}">↻ ${esc(T.reroll)}</button></div></div>`;
 }
@@ -1573,7 +1605,7 @@ function renderGenOut() {
 
 /* ---------- routing ---------- */
 let lastHash = location.hash;
-const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = () => look.motion === "less" || look.motion === "off" || (look.motion !== "full" && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function route() {
   const h = location.hash, prev = lastHash; lastHash = h;
   const isHome = x => x === "" || x === "#", isRec = x => /^#recipe-\d+$/.test(x);
@@ -1622,7 +1654,8 @@ document.addEventListener("click", e => {
   if (el.closest("#lookBtn")) { openSheet("look"); return; }
   if (el.id === "sheet" || el.closest("#sheetDone")) { closeSheet(); return; }
   const lb = el.closest("[data-lang]"); if (lb) { lang = lb.dataset.lang; store.set("brfy-lang", lang); $("#q").value = ""; state.q = ""; $("#qx").hidden = true; route(); renderSheet(); return; }
-  const lk = el.closest("[data-lk]"); if (lk) { look[lk.dataset.lk] = lk.dataset.lv; saveLook(); renderSheet(); return; }
+  const lk = el.closest("[data-lk]"); if (lk) { const key = lk.dataset.lk; look[key] = lk.dataset.lv; saveLook(); renderSheet(); if (["en", "wu", "mc"].includes(key)) relook(); return; }
+  const nmv = el.closest("[data-nmv]"); if (nmv) { const a = (look.nav || LOOK0.nav).slice(), i = a.indexOf(nmv.dataset.nmv), j = i + +nmv.dataset.d; if (j >= 0 && j < a.length) { [a[i], a[j]] = [a[j], a[i]]; look.nav = a; saveLook(); renderSheet(); route(); } return; }
   const cfb = el.closest("[data-cf]"); if (cfb) { const c = cfb.dataset.cf, cur = look.cf || LOOK0.cf.slice(); look.cf = cur.includes(c) ? cur.filter(x => x !== c) : cur.concat(c); saveLook(); renderSheet(); relook(); return; }
   const mtr = el.closest("[data-meter]"); if (mtr) { look.meter = mtr.dataset.meter; saveLook(); renderSheet(); if (location.hash === "#day") renderDay(); return; }
   const md = el.closest("[data-mode]"); if (md) { look.mode = md.dataset.mode; saveLook(); renderSheet(); return; }
@@ -1801,6 +1834,8 @@ document.addEventListener("input", e => {
   if (id === "q") { state.q = e.target.value.trim(); $("#qx").hidden = !state.q; renderList(); }
   if (id === "sq") fillSubs(e.target.value);
   if (id === "pa" || id === "ph" || id === "pw") { prof[{pa: "age", ph: "h", pw: "w"}[id]] = e.target.value; saveProf(); $("#normOut").innerHTML = normOut(); }
+  if (e.target.dataset && e.target.dataset.mcc != null) { const a = (look.mcc || LOOK0.mcc).slice(); a[+e.target.dataset.mcc] = e.target.value; look.mcc = a; saveLook(); return; }
+  if (id === "dFrom" || id === "dTo") { look[id] = e.target.value || LOOK0[id]; saveLook(); return; }
   if (id === "cc") { look.custom = e.target.value; saveLook(); const c = document.querySelector(".custom"); c && c.setAttribute("data-on", "true"); document.querySelectorAll("[data-pal]").forEach(b => b.setAttribute("aria-pressed", "false")); }
   if (id === "ps") { sheetCtx.q = e.target.value; fillProd(); }
   if (id === "pks") { sheetCtx.q = e.target.value; fillPick(); }
@@ -1823,5 +1858,6 @@ function loadPhoto(file) {
 (() => { let ch = false; Object.values(diary).forEach(es => (es || []).forEach(e => { if (e.t !== "r" || !e.per || e.per[2] || e.per[3]) return; const r = R.find(x => x.id === e.id); if (!r) return;
   const m = recipeMacros(r, e.mode); if (m[2] || m[3]) { e.per = [e.per[0], e.per[1], m[2], m[3]]; ch = true; } })); if (ch) saveDiary(); })();
 window.addEventListener("hashchange", route);
+if ((!location.hash || location.hash === "#") && look.start && look.start !== "r") history.replaceState(null, "", {day: "#day", mine: "#mine", me: "#me"}[look.start] || "#");
 route();
 if (window.APP_PWA && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

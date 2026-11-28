@@ -841,3 +841,26 @@ html[data-dens="compact"] .modes button{padding-top:8px;padding-bottom:8px}
 @media (max-width:420px){.modes.n4{grid-template-columns:1fr 1fr}}
 .modes button{min-width:0;overflow-wrap:break-word;hyphens:auto}
 .slh{flex-wrap:wrap}
+/* Look: animations */
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important}
+html[data-motion="off"]::view-transition-group(*),html[data-motion="off"]::view-transition-old(*),html[data-motion="off"]::view-transition-new(*){animation:none!important}
+html[data-motion="less"] #app.enter,html[data-motion="less"] #app.enter *{animation:none!important}
+html[data-motion="less"] *{transition-duration:.12s!important}
+html[data-motion="less"] .card:hover,html[data-motion="less"] .card.rcard:hover{transform:none!important}
+html[data-motion="less"]::view-transition-group(*),html[data-motion="less"]::view-transition-old(*),html[data-motion="less"]::view-transition-new(*){animation:none!important}
+/* Look: schedule, macro colours, fonts, tab order */
+.sched{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sched label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.sched input{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:0 10px;min-width:0}
+.mcc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.mcc .custom{margin-top:0;padding:6px 8px;gap:6px;min-width:0}
+.mcc .custom span{font-size:12px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.mcc input[type=color]{width:28px;height:28px;flex:none}
+.mcdots{display:flex;gap:3px}.mcdots i{width:11px;height:11px;border-radius:50%;display:block}
+.fico{font-size:19px;line-height:20px;font-weight:700}
+.navord{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.navord li{display:flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:6px 6px 6px 12px;font-weight:700;font-size:14px}
+.navord span{flex:1;min-width:0}
+.navord button{width:36px;height:32px;border:0;border-radius:9px;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.navord button:disabled{opacity:.3;cursor:default}
+.macros div{min-width:0}.macros span{hyphens:auto;overflow-wrap:break-word}

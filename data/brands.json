@@ -368,5 +368,120 @@
     "est": false,
     "store": true,
     "items": ["st_prostokv_tvorog01"]
+  },
+  "ch_snickers": {
+    "name": "Snickers",
+    "alias": "snickers сникерс сникерc сникерсы марс mars",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_snickers_bar", "ch_snickers_bar_big"]
+  },
+  "ch_mars": {"name": "Mars", "alias": "mars марс", "est": false, "sweet": true, "items": ["ch_mars_bar"]},
+  "ch_twix": {"name": "Twix", "alias": "twix твикс", "est": false, "sweet": true, "items": ["ch_twix_twix"]},
+  "ch_bounty": {
+    "name": "Bounty",
+    "alias": "bounty баунти",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_bounty_coconut"]
+  },
+  "ch_milkyway": {
+    "name": "Milky Way",
+    "alias": "milky way милки вэй милкивей милки уэй",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_milkyway_bar"]
+  },
+  "ch_mms": {
+    "name": "M&M's",
+    "alias": "m&m's mms эмэндэмс эмендемс m&m драже",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_mms_mm_pean", "ch_mms_mm_choc"]
+  },
+  "ch_kitkat": {
+    "name": "KitKat",
+    "alias": "kitkat kit kat киткат кит кат",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_kitkat_wafer"]
+  },
+  "ch_kinder": {
+    "name": "Kinder",
+    "alias": "kinder киндер ferrero ферреро",
+    "est": false,
+    "sweet": true,
+    "items": [
+      "ch_kinder_bueno",
+      "ch_kinder_kchoc",
+      "ch_kinder_maxi",
+      "ch_kinder_country",
+      "ch_kinder_delice",
+      "ch_kinder_surprise"
+    ]
+  },
+  "ch_milka": {"name": "Milka", "alias": "milka милка", "est": false, "sweet": true, "items": ["ch_milka_milk"]},
+  "ch_alpengold": {
+    "name": "Alpen Gold",
+    "alias": "alpen gold альпен гольд альпенгольд",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_alpengold_milk"]
+  },
+  "ch_ritter": {
+    "name": "Ritter Sport",
+    "alias": "ritter sport риттер спорт",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_ritter_milk"]
+  },
+  "ch_toblerone": {
+    "name": "Toblerone",
+    "alias": "toblerone тоблерон",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_toblerone_nougat"]
+  },
+  "ch_picnic": {
+    "name": "Picnic",
+    "alias": "picnic пикник",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_picnic_wafer_bar"]
+  },
+  "ch_nuts": {
+    "name": "Nuts",
+    "alias": "nuts натс нутс",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_nuts_nuts_bar"]
+  },
+  "ch_ferrero": {
+    "name": "Ferrero",
+    "alias": "ferrero ферреро роше rocher рафаэлло raffaello рафаэло",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_ferrero_rocher", "ch_ferrero_raff"]
+  },
+  "ch_lindt": {
+    "name": "Lindt",
+    "alias": "lindt линдт excellence",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_lindt_dark70"]
+  },
+  "ch_alenka": {
+    "name": "Алёнка",
+    "alias": "алёнка аленка alenka алёнушка красный октябрь",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_alenka_milk"]
+  },
+  "ch_merci": {
+    "name": "Merci",
+    "alias": "merci мерси",
+    "est": false,
+    "sweet": true,
+    "items": ["ch_merci_candy"]
   }
 }
