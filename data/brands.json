@@ -366,51 +366,50 @@
     "name": "Простоквашино",
     "alias": "простоквашино prostokvashino простоквашина danone данон",
     "est": false,
-    "store": true,
-    "items": ["st_prostokv_tvorog01"]
+    "items": ["st_prostokv_tvorog01", "st_prostokv_milk25", "st_prostokv_kefir1"],
+    "shelf": "dairy"
   },
   "ch_snickers": {
     "name": "Snickers",
     "alias": "snickers сникерс сникерc сникерсы марс mars",
     "est": false,
-    "sweet": true,
-    "items": ["ch_snickers_bar", "ch_snickers_bar_big"]
+    "items": ["ch_snickers_bar", "ch_snickers_bar_big"],
+    "shelf": "choc"
   },
-  "ch_mars": {"name": "Mars", "alias": "mars марс", "est": false, "sweet": true, "items": ["ch_mars_bar"]},
-  "ch_twix": {"name": "Twix", "alias": "twix твикс", "est": false, "sweet": true, "items": ["ch_twix_twix"]},
+  "ch_mars": {"name": "Mars", "alias": "mars марс", "est": false, "items": ["ch_mars_bar"], "shelf": "choc"},
+  "ch_twix": {"name": "Twix", "alias": "twix твикс", "est": false, "items": ["ch_twix_twix"], "shelf": "choc"},
   "ch_bounty": {
     "name": "Bounty",
     "alias": "bounty баунти",
     "est": false,
-    "sweet": true,
-    "items": ["ch_bounty_coconut"]
+    "items": ["ch_bounty_coconut"],
+    "shelf": "choc"
   },
   "ch_milkyway": {
     "name": "Milky Way",
     "alias": "milky way милки вэй милкивей милки уэй",
     "est": false,
-    "sweet": true,
-    "items": ["ch_milkyway_bar"]
+    "items": ["ch_milkyway_bar"],
+    "shelf": "choc"
   },
   "ch_mms": {
     "name": "M&M's",
     "alias": "m&m's mms эмэндэмс эмендемс m&m драже",
     "est": false,
-    "sweet": true,
-    "items": ["ch_mms_mm_pean", "ch_mms_mm_choc"]
+    "items": ["ch_mms_mm_pean", "ch_mms_mm_choc"],
+    "shelf": "choc"
   },
   "ch_kitkat": {
     "name": "KitKat",
     "alias": "kitkat kit kat киткат кит кат",
     "est": false,
-    "sweet": true,
-    "items": ["ch_kitkat_wafer"]
+    "items": ["ch_kitkat_wafer"],
+    "shelf": "choc"
   },
   "ch_kinder": {
     "name": "Kinder",
     "alias": "kinder киндер ferrero ферреро",
     "est": false,
-    "sweet": true,
     "items": [
       "ch_kinder_bueno",
       "ch_kinder_kchoc",
@@ -418,70 +417,434 @@
       "ch_kinder_country",
       "ch_kinder_delice",
       "ch_kinder_surprise"
-    ]
+    ],
+    "shelf": "choc"
   },
-  "ch_milka": {"name": "Milka", "alias": "milka милка", "est": false, "sweet": true, "items": ["ch_milka_milk"]},
+  "ch_milka": {
+    "name": "Milka",
+    "alias": "milka милка",
+    "est": false,
+    "items": ["ch_milka_milk"],
+    "shelf": "choc"
+  },
   "ch_alpengold": {
     "name": "Alpen Gold",
     "alias": "alpen gold альпен гольд альпенгольд",
     "est": false,
-    "sweet": true,
-    "items": ["ch_alpengold_milk"]
+    "items": ["ch_alpengold_milk"],
+    "shelf": "choc"
   },
   "ch_ritter": {
     "name": "Ritter Sport",
     "alias": "ritter sport риттер спорт",
     "est": false,
-    "sweet": true,
-    "items": ["ch_ritter_milk"]
+    "items": ["ch_ritter_milk"],
+    "shelf": "choc"
   },
   "ch_toblerone": {
     "name": "Toblerone",
     "alias": "toblerone тоблерон",
     "est": false,
-    "sweet": true,
-    "items": ["ch_toblerone_nougat"]
+    "items": ["ch_toblerone_nougat"],
+    "shelf": "choc"
   },
   "ch_picnic": {
     "name": "Picnic",
     "alias": "picnic пикник",
     "est": false,
-    "sweet": true,
-    "items": ["ch_picnic_wafer_bar"]
+    "items": ["ch_picnic_wafer_bar"],
+    "shelf": "choc"
   },
   "ch_nuts": {
     "name": "Nuts",
     "alias": "nuts натс нутс",
     "est": false,
-    "sweet": true,
-    "items": ["ch_nuts_nuts_bar"]
+    "items": ["ch_nuts_nuts_bar"],
+    "shelf": "choc"
   },
   "ch_ferrero": {
     "name": "Ferrero",
     "alias": "ferrero ферреро роше rocher рафаэлло raffaello рафаэло",
     "est": false,
-    "sweet": true,
-    "items": ["ch_ferrero_rocher", "ch_ferrero_raff"]
+    "items": ["ch_ferrero_rocher", "ch_ferrero_raff"],
+    "shelf": "choc"
   },
   "ch_lindt": {
     "name": "Lindt",
     "alias": "lindt линдт excellence",
     "est": false,
-    "sweet": true,
-    "items": ["ch_lindt_dark70"]
+    "items": ["ch_lindt_dark70"],
+    "shelf": "choc"
   },
   "ch_alenka": {
     "name": "Алёнка",
     "alias": "алёнка аленка alenka алёнушка красный октябрь",
     "est": false,
-    "sweet": true,
-    "items": ["ch_alenka_milk"]
+    "items": ["ch_alenka_milk"],
+    "shelf": "choc"
   },
   "ch_merci": {
     "name": "Merci",
     "alias": "merci мерси",
     "est": false,
-    "sweet": true,
-    "items": ["ch_merci_candy"]
+    "items": ["ch_merci_candy"],
+    "shelf": "choc"
+  },
+  "sh_lays": {
+    "name": "Lay's",
+    "alias": "lays lay's лейс лэйс лейз чипсы",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_lays_chips_salt", "sh_lays_chips_sour"]
+  },
+  "sh_pringles": {
+    "name": "Pringles",
+    "alias": "pringles принглс чипсы",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_pringles_chips_salt", "sh_pringles_chips_sour"]
+  },
+  "sh_cheetos": {
+    "name": "Cheetos",
+    "alias": "cheetos читос читоз",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_cheetos_cheese_snack"]
+  },
+  "sh_doritos": {
+    "name": "Doritos",
+    "alias": "doritos доритос начос",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_doritos_nachos"]
+  },
+  "sh_ruskart": {
+    "name": "Русская картошка",
+    "alias": "русская картошка russkaya kartoshka чипсы",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_ruskart_chips_salt"]
+  },
+  "sh_kirieshki": {
+    "name": "Кириешки",
+    "alias": "кириешки kirieshki сухарики",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_kirieshki_croutons"]
+  },
+  "sh_hrusteam": {
+    "name": "Хрусteam",
+    "alias": "хрусteam хрустим хрустeam hrusteam сухарики",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_hrusteam_croutons"]
+  },
+  "sh_martin": {
+    "name": "От Мартина",
+    "alias": "от мартина мартин martin семечки",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_martin_seeds"]
+  },
+  "sh_tuc": {
+    "name": "TUC",
+    "alias": "tuc тук крекер",
+    "est": false,
+    "shelf": "snack",
+    "items": ["sh_tuc_crackers"]
+  },
+  "sh_cocacola": {
+    "name": "Coca-Cola",
+    "alias": "coca-cola coca cola кока-кола кока кола коко кола кола",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_cocacola_cola", "sh_cocacola_cola0"]
+  },
+  "sh_pepsi": {
+    "name": "Pepsi",
+    "alias": "pepsi пепси кола max",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_pepsi_cola", "sh_pepsi_cola0"]
+  },
+  "sh_fanta": {
+    "name": "Fanta",
+    "alias": "fanta фанта",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_fanta_orange_soda"]
+  },
+  "sh_sprite": {
+    "name": "Sprite",
+    "alias": "sprite спрайт",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_sprite_lemon_soda"]
+  },
+  "sh_7up": {
+    "name": "7Up",
+    "alias": "7up 7 up севен ап севенап",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_7up_lemon_soda"]
+  },
+  "sh_mirinda": {
+    "name": "Mirinda",
+    "alias": "mirinda миринда",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_mirinda_orange_soda"]
+  },
+  "sh_schweppes": {
+    "name": "Schweppes",
+    "alias": "schweppes швепс швеппс",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_schweppes_tonic"]
+  },
+  "sh_drpepper": {
+    "name": "Dr Pepper",
+    "alias": "dr pepper доктор пеппер др пеппер",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_drpepper_cola"]
+  },
+  "sh_dobry": {
+    "name": "Добрый",
+    "alias": "добрый dobry кола сок",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_dobry_cola", "sh_dobry_juice_or", "sh_dobry_juice_ap"]
+  },
+  "sh_j7": {
+    "name": "J7",
+    "alias": "j7 джей севен джей7 сок",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_j7_juice_or", "sh_j7_juice_ap"]
+  },
+  "sh_redbull": {
+    "name": "Red Bull",
+    "alias": "red bull редбулл ред булл рэд булл энергетик",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_redbull_energy", "sh_redbull_energy0"]
+  },
+  "sh_burn": {
+    "name": "Burn",
+    "alias": "burn бёрн берн энергетик",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_burn_energy"]
+  },
+  "sh_adrenaline": {
+    "name": "Adrenaline Rush",
+    "alias": "adrenaline rush адреналин раш энергетик",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_adrenaline_energy"]
+  },
+  "sh_monster": {
+    "name": "Monster",
+    "alias": "monster монстр энергетик",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_monster_energy"]
+  },
+  "sh_lipton": {
+    "name": "Lipton Ice Tea",
+    "alias": "lipton липтон айс ти ice tea холодный чай",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_lipton_icetea"]
+  },
+  "sh_ochakovo": {
+    "name": "Очаковский",
+    "alias": "очаковский очаково ochakovo квас",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_ochakovo_kvass"]
+  },
+  "sh_nescafe": {
+    "name": "Nescafé",
+    "alias": "nescafe нескафе 3в1 3 в 1",
+    "est": false,
+    "shelf": "soda",
+    "items": ["sh_nescafe_coffee3"]
+  },
+  "sh_oreo": {
+    "name": "Oreo",
+    "alias": "oreo орео",
+    "est": false,
+    "shelf": "sweet",
+    "items": ["sh_oreo_cookie_sand"]
+  },
+  "sh_yubil": {
+    "name": "Юбилейное",
+    "alias": "юбилейное yubileynoe печенье",
+    "est": false,
+    "shelf": "sweet",
+    "items": ["sh_yubil_cookie"]
+  },
+  "sh_chocopie": {
+    "name": "Choco Pie",
+    "alias": "choco pie чокопай чоко пай lotte orion",
+    "est": false,
+    "shelf": "sweet",
+    "items": ["sh_chocopie_chocopie"]
+  },
+  "sh_barni": {
+    "name": "Барни",
+    "alias": "барни barni мишка",
+    "est": false,
+    "shelf": "sweet",
+    "items": ["sh_barni_sponge"]
+  },
+  "sh_sharmel": {
+    "name": "Шармэль",
+    "alias": "шармэль шармель sharmel зефир",
+    "est": false,
+    "shelf": "sweet",
+    "items": ["sh_sharmel_zefir"]
+  },
+  "sh_haribo": {
+    "name": "Haribo",
+    "alias": "haribo харибо мармелад",
+    "est": false,
+    "shelf": "sweet",
+    "items": ["sh_haribo_gummy"]
+  },
+  "sh_nutella": {
+    "name": "Nutella",
+    "alias": "nutella нутелла нутела",
+    "est": false,
+    "shelf": "sweet",
+    "items": ["sh_nutella_spread"]
+  },
+  "sh_magnat": {
+    "name": "Магнат",
+    "alias": "магнат magnat magnum магнум мороженое",
+    "est": false,
+    "shelf": "ice",
+    "items": ["sh_magnat_ice_choc"]
+  },
+  "sh_48kop": {
+    "name": "48 копеек",
+    "alias": "48 копеек пломбир мороженое",
+    "est": false,
+    "shelf": "ice",
+    "items": ["sh_48kop_plombir"]
+  },
+  "sh_cornetto": {
+    "name": "Cornetto",
+    "alias": "cornetto корнетто мороженое рожок",
+    "est": false,
+    "shelf": "ice",
+    "items": ["sh_cornetto_cone"]
+  },
+  "sh_kelloggs": {
+    "name": "Kellogg's",
+    "alias": "kelloggs kellogg's келлогс корнфлекс corn flakes хлопья",
+    "est": false,
+    "shelf": "cereal",
+    "items": ["sh_kelloggs_flakes"]
+  },
+  "sh_nesquik": {
+    "name": "Nesquik",
+    "alias": "nesquik несквик шарики",
+    "est": false,
+    "shelf": "cereal",
+    "items": ["sh_nesquik_choc_balls"]
+  },
+  "sh_fitness": {
+    "name": "Fitness",
+    "alias": "fitness фитнес nestle хлопья",
+    "est": false,
+    "shelf": "cereal",
+    "items": ["sh_fitness_wg_flakes"]
+  },
+  "sh_bystrov": {
+    "name": "Быстров",
+    "alias": "быстров bystrov каша овсянка",
+    "est": false,
+    "shelf": "cereal",
+    "items": ["sh_bystrov_oat_inst"]
+  },
+  "sh_drkorner": {
+    "name": "Dr.Körner",
+    "alias": "dr korner dr.korner доктор кёрнер кернер хлебцы",
+    "est": false,
+    "shelf": "cereal",
+    "items": ["sh_drkorner_crispbread"]
+  },
+  "sh_chudo": {
+    "name": "Чудо",
+    "alias": "чудо chudo йогурт",
+    "est": false,
+    "shelf": "dairy",
+    "items": ["sh_chudo_yog_drink"]
+  },
+  "sh_activia": {
+    "name": "Activia",
+    "alias": "activia активиа активия йогурт",
+    "est": false,
+    "shelf": "dairy",
+    "items": ["sh_activia_yog_bifido"]
+  },
+  "sh_danissimo": {
+    "name": "Даниссимо",
+    "alias": "даниссимо danissimo danone данон",
+    "est": false,
+    "shelf": "dairy",
+    "items": ["sh_danissimo_choc_pud"]
+  },
+  "sh_alexandrov": {
+    "name": "Б.Ю. Александров",
+    "alias": "александров бю б.ю. сырок",
+    "est": false,
+    "shelf": "dairy",
+    "items": ["sh_alexandrov_syrok"]
+  },
+  "sh_hochland": {
+    "name": "Hochland",
+    "alias": "hochland хохланд сыр",
+    "est": false,
+    "shelf": "dairy",
+    "items": ["sh_hochland_slices"]
+  },
+  "sh_doshirak": {
+    "name": "Доширак",
+    "alias": "доширак doshirak лапша",
+    "est": false,
+    "shelf": "quick",
+    "items": ["sh_doshirak_noodle_box"]
+  },
+  "sh_rollton": {
+    "name": "Роллтон",
+    "alias": "роллтон rollton лапша пюре",
+    "est": false,
+    "shelf": "quick",
+    "items": ["sh_rollton_noodle_pack", "sh_rollton_mash"]
+  },
+  "sh_biglunch": {
+    "name": "Биг Ланч",
+    "alias": "биг ланч big lunch лапша",
+    "est": false,
+    "shelf": "quick",
+    "items": ["sh_biglunch_noodle_box"]
+  },
+  "sh_sloboda": {
+    "name": "Слобода",
+    "alias": "слобода sloboda майонез",
+    "est": false,
+    "shelf": "quick",
+    "items": ["sh_sloboda_mayo"]
+  },
+  "sh_heinz": {
+    "name": "Heinz",
+    "alias": "heinz хайнц кетчуп",
+    "est": false,
+    "shelf": "quick",
+    "items": ["sh_heinz_ketchup"]
   }
 }

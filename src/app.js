@@ -22,6 +22,8 @@ const t = () => { const u = L().ui; if (!KJ()) return u;  // energy in kJ: same 
 const KJ = () => typeof look !== "undefined" && look.en === "kj", OZ = () => typeof look !== "undefined" && look.wu === "oz";
 const ek = v => KJ() ? v * 4.184 : v;
 const wv = g => OZ() ? fnum(Math.round(g / 28.35 * 10) / 10) : fnum(rg(g)), wu = () => OZ() ? t().lk.oz : t().grams;
+// Supermarket shelves in the product picker (brands carry a "shelf")
+const SHELVES = ["choc", "snack", "soda", "sweet", "ice", "dairy", "cereal", "quick"];
 const BRANDS = DATA.brands || {}, BRANDOF = {}; Object.entries(BRANDS).forEach(([b, v]) => v.items.forEach(k => BRANDOF[k] = b));
 const fname = k => (BRANDOF[k] && BRANDOF[k] !== "pizza" ? BRANDS[BRANDOF[k]].name + " · " : "") + (L().food[k] || LANGS.en.food[k] || k);
 const NUMC = () => ["en", "ka"].includes(lang) ? "." : ",";
@@ -911,12 +913,10 @@ function fillProd() {
     (sheetCtx.stdg && STD[sheetCtx.stdg] ? resultsHTML(STD[sheetCtx.stdg], "data-pk") : "") +
     `<p class="lbl">${esc(T.sportT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.sport).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
     (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].sport ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
-    `<p class="lbl">${esc(T.storeT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.store).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
-    (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].store ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
-    `<p class="lbl">${esc(T.sweetT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => v.sweet).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name)}</button>`).join("") + `</div>` +
-    (sheetCtx.brand && BRANDS[sheetCtx.brand] && BRANDS[sheetCtx.brand].sweet ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
-    `<p class="lbl">${esc(T.cafesT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => !v.sport && !v.store && !v.sweet).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name === "Pizza" ? T.cafesPizza || "Pizza" : v.name)}</button>`).join("") + `</div>` +
-    (sheetCtx.brand && BRANDS[sheetCtx.brand] && !BRANDS[sheetCtx.brand].sport && !BRANDS[sheetCtx.brand].store && !BRANDS[sheetCtx.brand].sweet ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
+    `<p class="lbl">${esc(T.shelfT)}</p><div class="brandpick">` + SHELVES.map(c => `<button class="chip" data-shelf="${c}" aria-pressed="${sheetCtx.shelf === c}">${esc(T.shelf[c])}</button>`).join("") + `</div>` +
+    (sheetCtx.shelf ? resultsHTML(Object.values(BRANDS).filter(v => v.shelf === sheetCtx.shelf).flatMap(v => v.items), "data-pk") : "") +
+    `<p class="lbl">${esc(T.cafesT)}</p><div class="brandpick">` + Object.entries(BRANDS).filter(([b, v]) => !v.sport && !v.shelf).map(([b, v]) => `<button class="chip" data-brand="${b}" aria-pressed="${sheetCtx.brand === b}">${esc(v.name === "Pizza" ? T.cafesPizza || "Pizza" : v.name)}</button>`).join("") + `</div>` +
+    (sheetCtx.brand && BRANDS[sheetCtx.brand] && !BRANDS[sheetCtx.brand].sport && !BRANDS[sheetCtx.brand].shelf ? resultsHTML(BRANDS[sheetCtx.brand].items, "data-pk") : "") +
     `<p class="lbl">${esc(T.localT)}</p>` + LOCAL.map(k => `<button data-pk="${k}"><span>${esc(fname(k))}</span><small>1 ${esc(T.pcs)} ≈ ${wv(PORTION[k])} ${esc(wu())} · ${r0(ek(FOOD[k][0] * PORTION[k] / 100))} ${esc(T.kcal)}</small></button>`).join("");
 }
 function fillPick() {
@@ -1683,6 +1683,7 @@ document.addEventListener("click", e => {
   const snb = el.closest("[data-sn]"); if (snb) { state.statN = +snb.dataset.sn; renderStats(); return; }
   const cha = el.closest("#chkApply"); if (cha) { const k = +cha.dataset.k, dk = k - +goal.k; goal = Object.assign({}, goal, {k, c: Math.max(0, r0(+goal.c + dk / 4))}); store.set("brfy-goal", JSON.stringify(goal)); store.set("brfy-checkin", JSON.stringify(todayIso())); toast(t().chkApplied); renderStats(); return; }
   const sgb = el.closest("[data-stdg]"); if (sgb) { sheetCtx.stdg = sheetCtx.stdg === sgb.dataset.stdg ? null : sgb.dataset.stdg; fillProd(); return; }
+  const shb = el.closest("[data-shelf]"); if (shb) { sheetCtx.shelf = sheetCtx.shelf === shb.dataset.shelf ? null : shb.dataset.shelf; fillProd(); return; }
   const brb = el.closest("[data-brand]"); if (brb) { sheetCtx.brand = sheetCtx.brand === brb.dataset.brand ? null : brb.dataset.brand; fillProd(); return; }
   const psl = el.closest("[data-psl]"); if (psl) { sheetCtx.slot = psl.dataset.psl; renderSheet(); return; }
   const amb = el.closest("[data-addm]"); if (amb) { openSheet("prod", {q: "", slot: amb.dataset.addm}); return; }
