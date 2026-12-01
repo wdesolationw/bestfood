@@ -389,5 +389,19 @@
   "sh_sloboda_mayo": 15,
   "sh_heinz_ketchup": 15,
   "st_prostokv_milk25": 200,
-  "st_prostokv_kefir1": 250
+  "st_prostokv_kefir1": 250,
+  "pita": 60,
+  "pita_ww": 60,
+  "breadrye": 30,
+  "breadww": 30,
+  "bagel": 90,
+  "ricecakes": 9,
+  "falafel": 17,
+  "crabsticks": 17,
+  "drumstick": 70,
+  "franks": 45,
+  "quailegg": 10,
+  "casein": 30,
+  "peach": 150,
+  "plum": 30
 }

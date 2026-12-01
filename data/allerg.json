@@ -77,7 +77,17 @@
     "sh_alexandrov_syrok",
     "sh_hochland_slices",
     "st_prostokv_milk25",
-    "st_prostokv_kefir1"
+    "st_prostokv_kefir1",
+    "ricotta",
+    "halloumi",
+    "parmesan",
+    "cheddar",
+    "tvoroggrain",
+    "ryazhenka",
+    "ayran",
+    "tzatziki",
+    "condmilk",
+    "casein"
   ],
   "gluten": [
     "pasta",
@@ -118,7 +128,14 @@
     "sh_drkorner_crispbread",
     "sh_doshirak_noodle_box",
     "sh_rollton_noodle_pack",
-    "sh_biglunch_noodle_box"
+    "sh_biglunch_noodle_box",
+    "pita",
+    "pita_ww",
+    "breadrye",
+    "breadww",
+    "bagel",
+    "barley",
+    "soba"
   ],
   "nuts": [
     "walnut",
@@ -136,7 +153,9 @@
     "ch_ferrero_raff",
     "ch_snickers_bar",
     "ch_snickers_bar_big",
-    "sh_nutella_spread"
+    "sh_nutella_spread",
+    "cashews",
+    "hazelnuts"
   ],
   "eggs": [
     "egg",
@@ -146,10 +165,25 @@
     "sh_chocopie_chocopie",
     "sh_barni_sponge",
     "sh_sharmel_zefir",
-    "sh_sloboda_mayo"
+    "sh_sloboda_mayo",
+    "crabsticks",
+    "quailegg"
   ],
-  "fish": ["whitefish", "salmon", "shrimp", "tuna", "oyster"],
-  "pork": ["pork", "bacon"],
+  "fish": [
+    "whitefish",
+    "salmon",
+    "shrimp",
+    "tuna",
+    "oyster",
+    "squid",
+    "mussels",
+    "crabsticks",
+    "sardines",
+    "salmonsmoked",
+    "herring",
+    "codliver"
+  ],
+  "pork": ["pork", "bacon", "ham", "sausage", "franks"],
   "meat": [
     "chicken",
     "chicken_mince",
@@ -164,7 +198,23 @@
     "whitefish",
     "salmon",
     "shrimp",
-    "tuna"
+    "tuna",
+    "squid",
+    "mussels",
+    "crabsticks",
+    "sardines",
+    "salmonsmoked",
+    "herring",
+    "codliver",
+    "chickenliver",
+    "beefliver",
+    "chickenhearts",
+    "drumstick",
+    "turkeymince",
+    "chickensmoked",
+    "ham",
+    "sausage",
+    "franks"
   ],
   "vegan": [
     "chicken",
@@ -272,6 +322,33 @@
     "sh_biglunch_noodle_box",
     "sh_sloboda_mayo",
     "st_prostokv_milk25",
-    "st_prostokv_kefir1"
+    "st_prostokv_kefir1",
+    "squid",
+    "mussels",
+    "crabsticks",
+    "sardines",
+    "salmonsmoked",
+    "herring",
+    "codliver",
+    "chickenliver",
+    "beefliver",
+    "chickenhearts",
+    "drumstick",
+    "turkeymince",
+    "chickensmoked",
+    "ham",
+    "sausage",
+    "franks",
+    "quailegg",
+    "ricotta",
+    "halloumi",
+    "parmesan",
+    "cheddar",
+    "tvoroggrain",
+    "ryazhenka",
+    "ayran",
+    "tzatziki",
+    "condmilk",
+    "casein"
   ]
 }

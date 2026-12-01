@@ -226,7 +226,9 @@ function findFood(q) {
   const hit = keys.filter(k => { if (brandHit.has(k)) return true; const n = dec(norm(fname(k)) + " " + norm(LANGS.en.food[k] || ""));
     return n.includes(qd) || (wd.length > 1 && wd.every(w => n.includes(w))); });
   const at = k => { const i = norm(fname(k)).indexOf(q); return i < 0 ? 1e9 : i; };  // the product actually named in the query comes first
-  hit.sort((a, b) => (brandHit.has(b) - brandHit.has(a)) || (at(a) - at(b)));
+  // a name that has every query word as a whole word wins over prefix matches ("печень" before "печенье")
+  const whole = k => { const n = " " + norm(fname(k)).replace(/[^\p{L}\p{N}]+/gu, " ") + " "; return ws.every(w => n.includes(" " + w + " ")) ? 0 : 1; };
+  hit.sort((a, b) => (whole(a) - whole(b)) || (brandHit.has(b) - brandHit.has(a)) || (at(a) - at(b)));
   return hit.slice(0, brandHit.size ? 30 : 12);
 }
 let toastT = null;
@@ -949,6 +951,7 @@ const VIS = {
   orange: ["#F5A030", "round"], grapefruit: ["#F27B5E", "round"], watermelon: ["#E8505B", "cube"], cranberry: ["#B0213A", "dot"], oj: ["#F9A825", "base"], applejuice: ["#E8C468", "base"], carrotjuice: ["#F08A24", "base"], pomjuice: ["#9E1B32", "base"], grapefruitjuice: ["#F4A28C", "base"], tomatojuice: ["#C8382B", "base"], grapejuice: ["#6B2D5C", "base"],
   mango: ["#F5A623", "cube"], cherry: ["#9B1B3A", "dot"], pineapple: ["#F7D154", "cube"], kiwi: ["#8DBE3A", "round"], persimmon: ["#F08A24", "wedge"], avocado: ["#A5C96B", "wedge"], olives: ["#3B3A2A", "dot"],
   pb: ["#B07A3A", "drizzle"], walnut: ["#A87A4A", "dot"], almonds: ["#C9935A", "dot"], chia: ["#333333", "seed"], honey: ["#E8A91F", "drizzle"], maple: ["#B8691A", "drizzle"], cocoa: ["#5B3A2A", "seed"],
+  pita: ["#E9C98A", "wrap"], pita_ww: ["#C9A26A", "wrap"], hummus: ["#E3C48A", "dollop"], falafel: ["#9A6A2E", "ball"], squid: ["#F4EEE2", "ring"], mussels: ["#2E2A3A", "curl"], crabsticks: ["#E8604A", "stick"], chickenliver: ["#6E2A22", "chunk"], beefliver: ["#5E2420", "chunk"], turkeymince: ["#D9A877", "ball"], ham: ["#E59A9A", "strip"], quailegg: ["#F3E6D0", "egg"], ricotta: ["#FFFDF6", "dollop"], halloumi: ["#F3E2B5", "slice"], parmesan: ["#F2D27A", "seed"], tvoroggrain: ["#FBF8F0", "dollop"], edamame: ["#7DB34A", "dot"], tempeh: ["#C9A26A", "cube"], salmonsmoked: ["#F2895B", "strip"], blueberry: ["#3A3F7A", "dot"], raspberry: ["#D2335A", "dot"], asparagus: ["#6A9A3A", "stick"], sauerkraut: ["#EDE6B5", "stick"], drumstick: ["#D9A07A", "chunk"],
   choc: ["#4A2A1A", "cube"], soy: ["#5A2E1A", "drizzle"], ketchup: ["#C9302C", "drizzle"], mayo: ["#FFFDF2", "drizzle"]
 };
 function rngOf(seed) { let a = 0; for (const ch of String(seed)) a = (a * 31 + ch.charCodeAt(0)) >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t2 = Math.imul(a ^ a >>> 15, 1 | a); t2 = t2 + Math.imul(t2 ^ t2 >>> 7, 61 | t2) ^ t2; return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296; }; }
@@ -956,7 +959,7 @@ const ORDERV = ["leaf", "wedge", "noodle", "chunk", "flake", "ball", "strip", "c
 function inferType(items) {
   const ks = items.map(i => i.key).filter(Boolean);
   const has = arr => ks.some(k => arr.includes(k));
-  if (has(["lavash", "tortilla"])) return "wrap";
+  if (has(["lavash", "tortilla", "pita", "pita_ww"])) return "wrap";
   if (has(["lettuce", "arugula"])) return "salad";
   if (has(["oats"]) && has(["milk", "oatmilk", "almondmilk", "soymilk", "milkskim"])) return "oatmeal";
   if (has(["pasta", "pastacooked"])) return "pasta";
