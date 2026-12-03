@@ -864,3 +864,6 @@ html[data-motion="less"]::view-transition-group(*),html[data-motion="less"]::vie
 .navord button{width:36px;height:32px;border:0;border-radius:9px;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
 .navord button:disabled{opacity:.3;cursor:default}
 .macros div{min-width:0}.macros span{hyphens:auto;overflow-wrap:break-word}
+
+/* diary: switch a recipe or dish between servings and grams */
+.qty button.ub{width:auto;min-width:32px;padding:0 7px;font-size:12px;color:var(--muted)}

@@ -412,7 +412,14 @@
       "dairy": "Lácteos",
       "cereal": "Cereales y pan crujiente",
       "quick": "Comida rápida y salsas"
-    }
+    },
+    "pwT": "Peso por ración",
+    "pwHint": "Estimado a partir de los ingredientes: los cereales y la pasta absorben agua, la carne merma. Para más precisión, pesa el plato terminado, divídelo entre las raciones y escríbelo aquí. En el diario puedes anotar el plato en gramos.",
+    "pwOwn": "Tu propio peso por ración. Borra el número para volver a la estimación.",
+    "byGrams": "Anotar en gramos",
+    "byServ": "Anotar en raciones",
+    "cwT": "Peso del plato terminado entero, g",
+    "cwPh": "opcional"
   },
   "quick": ["pasta", "arroz", "pollo", "requesón", "plátano", "chocolate"],
   "stop": ["con", "y", "de", "el", "la", "en", "un", "una"],

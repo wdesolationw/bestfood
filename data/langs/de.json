@@ -407,7 +407,14 @@
       "dairy": "Milchprodukte",
       "cereal": "Frühstück & Knäckebrot",
       "quick": "Fertiggerichte & Saucen"
-    }
+    },
+    "pwT": "Portionsgewicht",
+    "pwHint": "Geschätzt aus den Zutaten: Getreide und Nudeln nehmen Wasser auf, Fleisch verliert Gewicht. Für mehr Genauigkeit das fertige Gericht wiegen, durch die Portionen teilen und hier eintragen. Im Tagebuch kannst du das Gericht in Gramm eintragen.",
+    "pwOwn": "Dein eigenes Portionsgewicht. Zahl löschen, um zur Schätzung zurückzukehren.",
+    "byGrams": "In Gramm eintragen",
+    "byServ": "In Portionen eintragen",
+    "cwT": "Gewicht des ganzen fertigen Gerichts, g",
+    "cwPh": "optional"
   },
   "quick": ["Pasta", "Reis", "Hähnchen", "Quark", "Banane", "Schokolade"],
   "stop": ["mit", "und", "der", "die", "das", "ein", "eine", "im", "in"],

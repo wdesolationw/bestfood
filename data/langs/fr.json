@@ -412,7 +412,14 @@
       "dairy": "Produits laitiers",
       "cereal": "Céréales et pain croustillant",
       "quick": "Plats instantanés et sauces"
-    }
+    },
+    "pwT": "Poids par portion",
+    "pwHint": "Estimation d'après les ingrédients : céréales et pâtes absorbent l'eau, la viande réduit. Pour plus de précision, pèse le plat fini, divise par le nombre de portions et indique-le ici. Dans le journal, tu peux noter le plat en grammes.",
+    "pwOwn": "Ton propre poids par portion. Efface le nombre pour revenir à l'estimation.",
+    "byGrams": "Noter en grammes",
+    "byServ": "Noter en portions",
+    "cwT": "Poids du plat cuisiné entier, g",
+    "cwPh": "facultatif"
   },
   "quick": ["pâtes", "riz", "poulet", "fromage blanc", "banane", "chocolat"],
   "stop": ["avec", "et", "de", "du", "des", "le", "la", "les", "au", "aux", "un", "une"],

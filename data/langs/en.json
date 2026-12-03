@@ -407,7 +407,14 @@
       "dairy": "Dairy",
       "cereal": "Cereals & crispbread",
       "quick": "Instant food & sauces"
-    }
+    },
+    "pwT": "Serving weight",
+    "pwHint": "An estimate from the ingredients: grains and pasta take up water, meat shrinks. For accuracy, weigh the finished dish, divide by the servings and enter it here. In the diary you can log the dish in grams.",
+    "pwOwn": "Your own serving weight. Clear the number to go back to the estimate.",
+    "byGrams": "Log in grams",
+    "byServ": "Log in servings",
+    "cwT": "Weight of the whole cooked dish, g",
+    "cwPh": "optional"
   },
   "quick": ["pasta", "rice", "chicken", "cottage cheese", "banana", "chocolate"],
   "stop": ["with", "and", "the", "a", "of", "in"],

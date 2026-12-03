@@ -141,6 +141,17 @@ const banned = k => BANNED.has(k);
 /* ---------- recipe versions, swaps, scaling ---------- */
 const modeOf = r => state.mode[r.id] || prof.defMode || "fit";
 const servOf = r => state.serv[r.id] || r.n;
+/* Portion weight in grams, so a recipe or dish can be logged by weight, not only by servings.
+   Estimated from the raw ingredients: dry grains and pasta take up water, meat and fish lose some. */
+const CWF = {rice: 2.6, buckwheat: 2.6, bulgur: 2.6, quinoa: 2.6, couscous: 2.4, millet: 2.6, barley: 2.6, lentilsdry: 2.4, pasta: 2.2, soba: 2.2, pastaprot: 2.2, ricenoodles: 2.5,
+  chicken: .75, chicken_mince: .75, chickenthigh: .75, turkey: .75, turkeymince: .75, beef: .75, beef20: .7, veal: .75, pork: .75, drumstick: .75, bacon: .5,
+  whitefish: .8, salmon: .8, shrimp: .8, squid: .8, mussels: .8, chickenliver: .8, beefliver: .8, chickenhearts: .8};
+function cookedW(items, soup) { let w = 0, wet = false; items.forEach(([k, g]) => { if (k === "broth" || k === "water") wet = true; w += (+g || 0) * (CWF[k] || 1); }); return w + (soup && !wet ? 1300 : 0); }
+let pwts = load("brfy-pw", {});  // portion weights the user set, by recipe id
+const r10 = g => Math.max(10, Math.round(g / 10) * 10);
+const recPW = r => pwts[r.id] || r10(cookedW(r.items.map(i => [i[1], i[2]]).concat(r.shop || []), r.cat === 7) / r.n);
+const dishPW = d => d.cw ? r10(d.cw / (d.serv || 1)) : r10(cookedW(d.items.map(i => [i.key || "", i.g]), false) / (d.serv || 1));
+function entryPW(e) { const r = e.t === "r" && R.find(x => x.id === e.id), d = e.t === "d" && dishes.find(x => x.id === e.id); return r ? recPW(r) : d ? dishPW(d) : 0; }
 function bestAlt(r, key, g, avoid) {
   const alts = (SUBS[key] || []).filter(k => !avoid.has(k));
   let best = null, bs = 1e9;
@@ -401,6 +412,7 @@ function renderRecipe(id) {
   h += `<p class="hint" style="margin-top:8px">${esc(mode === "fit" ? T.modeFitD : T.modeClassicD)}</p>`;
   h += `<div id="mac">${macroBlock(r)}</div>`;
   h += `<div class="servrow"><span>${esc(T.servings)}</span><div class="qty"><button data-sv="-1" aria-label="−">−</button><input id="svn" type="number" inputmode="numeric" min="1" value="${servOf(r)}" aria-label="${esc(T.servings)}"><button data-sv="1" aria-label="+">+</button></div></div>`;
+  h += `<div class="servrow"><span>${esc(T.pwT)}</span><div class="qty"><input id="rpw" type="number" inputmode="numeric" min="1" value="${recPW(r)}" aria-label="${esc(T.pwT)}"><span class="x">${esc(T.grams)}</span></div></div><p class="hint">${esc(pwts[r.id] ? T.pwOwn : T.pwHint)}</p>`;
   if (r.items.length || r.shop) h += `<div class="row2"><button class="btn" id="myVer">${esc(T.myVersion)}</button></div>`;
   if (r.video) h += `<div class="box video"><a class="btn main" href="${esc(r.video)}" target="_blank" rel="noopener">${esc(T.vid)}</a></div>`;
   h += `<h3>${esc(T.ingh)}</h3>`;
@@ -553,10 +565,14 @@ function renderDay() {
   h += `<div class="row2"><button class="btn" id="copyY">${esc(T.copyY)}</button><a class="btn" href="#mine">${esc(T.navMine)}</a></div>`;
   const row = (e, i) => {
     const m = entryMacros(e);
+    const pw = e.t === "p" ? 0 : entryPW(e), byG = pw && e.u === "g";
+    const ub = pw ? `<button class="ub" data-eu="${i}" aria-label="${esc(byG ? T.byServ : T.byGrams)}">${esc(byG ? T.portions : T.grams)}</button>` : "";
     const qty = e.t === "p"
       ? `<div class="qty"><input type="number" inputmode="decimal" min="0" data-eg="${i}" value="${r0(e.g)}" aria-label="${esc(T.grams)}"><span class="x">${esc(T.grams)}</span><button data-erm="${i}" aria-label="${esc(T.remove)}">✕</button></div>`
-      : `<div class="qty"><button data-en="${i}" data-d="-0.5" aria-label="−">−</button><span style="min-width:34px;text-align:center;font-weight:800">${fnum(e.n)}</span><button data-en="${i}" data-d="0.5" aria-label="+">+</button><button data-erm="${i}" aria-label="${esc(T.remove)}">✕</button></div>`;
-    return `<div class="entry"><div><div class="nm">${esc(entryName(e))}</div><div class="sub2">${e.t === "p" ? "" : fnum(e.n) + " " + esc(T.portions) + " · "}${esc(fmtM(m))}</div></div>${qty}</div>`;
+      : byG ? `<div class="qty"><input type="number" inputmode="decimal" min="0" data-eng="${i}" value="${r0(e.n * pw)}" aria-label="${esc(T.grams)}"><span class="x">${esc(T.grams)}</span>${ub}<button data-erm="${i}" aria-label="${esc(T.remove)}">✕</button></div>`
+      : `<div class="qty"><button data-en="${i}" data-d="-0.5" aria-label="−">−</button><span style="min-width:34px;text-align:center;font-weight:800">${fnum(e.n)}</span><button data-en="${i}" data-d="0.5" aria-label="+">+</button>${ub}<button data-erm="${i}" aria-label="${esc(T.remove)}">✕</button></div>`;
+    const amt = e.t === "p" ? "" : (byG ? `${fnum(Math.round(e.n * 100) / 100)} ${T.portions}` : fnum(e.n) + " " + T.portions + (pw ? ` ≈ ${gfmt(r10(e.n * pw))}` : "")) + " · ";
+    return `<div class="entry"><div><div class="nm">${esc(entryName(e))}</div><div class="sub2">${esc(amt)}${esc(fmtM(m))}</div></div>${qty}</div>`;
   };
   h += SLOTS.map(sl => { const it = list.map((e, i) => [e, i]).filter(([e]) => entrySlot(e) === sl), kc = it.reduce((a, [e]) => a + entryMacros(e)[0], 0);
     return `<section class="meal"><div class="mhd"><b>${esc(T.slot[sl])}</b><span>${it.length ? r0(ek(kc)) + " " + esc(T.kcal) : ""}</span><button class="rbtn madd" data-addm="${sl}" aria-label="${esc(T.addProd)} · ${esc(T.slot[sl])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>${it.length ? `<div class="entries">${it.map(([e, i]) => row(e, i)).join("")}</div>` : ""}</section>`; }).join("");
@@ -813,6 +829,7 @@ function renderBuilder() {
   if (!draft) draft = {id: null, name: "", serv: 1, items: []};
   let h = `<button class="back" id="backMine">← ${esc(T.navMine)}</button>`;
   h += `<div class="grid2"><label class="field">${esc(T.dishName)}<input id="dn" value="${esc(draft.name)}"></label><label class="field">${esc(T.servings)}<input id="dsv" type="number" inputmode="numeric" min="1" value="${draft.serv}"></label></div>`;
+  h += `<label class="field">${esc(T.cwT)}<input id="dcw" type="number" inputmode="numeric" min="0" value="${draft.cw || ""}" placeholder="${esc(T.cwPh)}"></label>`;
   h += `<div class="phrow"><div class="dimg big" id="dimgPrev">${dishImg(draft)}</div><div class="phbtns"><label class="btn" for="dph">${esc(T.photo)}</label><input id="dph" type="file" accept="image/*" hidden>${draft.photo ? `<button class="btn" id="phDel">${esc(T.photoDel)}</button>` : `<p class="subtle" style="margin:0">${esc(T.photoNote)}</p>`}</div></div>`;
   h += `<p class="lbl">${esc(T.ingredients)}</p><div class="entries" id="ditems" style="margin-top:0">` + draft.items.map((it, i) => {
     const nm = it.key ? fname(it.key) : it.name;
@@ -1720,6 +1737,7 @@ document.addEventListener("click", e => {
   if (el.closest("#addProd")) { openSheet("prod", {q: ""}); return; }
   if (el.closest("#shopAdd")) { openSheet("prod", {q: "", target: "shop"}); return; }
   const wt = el.closest("[data-wt]"); if (wt) { water[state.date] = Math.max(0, (water[state.date] || 0) + +wt.dataset.wt); saveW(); renderDay(); return; }
+  const eu = el.closest("[data-eu]"); if (eu) { const it = diary[state.date][+eu.dataset.eu]; it.u = it.u === "g" ? undefined : "g"; if (!it.u) it.n = Math.max(0.5, Math.round(it.n * 2) / 2); saveDiary(); renderDay(); return; }
   const en = el.closest("[data-en]"); if (en) { const it = diary[state.date][+en.dataset.en]; it.n = Math.max(0.5, Math.round((it.n + +en.dataset.d) * 2) / 2); saveDiary(); renderDay(); return; }
   const erm = el.closest("[data-erm]"); if (erm) { diary[state.date].splice(+erm.dataset.erm, 1); saveDiary(); renderDay(); return; }
   /* plan */
@@ -1771,6 +1789,7 @@ document.addEventListener("click", e => {
   if (el.closest("#dSave")) {
     if (!draft.items.length) { toast(T.noIng); return; }
     draft.name = $("#dn").value.trim() || T.untitled; draft.serv = Math.max(1, +$("#dsv").value || 1);
+    const cw = Math.round(+$("#dcw").value || 0); if (cw > 0) draft.cw = cw; else delete draft.cw;
     if (draft.id) { const i = dishes.findIndex(x => x.id === draft.id); dishes[i] = draft; } else { draft.id = Date.now().toString(36); dishes.push(draft); }
     if (!saveDishes() && draft.photo) { delete draft.photo; saveDishes(); toast(T.photoFail); } else toast(T.saved);
     draft = null; location.hash = "mine"; return;
@@ -1825,6 +1844,8 @@ document.addEventListener("change", e => {
   if (e.target.id === "bkFile") { const f = e.target.files && e.target.files[0]; if (f) { const r = new FileReader(); r.onload = () => restoreBackup(String(r.result)); r.readAsText(f); } return; }
   const id = e.target.id;
   if (id === "fk") state.kcal = e.target.value; else if (id === "fp") state.prot = e.target.value; else if (id === "fs") state.sort = e.target.value; else if (id === "fv") state.veg = e.target.value;
+  else if (id === "rpw") { const r = R.find(x => x.id === curRecipeId()), v = Math.round(+e.target.value || 0); if (v > 0 && v !== recPW(r)) pwts[r.id] = v; else if (!v) delete pwts[r.id]; store.set("brfy-pw", JSON.stringify(pwts)); renderRecipe(r.id); return; }
+  else if (e.target.dataset.eng != null) { const it = diary[state.date][+e.target.dataset.eng], pw = entryPW(it); if (pw) it.n = Math.max(0, +e.target.value || 0) / pw; saveDiary(); renderDay(); return; }
   else if (id === "svn") { const r = R.find(x => x.id === curRecipeId()); state.serv[r.id] = Math.max(1, Math.round(+e.target.value || 1)); renderRecipe(r.id); return; }
   else if (id === "pa" || id === "ph" || id === "pw") return;
   else if (id === "pact") { prof.act = e.target.value; saveProf(); renderMe(); return; }
