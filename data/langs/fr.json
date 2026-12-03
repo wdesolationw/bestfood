@@ -420,7 +420,8 @@
     "byServ": "Noter en portions",
     "cwT": "Poids du plat cuisiné entier, g",
     "cwPh": "facultatif",
-    "amountT": "Quantité"
+    "amountT": "Quantité",
+    "howT": "Pas à pas, si tu débutes en cuisine"
   },
   "quick": ["pâtes", "riz", "poulet", "fromage blanc", "banane", "chocolat"],
   "stop": ["avec", "et", "de", "du", "des", "le", "la", "les", "au", "aux", "un", "une"],
@@ -4182,5 +4183,334 @@
         "Ajoute la menthe et sers bien frais."
       ]
     }
+  },
+  "how": {
+    "eggs": [
+      "Comment cuire des œufs",
+      [
+        "Sors les œufs du frigo 10–15 minutes avant : très froids, ils se fendent souvent dans l'eau bouillante.",
+        "Prends une casserole où les œufs tiennent en une seule couche. Remplis-la d'eau un peu plus qu'à moitié, pour les couvrir de 1–2 cm.",
+        "Mets la casserole sur feu vif, ajoute une pincée de sel et couvre : l'eau bout plus vite.",
+        "Attends une forte ébullition : de grosses bulles sur toute la surface. Retire le couvercle et baisse à feu moyen.",
+        "Dépose les œufs un par un avec une cuillère, doucement, pour qu'ils ne heurtent pas le fond.",
+        "Lance tout de suite un minuteur : 4 min — jaune coulant, 6 min — mollet, 8 min — presque ferme, 9–10 min — dur.",
+        "Pendant la cuisson, remplis un bol d'eau froide du robinet, avec des glaçons si tu en as.",
+        "Quand le minuteur sonne, plonge les œufs dans l'eau froide avec la cuillère pendant 3–5 minutes : la cuisson s'arrête et ils s'écalent facilement.",
+        "Pour écaler : tape l'œuf sur la table, roule-le sous la paume et commence par le gros bout, où se trouve la poche d'air."
+      ]
+    ],
+    "pasta": [
+      "Comment cuire des pâtes",
+      [
+        "Prends une grande casserole : environ 1 litre d'eau pour 100 g de pâtes. Remplis, couvre et mets sur feu vif.",
+        "Quand l'eau bout à gros bouillons, sale : environ 1 cuillère à café par litre. Ça peut mousser, c'est normal.",
+        "Ajoute les pâtes et remue aussitôt pour qu'elles n'accrochent pas au fond. Ne recouvre plus, sinon ça déborde.",
+        "Regarde le temps sur le paquet et lance un minuteur. Si elles finissent dans une sauce, compte 1–2 minutes de moins.",
+        "Remue toutes les deux minutes. Garde un feu qui fait bouillonner l'eau sans qu'elle déborde.",
+        "Une minute avant la fin, pêche une pâte et goûte : tendre, avec un léger croquant au centre.",
+        "Mets une passoire dans l'évier et égoutte en tenant la casserole à deux mains avec des maniques, inclinée loin de toi pour que la vapeur ne te brûle pas le visage.",
+        "Ne rince pas les pâtes : la sauce accroche mieux."
+      ]
+    ],
+    "rice": [
+      "Comment cuire le riz",
+      [
+        "Mesure le riz avec un verre ou une tasse et retiens la quantité.",
+        "Rince le riz dans un bol ou une passoire à l'eau froide 3–4 fois en le frottant avec les mains, jusqu'à ce que l'eau soit presque claire. Il ne collera pas.",
+        "Mets-le dans une casserole à fond épais avec deux fois son volume d'eau (1 tasse de riz — 2 tasses d'eau). Une pincée de sel.",
+        "Porte à ébullition sur feu vif, sans couvercle.",
+        "Dès que ça bout, baisse au minimum, couvre bien et compte 15 minutes (riz complet : 25–30 minutes).",
+        "Ne soulève pas le couvercle et ne remue pas pendant la cuisson : la vapeur s'échappe et le riz cuit mal.",
+        "Après 15 minutes, regarde : il ne doit plus rester d'eau au fond. Sinon, encore 2–3 minutes.",
+        "Retire du feu, laisse couvert 10 minutes de plus, puis égrène à la fourchette."
+      ]
+    ],
+    "grains": [
+      "Comment cuire céréales et lentilles",
+      [
+        "Étale les grains sur une assiette claire et retire cailloux et grains foncés. Rince-les dans une passoire à l'eau froide.",
+        "Eau en volume : sarrasin, boulgour et millet — 1 : 2, quinoa — 1 : 2, lentilles corail — 1 : 2,5, semoule de couscous — 1 : 1,5.",
+        "Pour sarrasin, boulgour, quinoa, millet et lentilles : ajoute l'eau et le sel et porte à ébullition sur feu vif, sans couvercle.",
+        "Quand ça bout, baisse à feu doux, couvre et laisse cuire : sarrasin et millet 15–20 min, boulgour et quinoa 12–15 min, lentilles corail 10–15 min, vertes 25–30 min.",
+        "C'est prêt quand l'eau est absorbée et les grains tendres. S'ils sont tendres mais qu'il reste de l'eau, égoutte.",
+        "La semoule ne cuit pas : verse dessus de l'eau bouillante de la bouilloire, sale, couvre 5 minutes, puis égrène à la fourchette.",
+        "Après cuisson, laisse reposer couvert 5–10 minutes pour que ce soit bien détaché."
+      ]
+    ],
+    "potato": [
+      "Comment cuire des pommes de terre",
+      [
+        "Brosse les pommes de terre sous l'eau. Si la recette le dit, épluche-les avec un économe, en allant loin de toi.",
+        "Coupe les grosses en deux ou en quatre pour que tous les morceaux aient la même taille et cuisent ensemble.",
+        "Mets-les dans une casserole et couvre d'eau froide de 2 cm. Froide : elles cuisent de façon régulière.",
+        "Sale (1 cuillère à café par litre), couvre et mets sur feu vif.",
+        "Quand ça bout, baisse à feu moyen et entrouvre le couvercle pour éviter de déborder. Cuis 15–20 minutes (entières 20–25).",
+        "Teste avec un couteau ou une fourchette : il doit entrer facilement, sans forcer.",
+        "Égoutte dans une passoire ou en retenant le couvercle, la casserole tenue avec des maniques et inclinée loin de toi."
+      ]
+    ],
+    "porridge": [
+      "Comment cuire un porridge",
+      [
+        "Prends une casserole haute : le lait monte en mousse en bouillant et peut déborder.",
+        "Verse le lait ou l'eau, mets sur feu moyen et reste près de la plaque.",
+        "Quand de petites bulles apparaissent au bord et que la mousse monte, baisse tout de suite à feu doux.",
+        "Verse les flocons ou la semoule en pluie fine en remuant sans arrêt pour éviter les grumeaux. La semoule, très lentement.",
+        "Cuis à feu doux en remuant toutes les 1–2 minutes et en raclant le fond pour que ça n'attache pas.",
+        "Les flocons d'avoine cuisent en 3–5 minutes, l'avoine épointée en 10–15, la semoule en 3–4. Ça épaissit encore en reposant.",
+        "Retire du feu, couvre 2–3 minutes, puis ajoute fruits rouges, miel ou noix."
+      ]
+    ],
+    "omelet": [
+      "Comment faire une omelette ou des œufs brouillés",
+      [
+        "Casse les œufs dans un bol : tape-les sur le bord et écarte la coquille avec les pouces. Si un bout de coquille tombe, repêche-le avec une demi-coquille.",
+        "Ajoute une pincée de sel et bats à la fourchette 30–40 secondes, jusqu'à ce que blancs et jaunes soient bien mélangés.",
+        "Chauffe la poêle à feu moyen 1–2 minutes, ajoute un peu d'huile et étale-la.",
+        "Verse une goutte d'œuf : si elle grésille et blanchit aussitôt, verse le reste.",
+        "Pour l'omelette : verse les œufs, baisse à feu doux et couvre 3–5 minutes, jusqu'à ce que le dessus ne soit plus liquide.",
+        "Pour les brouillés : pousse lentement la spatule sur le fond, des bords vers le centre, en rassemblant des grumeaux moelleux, 2–3 minutes.",
+        "Retire-les quand ils sont encore un peu baveux : ils finissent de cuire dans la poêle chaude."
+      ]
+    ],
+    "pancake": [
+      "Comment cuire pancakes et galettes",
+      [
+        "Chauffe la poêle à feu moyen 2 minutes et graisse-la d'une fine couche d'huile avec du papier absorbant ou un pinceau.",
+        "Teste la chaleur : une goutte de pâte doit grésiller tout de suite. Sinon la poêle est froide et ça va coller.",
+        "Dépose la pâte à la cuillère en laissant de l'espace : elle s'étale.",
+        "N'y touche pas avant que des bulles apparaissent dessus et que les bords deviennent mats (1,5–3 minutes).",
+        "Soulève un bord avec la spatule : si le dessous est doré, retourne d'un geste rapide.",
+        "Cuis l'autre face 1–2 minutes. Brûlé dehors et cru dedans ? Baisse le feu.",
+        "Le premier rate souvent : c'est normal, il sert à régler le feu."
+      ]
+    ],
+    "mince": [
+      "Comment faire revenir de la viande hachée",
+      [
+        "Sors la viande hachée du frigo 10 minutes avant.",
+        "Chauffe la poêle à feu vif 1–2 minutes, ajoute une cuillère d'huile et laisse-la chauffer 30 secondes.",
+        "Pose la viande en un seul bloc et n'y touche pas 2 minutes : elle dore au lieu de bouillir dans son jus.",
+        "Émiette-la avec une spatule ou une cuillère en bois en écrasant les morceaux.",
+        "Remue chaque minute. Le jus sort d'abord : continue jusqu'à ce qu'il s'évapore et que la viande grésille.",
+        "C'est cuit quand il ne reste plus de rose, en général après 7–10 minutes.",
+        "Après la viande crue, lave tes mains, la planche et le couteau à l'eau chaude savonneuse."
+      ]
+    ],
+    "steak": [
+      "Comment cuire un steak à la poêle",
+      [
+        "Sors la viande du frigo 30 minutes avant pour qu'elle soit à température ambiante.",
+        "Sèche-la avec du papier absorbant sur toutes les faces : une viande sèche dore mieux. Sale juste avant la cuisson.",
+        "Chauffe la poêle à feu vif 3–4 minutes jusqu'à ce qu'elle fume légèrement, puis ajoute un peu d'huile.",
+        "Pose le steak en l'éloignant de toi pour que l'huile ne t'éclabousse pas la main, et ne le bouge pas pendant 2–3 minutes.",
+        "Retourne-le avec une pince et cuis l'autre face autant. Pour 2 cm : 2–3 min par face — saignant, 4 — à point, 5–6 — bien cuit.",
+        "Pose-le sur une planche et laisse reposer 5 minutes : le jus se répartit et ne coule pas à la découpe.",
+        "Tranche perpendiculairement aux fibres : la viande sera plus tendre."
+      ]
+    ],
+    "fish": [
+      "Comment cuire le poisson",
+      [
+        "S'il est surgelé, décongèle-le au frigo toute une nuit ou dans un sachet fermé dans de l'eau froide pendant 1 heure.",
+        "Sèche le filet avec du papier absorbant sur toutes les faces, sale et poivre.",
+        "Au four : sur une plaque recouverte de papier cuisson, 12–18 minutes à 200 °C selon l'épaisseur.",
+        "À la poêle : chauffe l'huile à feu moyen, pose le poisson côté peau 3–4 minutes, retourne et encore 2–3 minutes.",
+        "Ne le retourne qu'une fois, avec une spatule large : il est fragile et se casse facilement.",
+        "Teste la partie la plus épaisse à la fourchette : le poisson doit être opaque et se détacher facilement en lamelles."
+      ]
+    ],
+    "shrimp": [
+      "Comment cuire crevettes et calamars",
+      [
+        "Décongèle les crevettes : couvre-les d'eau froide 10–15 minutes ou laisse-les au frigo une nuit. Sèche-les.",
+        "Si elles ont leur carapace, décortique-les avec les doigts en commençant par les pattes, puis retire la queue.",
+        "Chauffe l'huile dans une poêle à feu moyen et dispose les crevettes en une seule couche.",
+        "Cuis 1–2 minutes, retourne et encore 1–2 minutes. Les crevettes crues sont prêtes quand elles sont roses et courbées en « C ».",
+        "Les crevettes déjà cuites (roses) n'ont besoin que de 1–2 minutes pour chauffer, sinon elles deviennent caoutchouteuses.",
+        "Le calamar se cuit très vite : 1–2 minutes à feu vif ou 1 minute dans l'eau bouillante. Plus longtemps, il durcit."
+      ]
+    ],
+    "chicken": [
+      "Comment savoir si le poulet est cuit",
+      [
+        "Avant la cuisson, sèche le poulet avec du papier absorbant. Ne le rince pas sous le robinet : les éclaboussures répandent les bactéries dans la cuisine.",
+        "Coupe le poulet cru sur une planche à part, puis lave tes mains, la planche et le couteau au savon.",
+        "Pour vérifier, fais une entaille au couteau dans la partie la plus épaisse.",
+        "Le poulet cuit est blanc à l'intérieur, sans rose, et le jus qui sort est clair.",
+        "S'il est rose ou que le jus est trouble et rosé, cuis encore 3–5 minutes et vérifie à nouveau.",
+        "Le plus précis est un thermomètre de cuisine : au moins 74 °C au centre.",
+        "Laisse reposer le poulet cuit 3–5 minutes avant de le couper pour qu'il reste juteux."
+      ]
+    ],
+    "oven": [
+      "Comment utiliser le four",
+      [
+        "Avant de l'allumer, sors les plaques et moules rangés dedans.",
+        "Place la grille au milieu : c'est là que la chaleur est la plus régulière.",
+        "Choisis la chaleur haut et bas (le symbole à deux traits) et règle le thermostat sur la température voulue.",
+        "Attends 10–15 minutes qu'il chauffe. Sur beaucoup de fours, un voyant s'éteint quand c'est prêt.",
+        "Enfourne et sors les plats uniquement avec des maniques, et ouvre la porte en te mettant sur le côté : de la vapeur brûlante s'échappe.",
+        "N'ouvre pas la porte trop souvent : la température baisse à chaque fois. Premier coup d'œil pas avant la moitié du temps.",
+        "Pose le plat chaud sur un dessous-de-plat ou une planche, pas directement sur la table."
+      ]
+    ],
+    "simmer": [
+      "Comment mijoter à feu doux",
+      [
+        "Prends une cocotte ou casserole à fond épais avec couvercle : dans un récipient fin, ça attache.",
+        "Porte d'abord à ébullition à feu moyen : des bulles sur toute la surface.",
+        "Baisse aussitôt à feu doux : seules de petites bulles doivent remonter de temps en temps. C'est ça, « mijoter ».",
+        "Couvre. Si la sauce doit épaissir, laisse un espace entre le couvercle et la casserole.",
+        "Remue toutes les 10–15 minutes en raclant le fond. Si ça commence à attacher, ajoute 2–3 cuillères d'eau.",
+        "Si ça bouillonne de nouveau fort, le feu est trop vif : baisse encore."
+      ]
+    ],
+    "soup": [
+      "Comment faire bouillir de l'eau et cuire une soupe",
+      [
+        "Ne remplis pas la casserole à plus de 2/3, sinon elle déborde en bouillant.",
+        "Mets sur feu vif et couvre : avec un couvercle, l'eau bout 1,5 à 2 fois plus vite.",
+        "Bouillir, c'est quand de grosses bulles montent sur toute la surface. De petites bulles au fond, ce n'est pas encore bouillir.",
+        "Mets les aliments dans l'eau bouillante avec une cuillère ou une écumoire, près de la surface, pour ne pas t'éclabousser.",
+        "Si une mousse grise apparaît, retire-la à la cuillère ou à l'écumoire : le bouillon sera plus clair.",
+        "Quand la soupe bout, baisse à feu moyen ou doux et entrouvre le couvercle pour qu'elle ne déborde pas.",
+        "Tourne la queue de la casserole sur le côté pour ne pas la heurter par mégarde."
+      ]
+    ],
+    "steam": [
+      "Comment cuire à la vapeur",
+      [
+        "Verse 3–4 cm d'eau dans une casserole et porte à ébullition.",
+        "Pose dessus un panier vapeur, une passoire métallique : l'eau ne doit pas toucher les aliments.",
+        "Dispose les aliments en une couche et couvre bien.",
+        "Temps vapeur : brocoli et chou-fleur 5–7 min, carottes en rondelles 8–10, poisson 8–12, blanc de poulet 15–20 minutes.",
+        "Soulève le couvercle loin de toi : la vapeur brûle plus que l'eau bouillante.",
+        "Vérifie au couteau : les légumes doivent se piquer facilement sans se défaire."
+      ]
+    ],
+    "fry": [
+      "Comment bien poêler",
+      [
+        "Pose la poêle vide sur le feu et chauffe-la à feu moyen 1–2 minutes.",
+        "Ajoute 1–2 cuillères d'huile et incline la poêle pour couvrir le fond. Attends 30 secondes.",
+        "Teste la chaleur : un petit morceau doit grésiller aussitôt. S'il ne se passe rien, attends encore.",
+        "Dépose les aliments en t'éloignant pour que l'huile ne gicle pas sur ta main. En une seule couche : trop serrés, ils cuisent à l'étuvée au lieu de dorer.",
+        "Ne remue pas les 1–2 premières minutes pour qu'une croûte dorée se forme, puis retourne ou remue à la spatule.",
+        "Si l'huile fume ou crépite fort, baisse le feu. Si rien ne dore, monte-le.",
+        "N'éteins jamais une huile en feu avec de l'eau : couvre la poêle d'un couvercle et coupe le feu."
+      ]
+    ],
+    "blender": [
+      "Comment utiliser le blender",
+      [
+        "Garde le blender débranché pendant que tu montes le bol et la lame.",
+        "Le liquide d'abord (lait, eau, yaourt), puis le mou, et le dur et la glace par-dessus. La lame travaille mieux.",
+        "Ne dépasse pas le repère MAX ; pour du chaud ou du mousseux, pas plus de la moitié.",
+        "Ferme bien le couvercle et tiens-le avec la main en allumant.",
+        "Commence à vitesse basse 5–10 secondes, puis augmente et mixe 30–60 secondes jusqu'à ce que ce soit lisse.",
+        "Si ça ne tourne pas, éteins, remue à la cuillère et ajoute un peu de liquide. Ne mets jamais la main dans le bol quand il est branché.",
+        "Le mixeur plongeant se plonge dans le mélange avant d'allumer et se sort après avoir éteint, sinon ça éclabousse partout."
+      ]
+    ],
+    "onion": [
+      "Comment émincer un oignon",
+      [
+        "Pose la planche sur un torchon humide pour qu'elle ne glisse pas. Prends un couteau bien aiguisé : un couteau émoussé dérape et est plus dangereux.",
+        "Coupe le haut de l'oignon mais garde la racine : elle tient les couches ensemble. Retire la peau sèche.",
+        "Coupe l'oignon en deux de haut en bas, à travers la racine, et pose les moitiés côté coupé en bas pour qu'elles ne roulent pas.",
+        "Tiens-le « en griffe » : bouts des doigts repliés, la lame glisse le long des phalanges. Comme ça, tu ne te coupes pas.",
+        "Pour des dés : fais des entailles dans la longueur sans couper la racine, puis tranche en travers : tu obtiens de petits dés.",
+        "Pour des demi-rondelles : tranche simplement la moitié en travers, finement.",
+        "Pour moins pleurer, mets l'oignon 10 minutes au frigo et utilise un couteau aiguisé."
+      ]
+    ],
+    "garlic": [
+      "Comment préparer l'ail",
+      [
+        "Sépare les gousses en appuyant sur la tête avec la paume.",
+        "Pose une gousse sur la planche, place le plat d'un couteau large dessus et appuie avec la paume : la peau craque et s'enlève facilement.",
+        "Coupe le bout dur.",
+        "Pour hacher : tranche finement, puis en travers, et hache encore en tenant la pointe du couteau avec l'autre main.",
+        "Tu peux aussi utiliser un presse-ail ou le côté le plus fin de la râpe.",
+        "L'ail brûle en quelques secondes : ajoute-le en fin de cuisson et pas plus de 30–60 secondes, jusqu'à ce qu'il sente bon."
+      ]
+    ],
+    "knife": [
+      "Comment couper en sécurité",
+      [
+        "Mets du papier absorbant humide sous la planche pour qu'elle ne bouge pas.",
+        "Utilise un couteau aiguisé : un couteau émoussé demande de la force et dérape plus facilement.",
+        "Ce qui est rond (carotte, courgette, pomme de terre), coupe-le d'abord en deux dans la longueur et pose-le côté coupé pour qu'il ne roule pas.",
+        "Tiens l'aliment « en griffe » : bouts des doigts repliés, la lame contre les phalanges.",
+        "Dés : coupe en tranches, les tranches en bâtonnets, les bâtonnets en travers. Lanières : pareil sans la dernière étape.",
+        "Essaie de faire des morceaux de même taille pour qu'ils cuisent en même temps.",
+        "Ne rattrape jamais un couteau qui tombe : recule. Lave-le juste après usage et ne le laisse pas dans l'évier."
+      ]
+    ],
+    "grate": [
+      "Comment utiliser la râpe",
+      [
+        "Pose la râpe sur une assiette ou une planche et tiens la poignée avec ta main libre.",
+        "Le gros côté pour le fromage, la carotte, la courgette ; le fin pour l'ail, le gingembre, le zeste et le parmesan.",
+        "Râpe de haut en bas en appuyant légèrement.",
+        "Ne râpe pas jusqu'au bout : mets de côté les 2–3 derniers cm ou coupe-les au couteau pour ne pas t'écorcher les doigts.",
+        "Le fromage mou se râpe mieux après 15 minutes au congélateur."
+      ]
+    ],
+    "thaw": [
+      "Comment décongeler",
+      [
+        "Le mieux : passer l'aliment du congélateur au frigo la veille (8–12 heures).",
+        "Méthode rapide : mets-le dans un sachet bien fermé dans un bol d'eau froide. Change l'eau toutes les 30 minutes. Un filet décongèle en 1–2 heures.",
+        "Ne décongèle pas viande ou poisson sur le plan de travail à température ambiante : les bactéries se multiplient vite en surface.",
+        "Légumes et épinards surgelés peuvent aller directement dans le plat sans décongeler : cuis juste 2–3 minutes de plus.",
+        "Ne recongèle pas une viande crue décongelée."
+      ]
+    ],
+    "marinate": [
+      "Comment faire mariner",
+      [
+        "Mélange tous les ingrédients de la marinade dans un bol ou un sachet zip.",
+        "Ajoute la viande, le poisson ou le tofu et mélange avec les mains ou malaxe le sachet pour que tout soit enrobé.",
+        "Couvre le bol de film ou ferme le sachet en chassant l'air, et mets au frigo, pas sur le plan de travail.",
+        "Durée : poisson et crevettes 15–30 minutes, poulet de 30 minutes à une nuit, bœuf 2–12 heures.",
+        "Avant de cuire, égoutte l'excès de marinade et sèche les morceaux : c'est ce qui donne une croûte.",
+        "Ne mange pas crue une marinade qui a contenu de la viande crue ; seulement après l'avoir fait bouillir."
+      ]
+    ],
+    "dough": [
+      "Comment pétrir une pâte",
+      [
+        "Pèse tout à l'avance. Tamise la farine ou aère-la à la cuillère : la pâte sera plus légère.",
+        "Mélange les ingrédients secs dans un grand bol, creuse un puits au centre et verse les liquides.",
+        "Remue à la cuillère du centre vers les bords jusqu'à former une boule.",
+        "Pose-la sur le plan fariné et pétris : pousse la pâte avec la paume loin de toi, replie-la en deux et tourne d'un quart de tour.",
+        "Si elle colle beaucoup, ajoute un peu de farine ; si elle se déchire, mouille-toi les mains.",
+        "Elle est prête quand elle est lisse et élastique : un creux fait au doigt se comble lentement."
+      ]
+    ],
+    "taste": [
+      "Comment assaisonner « selon le goût »",
+      [
+        "« Selon le goût » veut dire que c'est toi qui décides de la quantité. Commence petit : saler est facile, dessaler difficile.",
+        "Ajoute une pincée de sel (ce qui tient entre trois doigts), remue et attends 30 secondes.",
+        "Prends-en un peu avec une cuillère propre, souffle et goûte. Ne lèche pas la cuillère pour la remettre dedans.",
+        "Si c'est fade, encore une pincée. Si c'est « plat », sans éclat, quelques gouttes de jus de citron.",
+        "Trop salé ? Ajoute de l'eau, un accompagnement non salé ou une cuillère de crème ou de yaourt.",
+        "Pense que le fromage, la sauce soja et le bouillon cube sont déjà salés."
+      ]
+    ],
+    "store": [
+      "Comment conserver les plats en boîtes",
+      [
+        "Laisse refroidir le plat couvercle ouvert 20–30 minutes, mais pas plus de 2 heures à température ambiante.",
+        "Répartis avec une cuillère propre ; garde la sauce et le croquant (noix, croûtons) à part si possible.",
+        "Ferme les couvercles et mets au frigo. Note la date de cuisson sur le couvercle.",
+        "Un plat avec viande, poisson ou céréales se garde 3–4 jours au frigo. Au-delà, congèle-le.",
+        "Réchauffe jusqu'à ce que ce soit chaud au centre : 2–3 minutes au micro-ondes, en remuant à mi-temps, couvercle non clipsé.",
+        "Si le plat sent différemment ou devient gluant, jette-le sans goûter."
+      ]
+    ]
   }
 }

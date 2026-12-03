@@ -415,7 +415,8 @@
     "byServ": "Log in servings",
     "cwT": "Weight of the whole cooked dish, g",
     "cwPh": "optional",
-    "amountT": "How much"
+    "amountT": "How much",
+    "howT": "Step by step, if you're new to cooking"
   },
   "quick": ["pasta", "rice", "chicken", "cottage cheese", "banana", "chocolate"],
   "stop": ["with", "and", "the", "a", "of", "in"],
@@ -4143,5 +4144,334 @@
       "n": "Ayran",
       "s": ["Whisk the yogurt with cold water and a pinch of salt.", "Add mint and serve chilled."]
     }
+  },
+  "how": {
+    "eggs": [
+      "How to boil eggs",
+      [
+        "Take the eggs out of the fridge 10–15 minutes before cooking: very cold eggs often crack in boiling water.",
+        "Pick a pot where the eggs fit in one layer. Fill it a little over halfway with water, enough to cover the eggs by 1–2 cm.",
+        "Put the pot on the stove over high heat, add a pinch of salt and cover with a lid so the water boils faster.",
+        "Wait for a full boil: big bubbles all over the surface. Take off the lid and turn the heat down to medium.",
+        "Lower the eggs in gently with a spoon, one at a time, so they don't hit the bottom.",
+        "Start a timer right away: 4 min — runny yolk, 6 min — jammy, 8 min — almost firm, 9–10 min — hard-boiled.",
+        "While they cook, fill a bowl with cold tap water; add ice if you have it.",
+        "When the timer goes off, move the eggs into the cold water with a spoon for 3–5 minutes so they stop cooking and peel easily.",
+        "To peel: tap the egg on the table, roll it under your palm and start peeling from the wide end, where the air pocket is."
+      ]
+    ],
+    "pasta": [
+      "How to cook pasta",
+      [
+        "Use a big pot: about 1 litre of water per 100 g of pasta. Fill it, cover and put it on high heat.",
+        "When the water is at a full boil, add salt: about 1 teaspoon per litre. It may foam up — that's normal.",
+        "Add the pasta and stir right away so it doesn't stick to the bottom. Don't cover it again or it will boil over.",
+        "Check the cooking time on the package and set a timer. If the pasta will be heated in a sauce later, cook it 1–2 minutes less.",
+        "Stir every couple of minutes. Keep the heat so the water bubbles but doesn't spill.",
+        "A minute before the end, fish out one piece and taste it: it should be soft with a slight bite in the middle.",
+        "Put a colander in the sink and drain, holding the pot with oven gloves in both hands and tilting it away from you so the steam doesn't burn your face.",
+        "Don't rinse the pasta: sauce clings better to unrinsed pasta."
+      ]
+    ],
+    "rice": [
+      "How to cook rice",
+      [
+        "Measure the rice with a glass or mug and remember how much you used.",
+        "Put the rice in a bowl or sieve and rinse with cold water 3–4 times, rubbing it with your hands, until the water is almost clear. This keeps it from sticking.",
+        "Move the rice to a heavy pot and add twice its volume of water (1 mug rice — 2 mugs water). Add a pinch of salt.",
+        "Bring to a boil over high heat, uncovered.",
+        "As soon as it boils, turn the heat to the lowest setting, cover tightly and set a timer for 15 minutes (brown rice: 25–30 minutes).",
+        "Don't lift the lid or stir while it cooks — you'll let the steam out and it will cook unevenly.",
+        "After 15 minutes, check: there should be no water left at the bottom. If there is, give it 2–3 more minutes.",
+        "Take off the heat, leave covered for 10 more minutes, then fluff with a fork."
+      ]
+    ],
+    "grains": [
+      "How to cook grains and lentils",
+      [
+        "Spread the grains on a light plate and pick out any stones or dark grains. Rinse in a sieve under cold water.",
+        "Water by volume: buckwheat, bulgur and millet — 1 : 2, quinoa — 1 : 2, red lentils — 1 : 2.5, couscous — 1 : 1.5.",
+        "For buckwheat, bulgur, quinoa, millet and lentils: add the water and salt and bring to a boil over high heat, uncovered.",
+        "Once boiling, turn to low, cover and cook: buckwheat and millet 15–20 min, bulgur and quinoa 12–15 min, red lentils 10–15 min, green lentils 25–30 min.",
+        "They're done when the water is absorbed and the grains are soft. If they're soft but water is left, drain it.",
+        "Couscous isn't boiled: pour boiling water from the kettle over it, add salt, cover for 5 minutes, then fluff with a fork.",
+        "After cooking, let the grains stand covered for 5–10 minutes so they turn fluffy."
+      ]
+    ],
+    "potato": [
+      "How to boil potatoes",
+      [
+        "Scrub the potatoes under running water. If the recipe says so, peel them with a peeler, moving away from you.",
+        "Cut large potatoes into halves or quarters so all the pieces are about the same size and cook at the same time.",
+        "Put them in a pot and cover with cold water by 2 cm. Cold water makes them cook evenly.",
+        "Add salt (1 teaspoon per litre), cover and put on high heat.",
+        "When it boils, turn down to medium and set the lid slightly ajar so it doesn't boil over. Cook 15–20 minutes (whole potatoes 20–25).",
+        "Check with a knife or fork: it should slide in easily.",
+        "Drain through a colander or holding the lid, gripping the pot with oven gloves and tilting it away from you."
+      ]
+    ],
+    "porridge": [
+      "How to cook porridge",
+      [
+        "Use a taller pot: milk foams up when it boils and can spill over.",
+        "Pour in the milk or water, put on medium heat and stay by the stove.",
+        "When small bubbles appear at the edges and foam starts rising, turn the heat down to low right away.",
+        "Pour in the oats or grains in a thin stream, stirring all the time so no lumps form. Add semolina especially slowly.",
+        "Cook on low heat, stirring every 1–2 minutes and scraping the bottom so it doesn't burn.",
+        "Rolled oats usually take 3–5 minutes, steel-cut oats 10–15, semolina 3–4. Porridge thickens more as it stands.",
+        "Take off the heat, cover for 2–3 minutes, then add berries, honey or nuts."
+      ]
+    ],
+    "omelet": [
+      "How to make an omelet or scrambled eggs",
+      [
+        "Crack the eggs into a bowl: tap each one on the rim and pull the shell apart with your thumbs. If a bit of shell falls in, scoop it out with a half shell.",
+        "Add a pinch of salt and beat with a fork for 30–40 seconds until whites and yolks are evenly mixed.",
+        "Heat the pan on medium for 1–2 minutes, add a little oil and spread it over the bottom.",
+        "Drop a little egg in: if it sizzles and turns white right away, pour in the rest.",
+        "For an omelet: pour in the eggs, turn the heat to low and cover for 3–5 minutes until the top is no longer runny.",
+        "For scrambled eggs: slowly push the spatula across the bottom from the edges to the centre, gathering soft curds, for 2–3 minutes.",
+        "Take them off the heat while they're still slightly moist: they'll finish cooking in the hot pan."
+      ]
+    ],
+    "pancake": [
+      "How to fry pancakes and fritters",
+      [
+        "Heat the pan on medium for 2 minutes and grease it with a thin layer of oil using a paper towel or a brush.",
+        "Test the heat: a drop of batter should sizzle at once. If it doesn't, the pan is too cold and they'll stick.",
+        "Spoon in the batter, leaving room between them — they spread.",
+        "Don't touch them until bubbles appear on top and the edges look matte (1.5–3 minutes).",
+        "Lift one edge with a spatula: if the bottom is golden, flip in one quick movement.",
+        "Cook the other side 1–2 minutes. If they burn outside but are raw inside, lower the heat.",
+        "The first one often fails — that's normal, it helps you find the right heat."
+      ]
+    ],
+    "mince": [
+      "How to brown ground meat",
+      [
+        "Take the mince out of the fridge 10 minutes before cooking.",
+        "Heat the pan on high for 1–2 minutes, add a spoon of oil and let it heat for 30 seconds.",
+        "Put the mince in as one piece and leave it for 2 minutes — it will brown instead of stewing in its juices.",
+        "Break it up into small pieces with a spatula or wooden spoon, mashing the lumps.",
+        "Stir every minute. Juices will come out first — keep cooking until they evaporate and the meat sizzles.",
+        "It's done when no pink bits are left, usually after 7–10 minutes.",
+        "After handling raw mince, wash your hands, the board and the knife with hot soapy water."
+      ]
+    ],
+    "steak": [
+      "How to pan-fry a steak",
+      [
+        "Take the meat out of the fridge 30 minutes before cooking so it reaches room temperature.",
+        "Pat the steak dry with paper towels on all sides: dry meat browns better. Salt it just before cooking.",
+        "Heat the pan on high for 3–4 minutes until it barely smokes, then add a little oil.",
+        "Lay the steak down away from you so the oil doesn't splash your hand, and don't move it for 2–3 minutes.",
+        "Flip with tongs and cook the other side the same. For a 2 cm steak: 2–3 min per side — rare, 4 — medium, 5–6 — well done.",
+        "Move it to a board and let it rest 5 minutes so the juices settle and don't run out when you cut.",
+        "Slice across the grain — the meat will be more tender."
+      ]
+    ],
+    "fish": [
+      "How to cook fish",
+      [
+        "If the fish is frozen, thaw it in the fridge overnight or in a sealed bag in cold water for 1 hour.",
+        "Pat the fillet dry with paper towels on all sides, then season with salt and pepper.",
+        "In the oven: place on a tray lined with baking paper and bake at 200 °C for 12–18 minutes, depending on thickness.",
+        "In a pan: heat oil over medium, lay the fish skin side down and cook 3–4 minutes, flip and cook 2–3 more.",
+        "Turn the fish only once, with a wide spatula — it's delicate and breaks easily.",
+        "Check the thickest part with a fork: the fish should be opaque and flake apart easily."
+      ]
+    ],
+    "shrimp": [
+      "How to cook shrimp and squid",
+      [
+        "Thaw shrimp: cover with cold water for 10–15 minutes or leave in the fridge overnight. Pat dry.",
+        "If they have shells, peel them with your fingers starting from the legs, then pull off the tail.",
+        "Heat oil in a pan over medium and add the shrimp in one layer.",
+        "Cook 1–2 minutes, flip and cook 1–2 more. Raw shrimp are done when they turn pink and curl into a 'C'.",
+        "Pre-cooked (already pink) shrimp only need 1–2 minutes to warm up, or they turn rubbery.",
+        "Cook squid very quickly: 1–2 minutes on high heat or 1 minute in boiling water. Any longer and it gets tough."
+      ]
+    ],
+    "chicken": [
+      "How to tell when chicken is done",
+      [
+        "Before cooking, pat the chicken dry with paper towels. Don't rinse raw chicken under the tap — the splashes spread bacteria around the kitchen.",
+        "Cut raw chicken on a separate board, then wash your hands, the board and the knife with soap.",
+        "To check doneness, cut into the thickest part of the piece.",
+        "Cooked chicken is white inside with no pink, and the juices that run out are clear.",
+        "If it's pink inside or the juices are cloudy and pinkish, cook 3–5 more minutes and check again.",
+        "The most accurate way is a kitchen thermometer: at least 74 °C in the centre.",
+        "Let cooked chicken rest 3–5 minutes before slicing so it stays juicy."
+      ]
+    ],
+    "oven": [
+      "How to use the oven",
+      [
+        "Before turning it on, take out any trays and pans stored inside.",
+        "Put the rack in the middle — heat is most even there.",
+        "Set the mode to top and bottom heat (the icon with two lines) and the dial to the temperature you need.",
+        "Wait 10–15 minutes for it to heat up. In many ovens a light goes off when it's ready.",
+        "Put in and take out dishes only with oven gloves, and open the door leaning to the side: hot steam comes out.",
+        "Don't open the door often — the temperature drops every time. First check no earlier than halfway through.",
+        "Put a hot dish on a trivet or board, not straight on the table."
+      ]
+    ],
+    "simmer": [
+      "How to simmer and stew on low heat",
+      [
+        "Use a heavy pot or deep pan with a lid — food burns in thin pans.",
+        "First bring the dish to a boil over medium heat: bubbles all over the surface.",
+        "Then turn the heat down to low right away: only small bubbles should rise now and then. That's what 'simmer' means.",
+        "Cover with a lid. If the sauce needs to thicken, leave a gap between lid and pot.",
+        "Stir every 10–15 minutes, scraping the bottom. If anything starts sticking, add 2–3 spoons of water.",
+        "If it's bubbling hard again, the heat is too high — turn it down more."
+      ]
+    ],
+    "soup": [
+      "How to boil water and cook soup",
+      [
+        "Fill the pot no more than 2/3 full, or it will spill over when it boils.",
+        "Put it on high heat and cover — water boils 1.5–2 times faster with a lid.",
+        "Boiling means big bubbles rising all over the surface. Tiny bubbles on the bottom aren't boiling yet.",
+        "Put food into boiling water with a spoon or slotted spoon close to the surface so it doesn't splash you.",
+        "If grey foam appears on top, skim it off with a spoon — the broth will be clearer.",
+        "Once the soup boils, turn the heat to medium or low and set the lid slightly ajar so it doesn't boil over.",
+        "Turn the pot handle to the side so you don't knock it by accident."
+      ]
+    ],
+    "steam": [
+      "How to steam food",
+      [
+        "Pour 3–4 cm of water into a pot and bring to a boil.",
+        "Put a steamer basket, metal sieve or colander on top — the water shouldn't touch the food.",
+        "Lay the food in one layer and cover tightly.",
+        "Steaming times: broccoli and cauliflower 5–7 min, carrot rounds 8–10, fish 8–12, chicken breast 15–20 minutes.",
+        "Lift the lid away from you: steam burns worse than boiling water.",
+        "Check with a knife: vegetables should be easy to pierce but not falling apart."
+      ]
+    ],
+    "fry": [
+      "How to fry in a pan properly",
+      [
+        "Put the empty pan on the stove and heat it over medium for 1–2 minutes.",
+        "Add 1–2 spoons of oil and tilt the pan so it covers the bottom. Wait 30 seconds.",
+        "Test the heat: a small piece of food should sizzle at once. If it's silent, wait a bit longer.",
+        "Lay food in away from you so oil doesn't splash your hand. Keep it in one layer — crowded food steams instead of frying.",
+        "Don't stir for the first 1–2 minutes so a golden crust forms, then turn or stir with a spatula.",
+        "If the oil smokes or spits a lot, lower the heat. If food isn't browning, raise it.",
+        "Never put out burning oil with water: cover the pan with a lid and turn off the stove."
+      ]
+    ],
+    "blender": [
+      "How to use a blender",
+      [
+        "Keep the blender unplugged while you assemble the jar and blade.",
+        "Liquid goes in first (milk, water, yogurt), then soft things, and hard pieces and ice on top. This makes it easier for the blade.",
+        "Don't fill above the MAX line — fill no more than halfway with hot or foamy things.",
+        "Close the lid tightly and hold it with your hand when you switch on.",
+        "Start on low for 5–10 seconds, then go higher and blend 30–60 seconds until smooth.",
+        "If it won't move, switch off, stir with a spoon and add a little liquid. Never put your hand in the jar while it's plugged in.",
+        "Put a stick blender into the mixture before switching on and take it out after switching off, or it will splatter."
+      ]
+    ],
+    "onion": [
+      "How to chop an onion",
+      [
+        "Put the board on a damp towel so it doesn't slide. Use a sharp knife — a dull one slips and is more dangerous.",
+        "Cut off the top of the onion but leave the root — it holds the layers together. Peel off the dry skin.",
+        "Cut the onion in half from top to root and lay the halves cut side down so they don't roll.",
+        "Hold it with a 'claw': fingertips tucked in, the knife moving along your knuckles. That way you won't cut your fingers.",
+        "For dice: make lengthwise cuts without cutting through the root, then slice across — you get small cubes.",
+        "For half-rings: just slice the half across into thin slices.",
+        "To sting your eyes less, chill the onion in the fridge for 10 minutes and use a sharp knife."
+      ]
+    ],
+    "garlic": [
+      "How to prepare garlic",
+      [
+        "Separate the cloves by pressing on the head with your palm.",
+        "Lay a clove on the board, put the flat side of a wide knife on top and press with your palm — the skin cracks and comes off easily.",
+        "Cut off the hard root end.",
+        "To mince: slice thinly, then across, then chop more, holding the tip of the knife down with your other hand.",
+        "You can also use a garlic press or the finest side of a grater.",
+        "Garlic burns in seconds: add it to the pan near the end and cook no more than 30–60 seconds, until fragrant."
+      ]
+    ],
+    "knife": [
+      "How to cut food safely",
+      [
+        "Put a damp paper towel under the board so it doesn't move on the table.",
+        "Use a sharp knife: a dull one needs force and slips off more easily.",
+        "Round things (carrot, zucchini, potato) — first cut in half lengthwise and lay cut side down so they don't roll.",
+        "Hold food with a 'claw': fingertips tucked in, the knife sliding along your knuckles.",
+        "Cubes: cut into slabs, slabs into sticks, sticks across. Strips — the same without the last step.",
+        "Try to make pieces the same size so they cook at the same time.",
+        "Never catch a falling knife — step back. Wash the knife right after use and don't leave it in the sink."
+      ]
+    ],
+    "grate": [
+      "How to use a grater",
+      [
+        "Stand the grater on a plate or board and hold its handle down with your free hand.",
+        "The coarse side is for cheese, carrot and zucchini; the fine side for garlic, ginger, zest and parmesan.",
+        "Grate with top-to-bottom strokes and light pressure.",
+        "Don't grate to the very end: set the last 2–3 cm aside or chop it with a knife so you don't scrape your fingers.",
+        "Soft cheese is easier to grate after 15 minutes in the freezer."
+      ]
+    ],
+    "thaw": [
+      "How to thaw food",
+      [
+        "The best way is to move it from the freezer to the fridge overnight (8–12 hours).",
+        "Quick way: put it in a tightly sealed bag in a bowl of cold water. Change the water every 30 minutes. A fillet thaws in 1–2 hours.",
+        "Don't thaw meat or fish on the counter at room temperature — bacteria grow fast on the surface.",
+        "Frozen vegetables and spinach can go straight into the dish without thawing — just cook 2–3 minutes longer.",
+        "Don't refreeze thawed raw meat."
+      ]
+    ],
+    "marinate": [
+      "How to marinate",
+      [
+        "Mix all the marinade ingredients in a bowl or a zip bag.",
+        "Add the meat, fish or tofu and mix with your hands or squeeze the bag so the marinade coats everything.",
+        "Cover the bowl with film or seal the bag, pressing out the air, and put it in the fridge — not on the counter.",
+        "Time: fish and shrimp 15–30 minutes, chicken 30 minutes to overnight, beef 2–12 hours.",
+        "Before frying, shake off the extra marinade and pat the pieces dry — that's how you get a crust.",
+        "Don't eat marinade that held raw meat unless you boil it first."
+      ]
+    ],
+    "dough": [
+      "How to knead dough",
+      [
+        "Measure everything in advance. Sift or loosen the flour with a spoon — the dough will be lighter.",
+        "Mix the dry ingredients in a big bowl, make a well in the middle and pour in the liquids.",
+        "Stir with a spoon from the centre outwards until it comes together into a ball.",
+        "Turn it onto a floured table and knead by hand: push the dough away with your palm, fold it in half and turn a quarter turn.",
+        "If it's very sticky, add a little flour; if it tears, wet your hands.",
+        "It's ready when it's smooth and springy: a dent made with your finger slowly fills back."
+      ]
+    ],
+    "taste": [
+      "How to season 'to taste'",
+      [
+        "'To taste' means the exact amount is up to you. Start small — it's easy to add salt and hard to take it away.",
+        "Add a pinch of salt (what fits between three fingers), stir and wait 30 seconds.",
+        "Take a little with a clean spoon, blow on it and taste. Don't lick the spoon and put it back in.",
+        "If it tastes bland, add another pinch. If it tastes 'flat', add a few drops of lemon juice.",
+        "If it's too salty, add water, an unsalted side or a spoon of sour cream or yogurt.",
+        "Remember that cheese, soy sauce and stock cubes are already salty."
+      ]
+    ],
+    "store": [
+      "How to store cooked food in containers",
+      [
+        "Let food cool with the lid off for 20–30 minutes, but no more than 2 hours at room temperature.",
+        "Portion it with a clean spoon; keep sauce and crunchy things (nuts, croutons) separate if you can.",
+        "Close the lids and put them in the fridge. Write the cooking date on the lid.",
+        "Cooked food with meat, fish or grains keeps 3–4 days in the fridge. For longer, freeze it.",
+        "Reheat until hot in the centre: 2–3 minutes in the microwave, stirring halfway, lid not clipped shut.",
+        "If the food smells different or looks slimy, throw it away without tasting."
+      ]
+    ]
   }
 }

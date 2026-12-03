@@ -818,8 +818,8 @@ html[data-view="compact"] .lane .card.rcard .fav{width:28px;height:28px;font-siz
 
 html[data-rad="soft"]{--radius:10px}
 html[data-rad="sharp"]{--radius:3px}
-html[data-rad="soft"] :is(.alts button,.autop,.bar,.bar i,.bdg,.best,.bkpaste textarea,.bnav a,.box,.btn,.card,.card img,.card.dish,.card.dish .dimg,.card.rcard,.chc,.chip,.ckbody .sti li,.ckprog,.ckprog i,.coach.mini,.ctmini,.custom,.daynav .iconbtn,.dimg,.dtag,.entries,.field input,.filters select,.fltbtn,.gcard,.genbox,.genic,.genrow .btn,.genrow input,.ghead .dimg,.hero .dimg.big,.hero img,.hicon,.iconbtn,.ing,.ing li .sw,.kbar,.lang,.langs button,.macros div,.mcard,.mebox,.modes button,.pick,.pill,.qty button,.qty input,.rbtn,.report,.results button,.rmain,.rtag,.search button,.search input,.seg,.seg button,.sel,.sheet .panel,.slot,.sti li,.streaks div,.stt,.sumcard,.sw button,.tab,.tablewrap,.tg,.toast,.vbadge,.water,.wdays button,details.box2,details.fl summary,details.fl summary b,details.fl[open],ul.shop){border-radius:8px !important}
-html[data-rad="sharp"] :is(.alts button,.autop,.bar,.bar i,.bdg,.best,.bkpaste textarea,.bnav a,.box,.btn,.card,.card img,.card.dish,.card.dish .dimg,.card.rcard,.chc,.chip,.ckbody .sti li,.ckprog,.ckprog i,.coach.mini,.ctmini,.custom,.daynav .iconbtn,.dimg,.dtag,.entries,.field input,.filters select,.fltbtn,.gcard,.genbox,.genic,.genrow .btn,.genrow input,.ghead .dimg,.hero .dimg.big,.hero img,.hicon,.iconbtn,.ing,.ing li .sw,.kbar,.lang,.langs button,.macros div,.mcard,.mebox,.modes button,.pick,.pill,.qty button,.qty input,.rbtn,.report,.results button,.rmain,.rtag,.search button,.search input,.seg,.seg button,.sel,.sheet .panel,.slot,.sti li,.streaks div,.stt,.sumcard,.sw button,.tab,.tablewrap,.tg,.toast,.vbadge,.water,.wdays button,details.box2,details.fl summary,details.fl summary b,details.fl[open],ul.shop){border-radius:3px !important}
+html[data-rad="soft"] :is(.alts button,.autop,.bar,.bar i,.bdg,.best,.bkpaste textarea,.bnav a,.box,.btn,.card,.card img,.card.dish,.card.dish .dimg,.card.rcard,.chc,.chip,.ckbody .sti li,.ckprog,.ckprog i,.coach.mini,.ctmini,.custom,.daynav .iconbtn,.dimg,.dtag,.entries,.field input,.filters select,.fltbtn,.gcard,.genbox,.genic,.genrow .btn,.genrow input,.ghead .dimg,.hero .dimg.big,.hero img,.hicon,.iconbtn,.ing,.ing li .sw,.kbar,.lang,.langs button,.macros div,.mcard,.mebox,.modes button,.pick,.pill,.qty button,.qty input,.rbtn,.report,.results button,.rmain,.rtag,.search button,.search input,.seg,.seg button,.sel,.sheet .panel,.slot,.sti li,.streaks div,.stt,.sumcard,.sw button,.tab,.tablewrap,.tg,.toast,.vbadge,.water,.wdays button,details.box2,details.fl summary,details.fl summary b,details.fl[open],.howd summary,.howd ol,ul.shop){border-radius:8px !important}
+html[data-rad="sharp"] :is(.alts button,.autop,.bar,.bar i,.bdg,.best,.bkpaste textarea,.bnav a,.box,.btn,.card,.card img,.card.dish,.card.dish .dimg,.card.rcard,.chc,.chip,.ckbody .sti li,.ckprog,.ckprog i,.coach.mini,.ctmini,.custom,.daynav .iconbtn,.dimg,.dtag,.entries,.field input,.filters select,.fltbtn,.gcard,.genbox,.genic,.genrow .btn,.genrow input,.ghead .dimg,.hero .dimg.big,.hero img,.hicon,.iconbtn,.ing,.ing li .sw,.kbar,.lang,.langs button,.macros div,.mcard,.mebox,.modes button,.pick,.pill,.qty button,.qty input,.rbtn,.report,.results button,.rmain,.rtag,.search button,.search input,.seg,.seg button,.sel,.sheet .panel,.slot,.sti li,.streaks div,.stt,.sumcard,.sw button,.tab,.tablewrap,.tg,.toast,.vbadge,.water,.wdays button,details.box2,details.fl summary,details.fl summary b,details.fl[open],.howd summary,.howd ol,ul.shop){border-radius:3px !important}
 html[data-rad] .card.rcard .dimg{border-radius:0 !important}
 html[data-rad="soft"][data-view="compact"] .list .card.rcard .dimg{border-radius:6px !important}
 html[data-rad="sharp"][data-view="compact"] .list .card.rcard .dimg{border-radius:2px !important}
@@ -868,3 +868,17 @@ html[data-motion="less"]::view-transition-group(*),html[data-motion="less"]::vie
 /* diary: switch a recipe or dish between servings and grams */
 .qty button.ub{width:auto;min-width:32px;padding:0 7px;font-size:12px;color:var(--muted)}
 .tpamt{display:flex;gap:8px;align-items:center}.tpamt input{width:96px;height:40px;border-radius:10px;border:0;background:var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:center}
+
+/* beginner how-to under steps */
+.howhint{display:flex;gap:6px;align-items:center;margin:-4px 0 12px;font-size:13px;color:var(--muted)}
+.howi{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.howd{display:flex;flex-direction:column;gap:6px;margin-top:8px;width:100%}
+.howd summary{list-style:none;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--accent);background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:5px 12px;max-width:100%}
+.howd summary::-webkit-details-marker{display:none}
+.howd summary span{overflow-wrap:anywhere}
+.howd details[open] summary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.howd ol{margin:8px 0 4px;padding:10px 12px 10px 30px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.45;display:grid;gap:6px}
+.howd ol li::marker{color:var(--muted);font-weight:700}
+.ckbody .howd summary{font-size:14px}
+.ckbody .howd ol{font-size:15px}
+.ckbody{flex:1 0 auto;justify-content:safe center}

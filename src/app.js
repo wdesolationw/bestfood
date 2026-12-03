@@ -42,6 +42,12 @@ function stepIng(r, x, si, k, byIdx) {
   const a = (si || []).map(i => ingTxt(r, x, i, k, byIdx)).filter(Boolean);
   return a.length ? `<ul class="sti">${a.map(z => `<li>${z}</li>`).join("")}</ul>` : "";
 }
+// Beginner how-to under a step: each guide (boiling eggs, using the oven…) opens in place; build.py picks them per step.
+const HOWI = `<svg class="howi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v13M12 7C10 5.5 7 5 4 5.5v13c3-.5 6 0 8 1.5M12 7c2-1.5 5-2 8-1.5v13c-3-.5-6 0-8 1.5"/></svg>`;
+function howBlk(r, j) {
+  const H = L().how || LANGS.en.how || {}, ids = ((r.hw || [])[j] || []).filter(g => H[g]);
+  return ids.length ? `<div class="howd">${ids.map(g => `<details><summary>${HOWI}<span>${esc(H[g][0])}</span></summary><ol>${H[g][1].map(s => `<li>${esc(s)}</li>`).join("")}</ol></details>`).join("")}</div>` : "";
+}
 function ingCtx(r) { const byIdx = {}; effItems(r).forEach(e => byIdx[e.idx] = e); return {k: servOf(r) / r.n, byIdx}; }
 function itemLine(k, g) { const T = t(); let s = `${fname(k)}`; if (FOOD[k] && (FOOD[k][0] > 0 || g > 0) && !["spices", "khmeli"].includes(k)) s += `: ${wv(g)} ${wu()}`; if (k === "egg" && g > 0) s += ` (${fnum(Math.max(1, Math.round(g / 55)))} ${T.pcs})`; return s; }
 const catName = i => L().cats[i][0], catShort = i => L().cats[i][1], catSub = i => L().cats[i][2];
@@ -311,7 +317,7 @@ function renderCook() {
       <button class="rbtn" id="ckIng" aria-label="${esc(T.ingT)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div>
     <div class="ckprog"><i style="width:${(i + 1) / n * 100}%"></i></div>
     ${other}
-    <div class="ckbody">${mm ? `<em class="stt">${esc(mm[1])}</em>` : ""}<p class="cktext">${esc(txt)}</p>${stepIng(r, x, (r.si || [])[i], ic.k, ic.byIdx)}${tbtn}</div>
+    <div class="ckbody">${mm ? `<em class="stt">${esc(mm[1])}</em>` : ""}<p class="cktext">${esc(txt)}</p>${stepIng(r, x, (r.si || [])[i], ic.k, ic.byIdx)}${howBlk(r, i)}${tbtn}</div>
     ${cook.ing ? `<div class="cking"><h3>${esc(T.ingT)}</h3><ul>${x.ing.map((z, j) => `<li>${/^<b>/.test(z) ? z : ingTxt(r, x, j, ic.k, ic.byIdx) || esc(z.replace(/<[^>]+>/g, ""))}</li>`).join("")}</ul></div>` : ""}
     <div class="cknav"><button class="btn" id="ckPrev"${i ? "" : " disabled"}>${esc(T.prevS)}</button>${i < n - 1 ? `<button class="btn main" id="ckNext">${esc(T.nextS)}</button>` : `<button class="btn main" id="ckFin">${esc(T.done)}</button>`}</div>`;
 }
@@ -431,8 +437,8 @@ function renderRecipe(id) {
     return `<li class="${note ? "note" : done[id].has(i) ? "done" : ""}" data-i="${i}"><span>${txt}${warn}</span>${btn}</li>`;
   }).join("") + `</ul>`;
   if (hasSwaps(r)) h += `<button class="linkbtn" id="swReset">${esc(T.resetSwaps)}</button>`;
-  h += `<div class="sthd"><h3>${esc(T.steph)}</h3><button class="btn main" id="cookGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${esc(T.cookBtn)}</button></div><ol class="steps">` + x.steps.map((s, j) => { const m = /^\[\[(.+?)\]\]\s*/.exec(s);
-    return `<li><span>${m ? `<em class="stt">${esc(m[1])}</em>` : ""}${esc(m ? s.slice(m[0].length) : s)}${stepIng(r, x, (r.si || [])[j], k, byIdx)}</span></li>`; }).join("") + `</ol>`;
+  h += `<div class="sthd"><h3>${esc(T.steph)}</h3><button class="btn main" id="cookGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${esc(T.cookBtn)}</button></div>${(r.hw || []).some(a => a.length) ? `<p class="howhint">${HOWI}${esc(T.howT)}</p>` : ""}<ol class="steps">` + x.steps.map((s, j) => { const m = /^\[\[(.+?)\]\]\s*/.exec(s);
+    return `<li><span>${m ? `<em class="stt">${esc(m[1])}</em>` : ""}${esc(m ? s.slice(m[0].length) : s)}${stepIng(r, x, (r.si || [])[j], k, byIdx)}${howBlk(r, j)}</span></li>`; }).join("") + `</ol>`;
   if (x.storage) h += `<div class="box"><b>${esc(T.stor)}</b> ${esc(x.storage)}</div>`;
   if (x.note) h += `<div class="box">${esc(x.note)}</div>`;
   const rel = R.filter(o => o.cat === r.cat && o.id !== r.id && !(BANNED.size && !state.showAll && o.items.some(([i, kk]) => banned(kk)))).slice(0, 12);

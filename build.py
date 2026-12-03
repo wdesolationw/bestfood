@@ -21,6 +21,7 @@ import base64, hashlib, json, os, shutil, sys, time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
 from stepmatch import step_ingredients
+from howto import step_howto
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -105,6 +106,7 @@ def build(single=False):
             data[k] = load_json("data", k + ".json")
     for r in data["recipes"]:  # per-step ingredient indices, so steps can show their amounts
         if "si" not in r: r["si"] = step_ingredients(r, data["langs"]["en"])
+        if "hw" not in r: r["hw"] = step_howto(r, data["langs"]["en"])  # beginner how-to guides per step
     js_data = "const DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
     head = "" if single else (
         '<link rel="manifest" href="manifest.webmanifest">\n'

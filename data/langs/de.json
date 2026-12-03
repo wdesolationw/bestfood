@@ -415,7 +415,8 @@
     "byServ": "In Portionen eintragen",
     "cwT": "Gewicht des ganzen fertigen Gerichts, g",
     "cwPh": "optional",
-    "amountT": "Wie viel"
+    "amountT": "Wie viel",
+    "howT": "Schritt für Schritt, wenn du neu am Herd bist"
   },
   "quick": ["Pasta", "Reis", "Hähnchen", "Quark", "Banane", "Schokolade"],
   "stop": ["mit", "und", "der", "die", "das", "ein", "eine", "im", "in"],
@@ -4170,5 +4171,334 @@
         "Minze dazu und gekühlt servieren."
       ]
     }
+  },
+  "how": {
+    "eggs": [
+      "Eier kochen",
+      [
+        "Nimm die Eier 10–15 Minuten vorher aus dem Kühlschrank: Sehr kalte Eier platzen im kochenden Wasser oft.",
+        "Nimm einen Topf, in dem die Eier nebeneinander liegen. Fülle ihn gut zur Hälfte mit Wasser, sodass die Eier 1–2 cm bedeckt sind.",
+        "Stell den Topf auf hohe Hitze, gib eine Prise Salz dazu und setz den Deckel auf, dann kocht das Wasser schneller.",
+        "Warte, bis es sprudelnd kocht: große Blasen auf der ganzen Oberfläche. Nimm den Deckel ab und schalte auf mittlere Hitze.",
+        "Lass die Eier mit einem Löffel einzeln vorsichtig hinein, damit sie nicht auf den Boden schlagen.",
+        "Stell sofort einen Timer: 4 Min — flüssiges Eigelb, 6 Min — wachsweich, 8 Min — fast fest, 9–10 Min — hart gekocht.",
+        "Während sie kochen, füll eine Schüssel mit kaltem Leitungswasser, gern mit Eiswürfeln.",
+        "Wenn der Timer klingelt, leg die Eier mit dem Löffel für 3–5 Minuten ins kalte Wasser: Sie garen nicht weiter und lassen sich leicht schälen.",
+        "Zum Schälen: Ei auf den Tisch klopfen, mit der Handfläche rollen und am breiten Ende anfangen, wo die Luftblase ist."
+      ]
+    ],
+    "pasta": [
+      "Nudeln kochen",
+      [
+        "Nimm einen großen Topf: etwa 1 Liter Wasser pro 100 g Nudeln. Füllen, Deckel drauf, auf hohe Hitze stellen.",
+        "Wenn das Wasser sprudelnd kocht, salzen: etwa 1 Teelöffel pro Liter. Es kann aufschäumen, das ist normal.",
+        "Nudeln hineingeben und sofort umrühren, damit sie nicht am Boden kleben. Nicht wieder zudecken, sonst kocht es über.",
+        "Kochzeit auf der Packung ablesen und Timer stellen. Wenn die Nudeln später in der Soße erhitzt werden, 1–2 Minuten kürzer kochen.",
+        "Alle paar Minuten umrühren. Die Hitze so halten, dass es sprudelt, aber nicht überschwappt.",
+        "Eine Minute vor Ende eine Nudel herausfischen und probieren: weich, aber in der Mitte noch leicht bissfest.",
+        "Ein Sieb ins Spülbecken stellen und abgießen, den Topf mit Topflappen in beiden Händen halten und von dir weg kippen, damit dir der Dampf nicht ins Gesicht steigt.",
+        "Nudeln nicht abspülen: Die Soße haftet an ungespülten Nudeln besser."
+      ]
+    ],
+    "rice": [
+      "Reis kochen",
+      [
+        "Miss den Reis mit einem Glas oder einer Tasse ab und merk dir die Menge.",
+        "Wasche den Reis in einer Schüssel oder einem Sieb 3–4 Mal mit kaltem Wasser und reibe ihn mit den Händen, bis das Wasser fast klar ist. So klebt er nicht.",
+        "Gib den Reis in einen Topf mit dickem Boden und füge die doppelte Menge Wasser hinzu (1 Tasse Reis — 2 Tassen Wasser). Eine Prise Salz.",
+        "Ohne Deckel auf hoher Hitze zum Kochen bringen.",
+        "Sobald es kocht, auf kleinste Stufe stellen, Deckel fest drauf und 15 Minuten stellen (Naturreis: 25–30 Minuten).",
+        "Währenddessen den Deckel nicht anheben und nicht rühren — sonst entweicht der Dampf und der Reis gart ungleichmäßig.",
+        "Nach 15 Minuten nachsehen: Am Boden darf kein Wasser mehr sein. Wenn doch, noch 2–3 Minuten.",
+        "Vom Herd nehmen, noch 10 Minuten zugedeckt ruhen lassen und mit einer Gabel auflockern."
+      ]
+    ],
+    "grains": [
+      "Getreide und Linsen kochen",
+      [
+        "Das Getreide auf einem hellen Teller verlesen: Steinchen und dunkle Körner entfernen. Im Sieb kalt abspülen.",
+        "Wasser nach Volumen: Buchweizen, Bulgur und Hirse — 1 : 2, Quinoa — 1 : 2, rote Linsen — 1 : 2,5, Couscous — 1 : 1,5.",
+        "Für Buchweizen, Bulgur, Quinoa, Hirse und Linsen: Wasser und Salz zugeben und ohne Deckel auf hoher Hitze aufkochen.",
+        "Wenn es kocht, Hitze reduzieren, zudecken und garen: Buchweizen und Hirse 15–20 Min, Bulgur und Quinoa 12–15 Min, rote Linsen 10–15 Min, grüne 25–30 Min.",
+        "Fertig, wenn das Wasser aufgesogen und das Korn weich ist. Ist es weich, aber noch Wasser übrig, abgießen.",
+        "Couscous wird nicht gekocht: mit kochendem Wasser aus dem Wasserkocher übergießen, salzen, 5 Minuten zudecken, dann mit einer Gabel auflockern.",
+        "Nach dem Garen 5–10 Minuten zugedeckt stehen lassen, dann wird es locker."
+      ]
+    ],
+    "potato": [
+      "Kartoffeln kochen",
+      [
+        "Kartoffeln unter fließendem Wasser abbürsten. Wenn das Rezept es sagt, mit dem Sparschäler von dir weg schälen.",
+        "Große Kartoffeln halbieren oder vierteln, damit alle Stücke etwa gleich groß sind und gleichzeitig gar werden.",
+        "In einen Topf legen und mit kaltem Wasser 2 cm hoch bedecken. Kaltes Wasser lässt sie gleichmäßig garen.",
+        "Salzen (1 Teelöffel pro Liter), zudecken und auf hohe Hitze stellen.",
+        "Wenn es kocht, auf mittlere Hitze schalten und den Deckel etwas schräg legen, damit nichts überkocht. 15–20 Minuten kochen (ganze 20–25).",
+        "Mit einem Messer oder einer Gabel prüfen: Sie sollte leicht hineingleiten.",
+        "Über ein Sieb oder mit dem Deckel abgießen, den Topf mit Topflappen halten und von dir weg kippen."
+      ]
+    ],
+    "porridge": [
+      "Brei kochen",
+      [
+        "Nimm einen höheren Topf: Milch schäumt beim Kochen auf und kann überlaufen.",
+        "Milch oder Wasser hineingießen, auf mittlere Hitze stellen und am Herd bleiben.",
+        "Wenn sich am Rand Bläschen bilden und Schaum aufsteigt, sofort auf niedrige Hitze schalten.",
+        "Flocken oder Grieß in dünnem Strahl einrieseln lassen und ständig rühren, damit keine Klümpchen entstehen. Grieß besonders langsam.",
+        "Auf kleiner Hitze kochen, alle 1–2 Minuten rühren und über den Boden kratzen, damit nichts anbrennt.",
+        "Haferflocken brauchen meist 3–5 Minuten, grobe Hafergrütze 10–15, Grieß 3–4. Beim Stehen dickt der Brei weiter ein.",
+        "Vom Herd nehmen, 2–3 Minuten zudecken, dann Beeren, Honig oder Nüsse dazugeben."
+      ]
+    ],
+    "omelet": [
+      "Omelett oder Rührei machen",
+      [
+        "Eier in eine Schüssel schlagen: am Rand anklopfen und die Schale mit den Daumen auseinanderziehen. Fällt ein Schalenstück hinein, mit einer halben Schale herausfischen.",
+        "Eine Prise Salz dazu und 30–40 Sekunden mit einer Gabel verquirlen, bis Eiweiß und Eigelb gleichmäßig gemischt sind.",
+        "Pfanne 1–2 Minuten auf mittlerer Hitze erwärmen, etwas Öl hineingeben und verteilen.",
+        "Einen Tropfen Ei hineingeben: Zischt er und wird sofort weiß, den Rest eingießen.",
+        "Für Omelett: Ei eingießen, Hitze reduzieren und 3–5 Minuten zudecken, bis die Oberfläche nicht mehr flüssig ist.",
+        "Für Rührei: den Pfannenwender langsam vom Rand zur Mitte über den Boden schieben und weiche Flocken sammeln, 2–3 Minuten.",
+        "Vom Herd nehmen, solange sie noch etwas feucht sind: In der heißen Pfanne garen sie nach."
+      ]
+    ],
+    "pancake": [
+      "Pfannkuchen und Puffer braten",
+      [
+        "Pfanne 2 Minuten auf mittlerer Hitze erwärmen und mit Küchenpapier oder Pinsel dünn einölen.",
+        "Hitze prüfen: Ein Tropfen Teig muss sofort zischen. Wenn nicht, ist die Pfanne zu kalt und sie kleben an.",
+        "Teig mit einem Löffel hineingeben und Abstand lassen — er läuft auseinander.",
+        "Nicht berühren, bis oben Blasen erscheinen und die Ränder matt aussehen (1,5–3 Minuten).",
+        "Mit dem Pfannenwender anheben: Ist die Unterseite goldbraun, mit einer schnellen Bewegung wenden.",
+        "Die andere Seite 1–2 Minuten braten. Außen verbrannt, innen roh? Dann Hitze reduzieren.",
+        "Der erste misslingt oft — das ist normal, damit findest du die richtige Hitze."
+      ]
+    ],
+    "mince": [
+      "Hackfleisch anbraten",
+      [
+        "Hackfleisch 10 Minuten vorher aus dem Kühlschrank nehmen.",
+        "Pfanne 1–2 Minuten auf hoher Hitze erhitzen, einen Löffel Öl hinein und 30 Sekunden heiß werden lassen.",
+        "Hack als ein Stück hineinlegen und 2 Minuten nicht bewegen — so bräunt es, statt im eigenen Saft zu schmoren.",
+        "Mit Pfannenwender oder Holzlöffel in kleine Krümel zerteilen und Klumpen zerdrücken.",
+        "Jede Minute rühren. Zuerst tritt Saft aus — weiterbraten, bis er verdampft ist und das Fleisch brutzelt.",
+        "Fertig, wenn nichts Rosafarbenes mehr zu sehen ist, meist nach 7–10 Minuten.",
+        "Nach rohem Hack Hände, Brett und Messer mit heißem Seifenwasser waschen."
+      ]
+    ],
+    "steak": [
+      "Steak braten",
+      [
+        "Fleisch 30 Minuten vorher aus dem Kühlschrank nehmen, damit es Zimmertemperatur annimmt.",
+        "Rundum mit Küchenpapier trocken tupfen: Trockenes Fleisch bräunt besser. Erst kurz vor dem Braten salzen.",
+        "Pfanne 3–4 Minuten auf hoher Hitze erhitzen, bis sie leicht raucht, dann etwas Öl hinein.",
+        "Steak von dir weg hineinlegen, damit dir kein Öl auf die Hand spritzt, und 2–3 Minuten nicht bewegen.",
+        "Mit einer Zange wenden und die andere Seite genauso lange braten. Bei 2 cm Dicke: 2–3 Min pro Seite — blutig, 4 — medium, 5–6 — durch.",
+        "Auf ein Brett legen und 5 Minuten ruhen lassen — der Saft verteilt sich und läuft beim Schneiden nicht heraus.",
+        "Quer zur Faser schneiden — so ist es zarter."
+      ]
+    ],
+    "fish": [
+      "Fisch zubereiten",
+      [
+        "Gefrorenen Fisch über Nacht im Kühlschrank oder im verschlossenen Beutel 1 Stunde in kaltem Wasser auftauen.",
+        "Filet rundum mit Küchenpapier trocken tupfen, salzen und pfeffern.",
+        "Im Ofen: auf ein Blech mit Backpapier legen und je nach Dicke bei 200 °C 12–18 Minuten backen.",
+        "In der Pfanne: Öl auf mittlerer Hitze erhitzen, Fisch mit der Haut nach unten 3–4 Minuten braten, wenden und noch 2–3 Minuten.",
+        "Nur einmal wenden, mit einem breiten Pfannenwender — Fisch ist zart und zerfällt leicht.",
+        "An der dicksten Stelle mit einer Gabel prüfen: Er soll nicht mehr glasig sein und leicht in Lamellen zerfallen."
+      ]
+    ],
+    "shrimp": [
+      "Garnelen und Tintenfisch zubereiten",
+      [
+        "Garnelen auftauen: 10–15 Minuten in kaltes Wasser legen oder über Nacht in den Kühlschrank. Trocken tupfen.",
+        "Mit Schale? Mit den Fingern von den Beinchen her schälen und den Schwanz abziehen.",
+        "Öl in einer Pfanne auf mittlerer Hitze erhitzen und die Garnelen in einer Lage hineinlegen.",
+        "1–2 Minuten braten, wenden und noch 1–2 Minuten. Rohe Garnelen sind fertig, wenn sie rosa sind und sich zu einem „C“ krümmen.",
+        "Vorgegarte (schon rosa) Garnelen nur 1–2 Minuten erwärmen, sonst werden sie gummiartig.",
+        "Tintenfisch sehr kurz garen: 1–2 Minuten bei hoher Hitze oder 1 Minute in kochendem Wasser. Länger, und er wird zäh."
+      ]
+    ],
+    "chicken": [
+      "Erkennen, ob Hähnchen gar ist",
+      [
+        "Vor dem Garen mit Küchenpapier trocken tupfen. Rohes Hähnchen nicht unter dem Wasserhahn waschen — Spritzer verteilen Keime in der Küche.",
+        "Rohes Hähnchen auf einem eigenen Brett schneiden, danach Hände, Brett und Messer mit Seife waschen.",
+        "Zum Prüfen an der dicksten Stelle mit einem Messer einschneiden.",
+        "Gares Hähnchen ist innen weiß, ohne Rosa, und der austretende Saft ist klar.",
+        "Ist es innen rosa oder der Saft trüb und rötlich, noch 3–5 Minuten garen und erneut prüfen.",
+        "Am genauesten ist ein Küchenthermometer: mindestens 74 °C in der Mitte.",
+        "Gares Hähnchen vor dem Schneiden 3–5 Minuten ruhen lassen, damit es saftig bleibt."
+      ]
+    ],
+    "oven": [
+      "Den Backofen benutzen",
+      [
+        "Vor dem Einschalten alle Bleche und Formen herausnehmen, die darin aufbewahrt werden.",
+        "Den Rost auf die mittlere Schiene schieben — dort ist die Hitze am gleichmäßigsten.",
+        "Ober- und Unterhitze einstellen (Symbol mit zwei Strichen) und den Regler auf die gewünschte Temperatur drehen.",
+        "10–15 Minuten vorheizen. Bei vielen Öfen erlischt eine Lampe, wenn die Temperatur erreicht ist.",
+        "Formen nur mit Ofenhandschuhen hinein- und herausnehmen und die Tür seitlich stehend öffnen: Heißer Dampf entweicht.",
+        "Die Tür nicht oft öffnen — jedes Mal sinkt die Temperatur. Erst nach der Hälfte der Zeit nachsehen.",
+        "Heiße Formen auf einen Untersetzer oder ein Brett stellen, nicht direkt auf den Tisch."
+      ]
+    ],
+    "simmer": [
+      "Köcheln und schmoren",
+      [
+        "Nimm einen Topf mit dickem Boden und Deckel — in dünnen Töpfen brennt Essen an.",
+        "Zuerst auf mittlerer Hitze aufkochen: Blasen auf der ganzen Oberfläche.",
+        "Dann sofort auf kleine Hitze schalten: Nur ab und zu sollen kleine Bläschen aufsteigen. Das heißt „köcheln“.",
+        "Deckel auflegen. Soll die Soße eindicken, einen Spalt offen lassen.",
+        "Alle 10–15 Minuten umrühren und über den Boden kratzen. Setzt etwas an, 2–3 Löffel Wasser zugeben.",
+        "Sprudelt es wieder stark, ist die Hitze zu hoch — weiter herunterdrehen."
+      ]
+    ],
+    "soup": [
+      "Wasser kochen und Suppe zubereiten",
+      [
+        "Den Topf höchstens zu 2/3 füllen, sonst kocht er über.",
+        "Auf hohe Hitze stellen und zudecken — mit Deckel kocht Wasser 1,5–2-mal schneller.",
+        "Kochen heißt: große Blasen steigen auf der ganzen Oberfläche auf. Kleine Bläschen am Boden sind noch kein Kochen.",
+        "Zutaten mit einem Löffel oder Schaumlöffel dicht über der Oberfläche ins kochende Wasser geben, damit nichts spritzt.",
+        "Bildet sich grauer Schaum, mit einem Löffel abschöpfen — die Brühe wird klarer.",
+        "Wenn die Suppe kocht, auf mittlere oder kleine Hitze schalten und den Deckel schräg auflegen, damit nichts überkocht.",
+        "Den Topfgriff zur Seite drehen, damit du nicht versehentlich dagegen stößt."
+      ]
+    ],
+    "steam": [
+      "Dämpfen",
+      [
+        "3–4 cm Wasser in einen Topf geben und aufkochen.",
+        "Einen Dämpfeinsatz, ein Metallsieb oder einen Durchschlag daraufsetzen — das Wasser darf das Essen nicht berühren.",
+        "Zutaten in einer Lage hineinlegen und fest zudecken.",
+        "Dämpfzeiten: Brokkoli und Blumenkohl 5–7 Min, Karottenscheiben 8–10, Fisch 8–12, Hähnchenbrust 15–20 Minuten.",
+        "Den Deckel von dir weg anheben: Dampf verbrüht stärker als kochendes Wasser.",
+        "Mit einem Messer prüfen: Gemüse soll sich leicht einstechen lassen, aber nicht zerfallen."
+      ]
+    ],
+    "fry": [
+      "Richtig in der Pfanne braten",
+      [
+        "Die leere Pfanne auf den Herd stellen und 1–2 Minuten auf mittlerer Hitze erwärmen.",
+        "1–2 Löffel Öl hineingeben und die Pfanne schwenken, bis der Boden bedeckt ist. 30 Sekunden warten.",
+        "Hitze prüfen: Ein kleines Stück muss sofort brutzeln. Ist es still, noch etwas warten.",
+        "Zutaten von dir weg hineinlegen, damit kein Öl auf die Hand spritzt. In einer Lage — zu eng gelegt, dünstet das Essen statt zu braten.",
+        "Die ersten 1–2 Minuten nicht rühren, damit eine goldene Kruste entsteht, dann mit dem Pfannenwender wenden oder rühren.",
+        "Raucht oder spritzt das Öl stark, Hitze reduzieren. Bräunt nichts, Hitze erhöhen.",
+        "Brennendes Fett nie mit Wasser löschen: Deckel auf die Pfanne und Herd ausschalten."
+      ]
+    ],
+    "blender": [
+      "Den Mixer benutzen",
+      [
+        "Den Mixer ausgesteckt lassen, während du Behälter und Messer zusammensetzt.",
+        "Zuerst Flüssigkeit (Milch, Wasser, Joghurt), dann Weiches, Hartes und Eis obenauf. So hat es das Messer leichter.",
+        "Nicht über die MAX-Markierung füllen — Heißes oder Schäumendes höchstens bis zur Hälfte.",
+        "Deckel fest schließen und beim Einschalten mit der Hand festhalten.",
+        "Mit niedriger Stufe 5–10 Sekunden beginnen, dann hochschalten und 30–60 Sekunden glatt mixen.",
+        "Dreht sich nichts, ausschalten, mit einem Löffel umrühren und etwas Flüssigkeit zugeben. Nie mit der Hand in den Behälter, solange der Stecker steckt.",
+        "Den Stabmixer vor dem Einschalten eintauchen und erst nach dem Ausschalten herausnehmen, sonst spritzt alles."
+      ]
+    ],
+    "onion": [
+      "Zwiebel schneiden",
+      [
+        "Das Brett auf ein feuchtes Tuch legen, damit es nicht rutscht. Ein scharfes Messer nehmen — ein stumpfes rutscht ab und ist gefährlicher.",
+        "Die Spitze abschneiden, die Wurzel aber dranlassen — sie hält die Schichten zusammen. Die trockene Schale abziehen.",
+        "Die Zwiebel von oben durch die Wurzel halbieren und die Hälften mit der Schnittfläche nach unten legen, damit sie nicht rollen.",
+        "Mit der „Krallenhand“ festhalten: Fingerkuppen einziehen, das Messer gleitet an den Knöcheln entlang. So schneidest du dich nicht.",
+        "Für Würfel: längs einschneiden, ohne die Wurzel durchzuschneiden, dann quer schneiden — es entstehen kleine Würfel.",
+        "Für Halbringe: die Hälfte einfach quer in dünne Scheiben schneiden.",
+        "Damit die Augen weniger brennen, die Zwiebel 10 Minuten kühlen und ein scharfes Messer nehmen."
+      ]
+    ],
+    "garlic": [
+      "Knoblauch vorbereiten",
+      [
+        "Die Zehen lösen, indem du mit der Handfläche auf die Knolle drückst.",
+        "Eine Zehe aufs Brett legen, die flache Seite eines breiten Messers darauflegen und mit der Handfläche drücken — die Haut platzt und lässt sich leicht abziehen.",
+        "Das harte Ende abschneiden.",
+        "Zum Hacken: in dünne Scheiben, dann quer schneiden und weiter hacken, dabei die Messerspitze mit der anderen Hand festhalten.",
+        "Du kannst ihn auch pressen oder auf der feinsten Reibe reiben.",
+        "Knoblauch verbrennt in Sekunden: erst gegen Ende in die Pfanne geben und nur 30–60 Sekunden braten, bis er duftet."
+      ]
+    ],
+    "knife": [
+      "Sicher schneiden",
+      [
+        "Ein feuchtes Küchenpapier unter das Brett legen — so rutscht es nicht.",
+        "Ein scharfes Messer nehmen: Ein stumpfes braucht Kraft und rutscht leichter ab.",
+        "Runde Sachen (Karotte, Zucchini, Kartoffel) zuerst längs halbieren und auf die Schnittfläche legen, damit sie nicht rollen.",
+        "Mit der „Krallenhand“ halten: Fingerkuppen eingezogen, das Messer gleitet an den Knöcheln entlang.",
+        "Würfel: in Scheiben, die Scheiben in Stifte, die Stifte quer schneiden. Streifen — dasselbe ohne den letzten Schritt.",
+        "Möglichst gleich große Stücke schneiden, dann werden sie gleichzeitig gar.",
+        "Ein fallendes Messer nie auffangen — zurücktreten. Das Messer gleich nach Gebrauch spülen und nicht im Spülbecken liegen lassen."
+      ]
+    ],
+    "grate": [
+      "Die Reibe benutzen",
+      [
+        "Die Reibe auf einen Teller oder ein Brett stellen und den Griff mit der freien Hand festhalten.",
+        "Die grobe Seite ist für Käse, Karotte und Zucchini, die feine für Knoblauch, Ingwer, Zitronenschale und Parmesan.",
+        "Mit leichtem Druck von oben nach unten reiben.",
+        "Nicht bis zum Ende reiben: die letzten 2–3 cm beiseitelegen oder mit dem Messer schneiden, damit du dir nicht die Finger aufschürfst.",
+        "Weicher Käse lässt sich nach 15 Minuten im Gefrierfach leichter reiben."
+      ]
+    ],
+    "thaw": [
+      "Auftauen",
+      [
+        "Am besten über Nacht vom Gefrierfach in den Kühlschrank legen (8–12 Stunden).",
+        "Schnell: in einem fest verschlossenen Beutel in eine Schüssel mit kaltem Wasser legen. Das Wasser alle 30 Minuten wechseln. Ein Filet taut in 1–2 Stunden.",
+        "Fleisch und Fisch nicht bei Zimmertemperatur auf der Arbeitsfläche auftauen — auf der Oberfläche vermehren sich Keime schnell.",
+        "Tiefkühlgemüse und Spinat können ohne Auftauen direkt ins Gericht — nur 2–3 Minuten länger garen.",
+        "Aufgetautes rohes Fleisch nicht wieder einfrieren."
+      ]
+    ],
+    "marinate": [
+      "Marinieren",
+      [
+        "Alle Zutaten der Marinade in einer Schüssel oder einem Zippbeutel mischen.",
+        "Fleisch, Fisch oder Tofu hinzufügen und mit den Händen mischen oder den Beutel kneten, damit alles bedeckt ist.",
+        "Die Schüssel abdecken oder den Beutel luftleer verschließen und in den Kühlschrank stellen — nicht auf der Arbeitsfläche lassen.",
+        "Zeit: Fisch und Garnelen 15–30 Minuten, Hähnchen 30 Minuten bis über Nacht, Rind 2–12 Stunden.",
+        "Vor dem Braten überschüssige Marinade abstreifen und trocken tupfen — so entsteht eine Kruste.",
+        "Marinade, in der rohes Fleisch lag, nicht roh essen, nur nach dem Aufkochen."
+      ]
+    ],
+    "dough": [
+      "Teig kneten",
+      [
+        "Alles vorher abmessen. Mehl sieben oder mit einem Löffel auflockern — der Teig wird lockerer.",
+        "Trockene Zutaten in einer großen Schüssel mischen, eine Mulde in die Mitte drücken und die Flüssigkeiten hineingießen.",
+        "Mit einem Löffel von der Mitte nach außen rühren, bis sich ein Klumpen bildet.",
+        "Auf die bemehlte Arbeitsfläche geben und mit den Händen kneten: mit dem Handballen von dir wegdrücken, zusammenklappen, eine Vierteldrehung machen.",
+        "Klebt er stark, etwas Mehl zugeben; reißt er, die Hände anfeuchten.",
+        "Fertig, wenn er glatt und elastisch ist: Eine Delle mit dem Finger füllt sich langsam wieder."
+      ]
+    ],
+    "taste": [
+      "„Nach Geschmack“ würzen",
+      [
+        "„Nach Geschmack“ heißt: Die genaue Menge bestimmst du. Fang mit wenig an — nachsalzen ist leicht, Salz wegnehmen schwer.",
+        "Eine Prise Salz (so viel zwischen drei Fingern passt) zugeben, umrühren und 30 Sekunden warten.",
+        "Mit einem sauberen Löffel etwas nehmen, pusten und probieren. Den Löffel nicht ablecken und wieder hineintauchen.",
+        "Schmeckt es fad, noch eine Prise. Schmeckt es „flach“, ein paar Tropfen Zitronensaft.",
+        "Zu salzig? Wasser, eine ungesalzene Beilage oder einen Löffel saure Sahne oder Joghurt dazugeben.",
+        "Denk daran: Käse, Sojasoße und Brühwürfel sind schon salzig."
+      ]
+    ],
+    "store": [
+      "Gekochtes in Dosen aufbewahren",
+      [
+        "Das Essen mit offenem Deckel 20–30 Minuten abkühlen lassen, aber nicht länger als 2 Stunden bei Zimmertemperatur.",
+        "Mit einem sauberen Löffel portionieren; Soße und Knuspriges (Nüsse, Croûtons) besser getrennt halten.",
+        "Deckel schließen und in den Kühlschrank stellen. Das Kochdatum auf den Deckel schreiben.",
+        "Gekochtes mit Fleisch, Fisch oder Getreide hält sich 3–4 Tage im Kühlschrank. Länger — einfrieren.",
+        "Aufwärmen, bis es in der Mitte heiß ist: 2–3 Minuten in der Mikrowelle, nach der Hälfte umrühren, Deckel nicht fest verschließen.",
+        "Riecht das Essen anders oder ist es schleimig, ungekostet wegwerfen."
+      ]
+    ]
   }
 }

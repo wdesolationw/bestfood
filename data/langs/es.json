@@ -420,7 +420,8 @@
     "byServ": "Anotar en raciones",
     "cwT": "Peso del plato terminado entero, g",
     "cwPh": "opcional",
-    "amountT": "Cantidad"
+    "amountT": "Cantidad",
+    "howT": "Paso a paso, si cocinas por primera vez"
   },
   "quick": ["pasta", "arroz", "pollo", "requesón", "plátano", "chocolate"],
   "stop": ["con", "y", "de", "el", "la", "en", "un", "una"],
@@ -4176,5 +4177,334 @@
       "n": "Ayran",
       "s": ["Bate el yogur con agua fría y una pizca de sal.", "Añade menta y sírvelo frío."]
     }
+  },
+  "how": {
+    "eggs": [
+      "Cómo cocer huevos",
+      [
+        "Saca los huevos de la nevera 10–15 minutos antes: los huevos muy fríos suelen agrietarse en agua hirviendo.",
+        "Elige una olla donde los huevos quepan en una sola capa. Llénala con agua algo más de la mitad, que los cubra 1–2 cm.",
+        "Pon la olla a fuego fuerte, añade una pizca de sal y tápala para que el agua hierva antes.",
+        "Espera a que hierva con fuerza: burbujas grandes en toda la superficie. Quita la tapa y baja a fuego medio.",
+        "Mete los huevos con cuidado con una cuchara, de uno en uno, para que no golpeen el fondo.",
+        "Pon un temporizador enseguida: 4 min — yema líquida, 6 min — yema melosa, 8 min — casi firme, 9–10 min — huevo duro.",
+        "Mientras se cuecen, llena un bol con agua fría del grifo; añade hielo si tienes.",
+        "Cuando suene, pasa los huevos al agua fría con una cuchara durante 3–5 minutos: dejan de cocerse y se pelan mejor.",
+        "Para pelar: golpea el huevo contra la mesa, hazlo rodar con la palma y empieza por la parte ancha, donde está la cámara de aire."
+      ]
+    ],
+    "pasta": [
+      "Cómo cocer pasta",
+      [
+        "Usa una olla grande: 1 litro de agua por cada 100 g de pasta. Llénala, tápala y ponla a fuego fuerte.",
+        "Cuando hierva con fuerza, añade sal: 1 cucharadita por litro. Puede hacer espuma, es normal.",
+        "Echa la pasta y remueve enseguida para que no se pegue al fondo. No vuelvas a tapar o se desbordará.",
+        "Mira el tiempo en el paquete y pon un temporizador. Si luego la calentarás en salsa, cuécela 1–2 minutos menos.",
+        "Remueve cada par de minutos. Mantén el fuego para que el agua burbujee sin salirse.",
+        "Un minuto antes del final, saca un trozo y pruébalo: debe estar blando con un punto firme en el centro.",
+        "Pon un colador en el fregadero y escurre sujetando la olla con manoplas con ambas manos, inclinándola lejos de ti para que el vapor no te queme la cara.",
+        "No enjuagues la pasta: la salsa se adhiere mejor sin enjuagar."
+      ]
+    ],
+    "rice": [
+      "Cómo cocer arroz",
+      [
+        "Mide el arroz con un vaso o taza y recuerda cuánto usaste.",
+        "Lava el arroz en un bol o colador con agua fría 3–4 veces, frotándolo con las manos, hasta que el agua salga casi transparente. Así no se pega.",
+        "Pásalo a una olla de fondo grueso y añade el doble de agua en volumen (1 taza de arroz — 2 de agua). Una pizca de sal.",
+        "Llévalo a ebullición a fuego fuerte, sin tapa.",
+        "En cuanto hierva, baja al mínimo, tapa bien y pon 15 minutos (arroz integral: 25–30 minutos).",
+        "No levantes la tapa ni remuevas mientras se cuece: sale el vapor y se cuece de forma desigual.",
+        "A los 15 minutos, mira: no debe quedar agua en el fondo. Si queda, dale 2–3 minutos más.",
+        "Retira del fuego, déjalo tapado 10 minutos más y luego suéltalo con un tenedor."
+      ]
+    ],
+    "grains": [
+      "Cómo cocer cereales y lentejas",
+      [
+        "Extiende el grano en un plato claro y quita piedras y granos oscuros. Enjuágalo en un colador con agua fría.",
+        "Agua por volumen: trigo sarraceno, bulgur y mijo — 1 : 2, quinoa — 1 : 2, lentejas rojas — 1 : 2,5, cuscús — 1 : 1,5.",
+        "Para trigo sarraceno, bulgur, quinoa, mijo y lentejas: añade el agua y la sal y lleva a ebullición a fuego fuerte, sin tapa.",
+        "Cuando hierva, baja a fuego lento, tapa y cuece: sarraceno y mijo 15–20 min, bulgur y quinoa 12–15 min, lentejas rojas 10–15 min, verdes 25–30 min.",
+        "Está listo cuando el agua se ha absorbido y el grano está tierno. Si ya está tierno pero queda agua, escúrrela.",
+        "El cuscús no se cuece: vierte agua hirviendo del hervidor, sala, tapa 5 minutos y suéltalo con un tenedor.",
+        "Al terminar, déjalo tapado 5–10 minutos para que quede suelto."
+      ]
+    ],
+    "potato": [
+      "Cómo cocer patatas",
+      [
+        "Frota las patatas bajo el grifo con un cepillo. Si la receta lo pide, pélalas con un pelador, moviéndolo lejos de ti.",
+        "Corta las grandes por la mitad o en cuartos para que todos los trozos sean parecidos y se cuezan a la vez.",
+        "Ponlas en una olla y cúbrelas con agua fría 2 cm por encima. Fría: así se cuecen de forma uniforme.",
+        "Sala (1 cucharadita por litro), tapa y pon a fuego fuerte.",
+        "Cuando hierva, baja a medio y deja la tapa entreabierta para que no se desborde. Cuece 15–20 minutos (enteras 20–25).",
+        "Prueba con un cuchillo o tenedor: debe entrar fácilmente, sin esfuerzo.",
+        "Escurre con un colador o sujetando la tapa, agarrando la olla con manoplas e inclinándola lejos de ti."
+      ]
+    ],
+    "porridge": [
+      "Cómo hacer gachas",
+      [
+        "Usa una olla alta: la leche sube en espuma al hervir y puede salirse.",
+        "Vierte la leche o el agua, ponla a fuego medio y no te alejes.",
+        "Cuando salgan burbujitas en los bordes y empiece a subir la espuma, baja enseguida a fuego lento.",
+        "Añade los copos o la sémola en un hilo fino removiendo sin parar para que no haya grumos. La sémola, muy despacio.",
+        "Cuece a fuego lento removiendo cada 1–2 minutos y raspando el fondo para que no se queme.",
+        "Los copos de avena tardan 3–5 minutos, la avena gruesa 10–15, la sémola 3–4. Al reposar espesan más.",
+        "Retira, tapa 2–3 minutos y luego añade frutos rojos, miel o nueces."
+      ]
+    ],
+    "omelet": [
+      "Cómo hacer tortilla francesa o huevos revueltos",
+      [
+        "Casca los huevos en un bol: golpéalos en el borde y separa la cáscara con los pulgares. Si cae un trozo de cáscara, sácalo con media cáscara.",
+        "Añade una pizca de sal y bate con un tenedor 30–40 segundos hasta que clara y yema se mezclen.",
+        "Calienta la sartén a fuego medio 1–2 minutos, añade un poco de aceite y repártelo.",
+        "Echa una gota de huevo: si chisporrotea y se pone blanca enseguida, vierte el resto.",
+        "Para tortilla: vierte el huevo, baja a fuego lento y tapa 3–5 minutos hasta que la parte de arriba no esté líquida.",
+        "Para revueltos: pasa la espátula despacio por el fondo de los bordes al centro, juntando grumos suaves, 2–3 minutos.",
+        "Retíralos cuando aún estén algo jugosos: terminan de hacerse con el calor de la sartén."
+      ]
+    ],
+    "pancake": [
+      "Cómo freír tortitas y buñuelos",
+      [
+        "Calienta la sartén a fuego medio 2 minutos y engrásala con una capa fina de aceite con papel de cocina o un pincel.",
+        "Comprueba el calor: una gota de masa debe chisporrotear al momento. Si no, la sartén está fría y se pegarán.",
+        "Pon la masa con una cuchara, dejando espacio entre ellas: se extienden.",
+        "No las toques hasta que salgan burbujas arriba y los bordes se vean mates (1,5–3 minutos).",
+        "Levanta un borde con la espátula: si está dorada por debajo, dale la vuelta con un movimiento rápido.",
+        "Cocina el otro lado 1–2 minutos. Si se queman por fuera y están crudas por dentro, baja el fuego.",
+        "La primera suele salir mal: es normal, sirve para ajustar el fuego."
+      ]
+    ],
+    "mince": [
+      "Cómo dorar carne picada",
+      [
+        "Saca la carne picada de la nevera 10 minutos antes.",
+        "Calienta la sartén a fuego fuerte 1–2 minutos, añade una cucharada de aceite y deja que se caliente 30 segundos.",
+        "Pon la carne en un solo bloque y no la toques 2 minutos: así se dora en vez de cocerse en su jugo.",
+        "Desmenúzala con una espátula o cuchara de madera en trocitos, aplastando los grumos.",
+        "Remueve cada minuto. Primero soltará jugo: sigue hasta que se evapore y la carne chisporrotee.",
+        "Está hecha cuando no quedan trozos rosados, normalmente a los 7–10 minutos.",
+        "Después de tocar carne cruda, lávate las manos, la tabla y el cuchillo con agua caliente y jabón."
+      ]
+    ],
+    "steak": [
+      "Cómo hacer un filete a la plancha",
+      [
+        "Saca la carne de la nevera 30 minutos antes para que se atempere.",
+        "Sécala con papel de cocina por todos lados: la carne seca se dora mejor. Sala justo antes de cocinar.",
+        "Calienta la sartén a fuego fuerte 3–4 minutos, hasta que humee un poco, y añade algo de aceite.",
+        "Pon el filete alejándolo de ti para que el aceite no te salpique la mano, y no lo muevas 2–3 minutos.",
+        "Dale la vuelta con pinzas y cocina el otro lado igual. Para 2 cm: 2–3 min por lado — poco hecho, 4 — al punto, 5–6 — bien hecho.",
+        "Pásalo a una tabla y déjalo reposar 5 minutos: el jugo se reparte y no se escapa al cortar.",
+        "Córtalo en contra de la fibra: queda más tierno."
+      ]
+    ],
+    "fish": [
+      "Cómo cocinar pescado",
+      [
+        "Si está congelado, descongélalo en la nevera toda la noche o en una bolsa cerrada en agua fría durante 1 hora.",
+        "Seca el filete con papel de cocina por todos lados y salpimiéntalo.",
+        "Al horno: ponlo en una bandeja con papel de horno y hornea a 200 °C 12–18 minutos, según el grosor.",
+        "En sartén: calienta aceite a fuego medio, pon el pescado con la piel abajo 3–4 minutos, dale la vuelta y 2–3 minutos más.",
+        "Gíralo una sola vez con una espátula ancha: es delicado y se rompe fácilmente.",
+        "Comprueba la parte más gruesa con un tenedor: debe estar opaco y separarse en láminas con facilidad."
+      ]
+    ],
+    "shrimp": [
+      "Cómo cocinar gambas y calamar",
+      [
+        "Descongela las gambas: cúbrelas con agua fría 10–15 minutos o déjalas en la nevera toda la noche. Sécalas.",
+        "Si tienen cáscara, pélalas con los dedos empezando por las patas y quita la cola.",
+        "Calienta aceite en una sartén a fuego medio y pon las gambas en una sola capa.",
+        "Cocina 1–2 minutos, dales la vuelta y 1–2 más. Las crudas están listas cuando se ponen rosadas y se curvan en forma de «C».",
+        "Las cocidas congeladas (ya rosadas) solo necesitan 1–2 minutos para calentarse, o quedarán gomosas.",
+        "El calamar, muy rápido: 1–2 minutos a fuego fuerte o 1 minuto en agua hirviendo. Más tiempo y se endurece."
+      ]
+    ],
+    "chicken": [
+      "Cómo saber si el pollo está hecho",
+      [
+        "Antes de cocinar, seca el pollo con papel de cocina. No lo laves bajo el grifo: las salpicaduras reparten bacterias por la cocina.",
+        "Corta el pollo crudo en una tabla aparte y luego lávate las manos, la tabla y el cuchillo con jabón.",
+        "Para comprobarlo, haz un corte en la parte más gruesa de la pieza.",
+        "El pollo hecho es blanco por dentro, sin rosa, y el jugo que sale es transparente.",
+        "Si está rosado o el jugo es turbio y rosado, cocina 3–5 minutos más y vuelve a comprobar.",
+        "Lo más preciso es un termómetro de cocina: al menos 74 °C en el centro.",
+        "Deja reposar el pollo hecho 3–5 minutos antes de cortarlo para que quede jugoso."
+      ]
+    ],
+    "oven": [
+      "Cómo usar el horno",
+      [
+        "Antes de encenderlo, saca las bandejas y moldes que guardes dentro.",
+        "Pon la rejilla en la altura media: ahí el calor es más uniforme.",
+        "Pon el modo de calor arriba y abajo (el icono de dos líneas) y el mando en la temperatura que necesitas.",
+        "Espera 10–15 minutos a que se caliente. En muchos hornos se apaga una luz cuando está listo.",
+        "Mete y saca las fuentes solo con manoplas y abre la puerta apartándote a un lado: sale vapor caliente.",
+        "No abras la puerta a menudo: cada vez baja la temperatura. Mira por primera vez no antes de la mitad del tiempo.",
+        "Deja la fuente caliente sobre un salvamanteles o tabla, no directamente en la mesa."
+      ]
+    ],
+    "simmer": [
+      "Cómo guisar a fuego lento",
+      [
+        "Usa una olla o cazuela de fondo grueso con tapa: en recipientes finos la comida se quema.",
+        "Primero lleva el plato a ebullición a fuego medio: burbujas en toda la superficie.",
+        "Baja enseguida a fuego lento: solo deben subir burbujitas de vez en cuando. Eso es «cocer a fuego lento».",
+        "Tapa. Si la salsa tiene que espesar, deja una rendija entre la tapa y la olla.",
+        "Remueve cada 10–15 minutos raspando el fondo. Si algo empieza a pegarse, añade 2–3 cucharadas de agua.",
+        "Si vuelve a hervir con fuerza, el fuego está alto: bájalo más."
+      ]
+    ],
+    "soup": [
+      "Cómo hervir agua y hacer sopa",
+      [
+        "No llenes la olla más de 2/3 o se desbordará al hervir.",
+        "Ponla a fuego fuerte y tápala: con tapa hierve 1,5–2 veces más rápido.",
+        "Hervir es cuando suben burbujas grandes por toda la superficie. Burbujitas en el fondo aún no es hervir.",
+        "Mete los alimentos en el agua hirviendo con una cuchara o espumadera, cerca de la superficie, para no salpicarte.",
+        "Si sale espuma gris, quítala con una cuchara o espumadera: el caldo quedará más claro.",
+        "Cuando hierva la sopa, baja a medio o lento y deja la tapa entreabierta para que no se salga.",
+        "Gira el mango de la olla hacia un lado para no golpearlo sin querer."
+      ]
+    ],
+    "steam": [
+      "Cómo cocinar al vapor",
+      [
+        "Pon 3–4 cm de agua en una olla y llévala a ebullición.",
+        "Coloca encima una vaporera, un colador metálico o escurridor: el agua no debe tocar los alimentos.",
+        "Pon los alimentos en una sola capa y tapa bien.",
+        "Tiempos al vapor: brócoli y coliflor 5–7 min, zanahoria en rodajas 8–10, pescado 8–12, pechuga de pollo 15–20 minutos.",
+        "Levanta la tapa alejándola de ti: el vapor quema más que el agua hirviendo.",
+        "Comprueba con un cuchillo: la verdura debe pincharse fácil pero sin deshacerse."
+      ]
+    ],
+    "fry": [
+      "Cómo freír bien en sartén",
+      [
+        "Pon la sartén vacía al fuego y caliéntala a fuego medio 1–2 minutos.",
+        "Añade 1–2 cucharadas de aceite e inclina la sartén para cubrir el fondo. Espera 30 segundos.",
+        "Comprueba el calor: un trocito de alimento debe chisporrotear al momento. Si no suena, espera un poco más.",
+        "Pon los alimentos alejándolos de ti para que no te salpique. En una sola capa: amontonados se cuecen en vez de freírse.",
+        "No remuevas los primeros 1–2 minutos para que se forme costra dorada; luego gira o remueve con la espátula.",
+        "Si el aceite humea o salta mucho, baja el fuego. Si no se dora, súbelo.",
+        "Nunca apagues aceite en llamas con agua: tapa la sartén y apaga el fuego."
+      ]
+    ],
+    "blender": [
+      "Cómo usar la batidora",
+      [
+        "Ten la batidora desenchufada mientras montas el vaso y la cuchilla.",
+        "Primero el líquido (leche, agua, yogur), luego lo blando, y lo duro y el hielo arriba. Así la cuchilla trabaja mejor.",
+        "No pases de la marca MAX; con cosas calientes o espumosas, como mucho hasta la mitad.",
+        "Cierra bien la tapa y sujétala con la mano al encender.",
+        "Empieza a velocidad baja 5–10 segundos, luego sube y bate 30–60 segundos hasta que esté liso.",
+        "Si no gira, apaga, remueve con una cuchara y añade un poco de líquido. Nunca metas la mano en el vaso con la batidora enchufada.",
+        "La batidora de mano se mete en la mezcla antes de encender y se saca después de apagar, o salpicará todo."
+      ]
+    ],
+    "onion": [
+      "Cómo picar cebolla",
+      [
+        "Pon la tabla sobre un paño húmedo para que no resbale. Usa un cuchillo afilado: uno romo resbala y es más peligroso.",
+        "Corta la punta de la cebolla pero deja la raíz: mantiene las capas unidas. Quita la piel seca.",
+        "Córtala por la mitad de arriba a la raíz y apoya las mitades con el corte hacia abajo para que no rueden.",
+        "Sujétala en «garra»: puntas de los dedos dobladas y el cuchillo deslizándose junto a los nudillos. Así no te cortas.",
+        "Para dados: haz cortes a lo largo sin llegar a la raíz y luego corta en perpendicular: salen daditos.",
+        "Para medias lunas: corta la mitad en rodajas finas en perpendicular.",
+        "Para que piquen menos los ojos, enfría la cebolla 10 minutos en la nevera y usa un cuchillo afilado."
+      ]
+    ],
+    "garlic": [
+      "Cómo preparar el ajo",
+      [
+        "Separa los dientes presionando la cabeza con la palma.",
+        "Pon un diente en la tabla, apoya encima el lado plano de un cuchillo ancho y presiona con la palma: la piel se rompe y sale fácil.",
+        "Corta la base dura.",
+        "Para picarlo: córtalo en láminas finas, luego en perpendicular, y pícalo más sujetando la punta del cuchillo con la otra mano.",
+        "También puedes usar un prensaajos o la parte más fina del rallador.",
+        "El ajo se quema en segundos: añádelo a la sartén al final y no más de 30–60 segundos, hasta que huela."
+      ]
+    ],
+    "knife": [
+      "Cómo cortar con seguridad",
+      [
+        "Pon papel de cocina húmedo bajo la tabla para que no se mueva.",
+        "Usa un cuchillo afilado: uno romo necesita fuerza y resbala con más facilidad.",
+        "Lo redondo (zanahoria, calabacín, patata), córtalo primero a lo largo por la mitad y apóyalo por el corte para que no ruede.",
+        "Sujeta el alimento en «garra»: puntas de los dedos dobladas, el cuchillo junto a los nudillos.",
+        "Dados: corta en láminas, las láminas en bastones y los bastones en perpendicular. Tiras: lo mismo sin el último paso.",
+        "Intenta que los trozos sean del mismo tamaño para que se hagan a la vez.",
+        "No intentes coger un cuchillo que cae: apártate. Lávalo después de usarlo y no lo dejes en el fregadero."
+      ]
+    ],
+    "grate": [
+      "Cómo usar el rallador",
+      [
+        "Apoya el rallador en un plato o tabla y sujeta el mango con la otra mano.",
+        "El lado grueso, para queso, zanahoria y calabacín; el fino, para ajo, jengibre, ralladura y parmesano.",
+        "Ralla de arriba abajo con poca presión.",
+        "No ralles hasta el final: aparta los últimos 2–3 cm o córtalos con cuchillo para no rasparte los dedos.",
+        "El queso blando se ralla mejor tras 15 minutos en el congelador."
+      ]
+    ],
+    "thaw": [
+      "Cómo descongelar",
+      [
+        "Lo mejor es pasarlo del congelador a la nevera la noche anterior (8–12 horas).",
+        "Rápido: mételo en una bolsa bien cerrada en un bol con agua fría. Cambia el agua cada 30 minutos. Un filete tarda 1–2 horas.",
+        "No descongeles carne ni pescado en la encimera a temperatura ambiente: las bacterias crecen rápido en la superficie.",
+        "Las verduras y espinacas congeladas pueden ir directas al plato sin descongelar: solo cocínalas 2–3 minutos más.",
+        "No vuelvas a congelar carne cruda descongelada."
+      ]
+    ],
+    "marinate": [
+      "Cómo marinar",
+      [
+        "Mezcla todos los ingredientes del adobo en un bol o una bolsa con cierre.",
+        "Añade la carne, el pescado o el tofu y mezcla con las manos o masajea la bolsa para que se cubra todo.",
+        "Cubre el bol con film o cierra la bolsa sacando el aire, y guárdalo en la nevera, no en la encimera.",
+        "Tiempo: pescado y gambas 15–30 minutos, pollo de 30 minutos a toda la noche, ternera 2–12 horas.",
+        "Antes de freír, escurre el adobo sobrante y seca los trozos: así se forma la costra.",
+        "No comas crudo el adobo que tuvo carne cruda; solo después de hervirlo."
+      ]
+    ],
+    "dough": [
+      "Cómo amasar",
+      [
+        "Mide todo antes de empezar. Tamiza la harina o suéltala con una cuchara: la masa quedará más ligera.",
+        "Mezcla los secos en un bol grande, haz un hueco en el centro y vierte los líquidos.",
+        "Remueve con una cuchara del centro hacia fuera hasta que se forme una bola.",
+        "Pásala a la mesa enharinada y amasa: empuja la masa con la palma, dóblala por la mitad y gírala un cuarto de vuelta.",
+        "Si se pega mucho, añade un poco de harina; si se rompe, mójate las manos.",
+        "Está lista cuando queda lisa y elástica: si la hundes con un dedo, el hueco vuelve despacio."
+      ]
+    ],
+    "taste": [
+      "Cómo sazonar «al gusto»",
+      [
+        "«Al gusto» significa que la cantidad exacta la decides tú. Empieza con poco: añadir sal es fácil, quitarla es difícil.",
+        "Añade una pizca de sal (lo que cabe entre tres dedos), remueve y espera 30 segundos.",
+        "Coge un poco con una cuchara limpia, sopla y prueba. No chupes la cuchara y la vuelvas a meter.",
+        "Si está soso, otra pizca. Si está «plano», sin vida, unas gotas de zumo de limón.",
+        "Si está salado, añade agua, una guarnición sin sal o una cucharada de nata agria o yogur.",
+        "Recuerda que el queso, la salsa de soja y el caldo en pastilla ya llevan sal."
+      ]
+    ],
+    "store": [
+      "Cómo guardar la comida en táperes",
+      [
+        "Deja enfriar la comida con la tapa abierta 20–30 minutos, pero no más de 2 horas a temperatura ambiente.",
+        "Repártela con una cuchara limpia; la salsa y lo crujiente (frutos secos, picatostes), mejor aparte.",
+        "Cierra las tapas y guárdalos en la nevera. Escribe en la tapa el día en que la cocinaste.",
+        "La comida con carne, pescado o cereales dura 3–4 días en la nevera. Para más tiempo, congélala.",
+        "Recalienta hasta que esté caliente en el centro: 2–3 minutos en el microondas, removiendo a la mitad, con la tapa sin cerrar del todo.",
+        "Si la comida huele distinto o está viscosa, tírala sin probarla."
+      ]
+    ]
   }
 }
