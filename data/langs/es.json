@@ -419,7 +419,8 @@
     "byGrams": "Anotar en gramos",
     "byServ": "Anotar en raciones",
     "cwT": "Peso del plato terminado entero, g",
-    "cwPh": "opcional"
+    "cwPh": "opcional",
+    "amountT": "Cantidad"
   },
   "quick": ["pasta", "arroz", "pollo", "requesón", "plátano", "chocolate"],
   "stop": ["con", "y", "de", "el", "la", "en", "un", "una"],

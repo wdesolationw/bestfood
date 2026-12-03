@@ -419,7 +419,8 @@
     "byGrams": "Noter en grammes",
     "byServ": "Noter en portions",
     "cwT": "Poids du plat cuisiné entier, g",
-    "cwPh": "facultatif"
+    "cwPh": "facultatif",
+    "amountT": "Quantité"
   },
   "quick": ["pâtes", "riz", "poulet", "fromage blanc", "banane", "chocolat"],
   "stop": ["avec", "et", "de", "du", "des", "le", "la", "les", "au", "aux", "un", "une"],

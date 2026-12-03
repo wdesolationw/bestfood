@@ -626,9 +626,12 @@ function renderPlan(showPresets) {
   const tot = dayTotal(di);
   h += `<div class="macros">${tot.map((v, i) => `<div class="${i === 1 ? "p" : ""}"><b>${r0(i ? v : ek(v))}</b><span>${esc(T.g[i])}</span></div>`).join("")}</div>` + goalBars(tot);
   h += SLOTS.map(sl => `<div class="slot"><div class="slh"><b>${esc(T.slot[sl])}</b><button class="btn" data-padd="${sl}">+ ${esc(T.addBtn)}</button></div>` +
-    (day[sl].length ? day[sl].map((e, j) => { const m = planEntryMac(e);
-      return `<div class="entry"><div><div class="nm"><a href="${e.t === "r" ? "#recipe-" + e.id : "#dish-" + e.id}">${esc(planName(e))}</a></div><div class="sub2">${fnum(e.n)} ${esc(T.portions)} · ${esc(fmtM(m))}</div></div>
-        <div class="qty"><button data-pn="${sl}:${j}" data-d="-0.5" aria-label="−">−</button><span style="min-width:30px;text-align:center;font-weight:800">${fnum(e.n)}</span><button data-pn="${sl}:${j}" data-d="0.5" aria-label="+">+</button><button data-prm="${sl}:${j}" aria-label="${esc(T.remove)}">✕</button></div></div>`; }).join("")
+    (day[sl].length ? day[sl].map((e, j) => { const m = planEntryMac(e), pw = entryPW(e), byG = pw && e.u === "g", ix = `${sl}:${j}`;
+      const ub = pw ? `<button class="ub" data-pu="${ix}" aria-label="${esc(byG ? T.byServ : T.byGrams)}">${esc(byG ? T.portions : T.grams)}</button>` : "";
+      const amt = byG ? `${fnum(Math.round(e.n * 100) / 100)} ${T.portions}` : fnum(e.n) + " " + T.portions + (pw ? ` ≈ ${gfmt(r10(e.n * pw))}` : "");
+      return `<div class="entry"><div><div class="nm"><a href="${e.t === "r" ? "#recipe-" + e.id : "#dish-" + e.id}">${esc(planName(e))}</a></div><div class="sub2">${esc(amt)} · ${esc(fmtM(m))}</div></div>
+        ${byG ? `<div class="qty"><input type="number" inputmode="decimal" min="0" data-png="${ix}" value="${r0(e.n * pw)}" aria-label="${esc(T.grams)}"><span class="x">${esc(T.grams)}</span>${ub}<button data-prm="${ix}" aria-label="${esc(T.remove)}">✕</button></div>`
+        : `<div class="qty"><button data-pn="${ix}" data-d="-0.5" aria-label="−">−</button><span style="min-width:30px;text-align:center;font-weight:800">${fnum(e.n)}</span><button data-pn="${ix}" data-d="0.5" aria-label="+">+</button>${ub}<button data-prm="${ix}" aria-label="${esc(T.remove)}">✕</button></div>`}</div>`; }).join("")
       : `<p class="subtle" style="margin:4px 0 0">—</p>`) + `</div>`).join("");
   h += `<div class="row2"><button class="btn main" id="planShop">${esc(T.planToShop)}</button><button class="btn" id="planToDay">${esc(T.planToDay)}</button><button class="btn danger" id="planClear">${esc(state.presetArm === "clear" ? T.sureAgain : T.planClear)}</button></div>`;
   h += `<details class="box2" id="presets"${showPresets ? " open" : ""}><summary>${esc(T.prepT)}</summary><p class="hint" style="margin-top:8px">${esc(T.prepD)}</p>` +
@@ -636,7 +639,7 @@ function renderPlan(showPresets) {
   h += `<p class="note2">${esc(T.storageNote)}</p>`;
   $("#app").innerHTML = h;
 }
-function addRecipeToPlan(r, day, slot) { plan.d[day][slot].push({t: "r", id: r.id, n: 1, mode: modeOf(r)}); savePlan(); toast(t().addedPlan); }
+function addRecipeToPlan(r, day, slot, n, u) { const e = {t: "r", id: r.id, n: n > 0 ? n : 1, mode: modeOf(r)}; if (u === "g") e.u = "g"; plan.d[day][slot].push(e); savePlan(); toast(t().addedPlan); }
 
 /* ---------- shopping list ---------- */
 function addItemsToShop(list) { list.forEach(([k, g]) => { if (!k || !(g > 0) || ["spices", "water", "broth", "khmeli"].includes(k)) return; shop.items[k] = (shop.items[k] || 0) + g; }); saveShop(); }
@@ -910,6 +913,10 @@ function renderSheet() {
     h += `<p class="subtle" style="margin-top:-6px">${esc(wdName(state.planDay))} · ${esc(T.slot[sheetCtx.slot])}</p>
       <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="pks" type="search" placeholder="${esc(T.ph)}" aria-label="${esc(T.ph)}" autocomplete="off" value="${esc(sheetCtx.q || "")}"></div><div class="results" id="pkres"></div>`;
   } else if (sheetKind === "toplan") {
+    const tr = R.find(x => x.id === sheetCtx.rid), pw = tr ? recPW(tr) : 0, byG = sheetCtx.unit === "g";
+    h += `<p class="lbl">${esc(T.amountT)}</p><div class="tpamt"><input id="tpa" type="number" inputmode="decimal" min="0" value="${sheetCtx.amt || (byG ? pw : 1)}" aria-label="${esc(T.amountT)}">
+      <div class="seg" role="group" aria-label="${esc(T.amountT)}"><button data-tpu="s" aria-pressed="${!byG}">${esc(T.portions)}</button><button data-tpu="g" aria-pressed="${byG}">${esc(T.grams)}</button></div></div>
+      <p class="hint">1 ${esc(T.portions)} ≈ ${esc(gfmt(pw))}</p>`;
     h += `<p class="lbl">${esc(T.dayT)}</p><div class="wdays">` + [0, 1, 2, 3, 4, 5, 6].map(i => `<button data-tpd="${i}" aria-pressed="${i === sheetCtx.day}"><b>${esc(wdName(i))}</b></button>`).join("") + `</div>
       <p class="lbl">${esc(T.mealT)}</p><div class="modes" style="grid-template-columns:1fr 1fr">` + SLOTS.map(s => `<button data-tps="${s}">${esc(T.slot[s])}</button>`).join("") + `</div>`;
   }
@@ -1714,7 +1721,10 @@ document.addEventListener("click", e => {
   const pkr = el.closest("[data-pkr]"); if (pkr) { const r = R.find(x => x.id === +pkr.dataset.pkr); plan.d[state.planDay][sheetCtx.slot].push({t: "r", id: r.id, n: 1, mode: prof.defMode}); savePlan(); closeSheet(); renderPlan(); return; }
   const pkd = el.closest("[data-pkd]"); if (pkd) { plan.d[state.planDay][sheetCtx.slot].push({t: "d", id: pkd.dataset.pkd, n: 1}); savePlan(); closeSheet(); renderPlan(); return; }
   const tpd = el.closest("[data-tpd]"); if (tpd) { sheetCtx.day = +tpd.dataset.tpd; renderSheet(); return; }
-  const tps = el.closest("[data-tps]"); if (tps) { addRecipeToPlan(R.find(x => x.id === sheetCtx.rid), sheetCtx.day, tps.dataset.tps); closeSheet(); return; }
+  const tpu = el.closest("[data-tpu]"); if (tpu) { const u = tpu.dataset.tpu === "g" ? "g" : "s", pw = recPW(R.find(x => x.id === sheetCtx.rid)), v = +($("#tpa").value || 0);
+    if (u !== (sheetCtx.unit || "s")) sheetCtx.amt = v > 0 ? (u === "g" ? r10(v * pw) : Math.round(v / pw * 4) / 4 || 0.25) : 0; sheetCtx.unit = u; renderSheet(); return; }
+  const tps = el.closest("[data-tps]"); if (tps) { const r = R.find(x => x.id === sheetCtx.rid), v = +($("#tpa") && $("#tpa").value || 0), byG = sheetCtx.unit === "g";
+    addRecipeToPlan(r, sheetCtx.day, tps.dataset.tps, v > 0 ? (byG ? v / recPW(r) : v) : 1, byG ? "g" : undefined); closeSheet(); return; }
   if (el.closest("#panel")) return;
   const swb = el.closest("[data-swap]"); if (swb) { e.stopPropagation(); openSheet("swap", {rid: curRecipeId(), idx: +swb.dataset.swap}); return; }
   if (el.closest("#swReset")) { const id = curRecipeId(); delete swaps[id]; saveSwaps(); renderRecipe(id); return; }
@@ -1743,10 +1753,11 @@ document.addEventListener("click", e => {
   /* plan */
   const pd = el.closest("[data-pd]"); if (pd) { state.planDay = +pd.dataset.pd; renderPlan(); return; }
   const padd = el.closest("[data-padd]"); if (padd) { openSheet("pick", {slot: padd.dataset.padd, q: ""}); return; }
+  const pu = el.closest("[data-pu]"); if (pu) { const [sl, j] = pu.dataset.pu.split(":"), it = plan.d[state.planDay][sl][+j]; if (it.u === "g") { delete it.u; it.n = Math.max(0.5, Math.round(it.n * 2) / 2); } else it.u = "g"; savePlan(); renderPlan(); return; }
   const pn = el.closest("[data-pn]"); if (pn) { const [sl, j] = pn.dataset.pn.split(":"), it = plan.d[state.planDay][sl][+j]; it.n = Math.max(0.5, Math.round((it.n + +pn.dataset.d) * 2) / 2); savePlan(); renderPlan(); return; }
   const prm = el.closest("[data-prm]"); if (prm) { const [sl, j] = prm.dataset.prm.split(":"); plan.d[state.planDay][sl].splice(+j, 1); savePlan(); renderPlan(); return; }
   if (el.closest("#planShop")) { shopFromPlan(); toast(T.shopMade); location.hash = "shop"; return; }
-  if (el.closest("#planToDay")) { const day = plan.d[state.planDay]; let n = 0; SLOTS.forEach(sl => day[sl].forEach(e2 => { const m = planEntryMac(e2).map(v => v / e2.n); (diary[todayIso()] = diary[todayIso()] || []).push(e2.t === "r" ? {t: "r", id: e2.id, n: e2.n, per: m, mode: e2.mode, name: planName(e2), m: sl} : {t: "d", id: e2.id, n: e2.n, per: m, name: planName(e2), m: sl}); n++; })); saveDiary(); toast(T.added + " (" + n + ")"); return; }
+  if (el.closest("#planToDay")) { const day = plan.d[state.planDay]; let n = 0; SLOTS.forEach(sl => day[sl].forEach(e2 => { const m = planEntryMac(e2).map(v => v / e2.n); (diary[todayIso()] = diary[todayIso()] || []).push(e2.t === "r" ? {t: "r", id: e2.id, n: e2.n, per: m, mode: e2.mode, name: planName(e2), m: sl, u: e2.u} : {t: "d", id: e2.id, n: e2.n, per: m, name: planName(e2), m: sl, u: e2.u}); n++; })); saveDiary(); toast(T.added + " (" + n + ")"); return; }
   if (el.closest("#planClear")) { if (state.presetArm !== "clear") { state.presetArm = "clear"; renderPlan(); return; } plan = {d: [0, 1, 2, 3, 4, 5, 6].map(() => ({b: [], l: [], d: [], s: []}))}; savePlan(); state.presetArm = null; renderPlan(); return; }
   if (el.closest("#autoPlan")) { if (!(+goal.k > 0)) { toast(t().autoNeed); return; } if (!planEmpty() && state.presetArm !== "auto") { state.presetArm = "auto"; renderPlan(false); return; }
     state.presetArm = null; const res = buildWeek(); if (res) toast(t().autoDone.replace("{k}", res.k).replace("{p}", res.p)); renderPlan(false); return; }
@@ -1845,6 +1856,7 @@ document.addEventListener("change", e => {
   const id = e.target.id;
   if (id === "fk") state.kcal = e.target.value; else if (id === "fp") state.prot = e.target.value; else if (id === "fs") state.sort = e.target.value; else if (id === "fv") state.veg = e.target.value;
   else if (id === "rpw") { const r = R.find(x => x.id === curRecipeId()), v = Math.round(+e.target.value || 0); if (v > 0 && v !== recPW(r)) pwts[r.id] = v; else if (!v) delete pwts[r.id]; store.set("brfy-pw", JSON.stringify(pwts)); renderRecipe(r.id); return; }
+  else if (e.target.dataset.png != null) { const [sl, j] = e.target.dataset.png.split(":"), it = plan.d[state.planDay][sl][+j], pw = entryPW(it); if (pw) it.n = Math.max(0, +e.target.value || 0) / pw; savePlan(); renderPlan(); return; }
   else if (e.target.dataset.eng != null) { const it = diary[state.date][+e.target.dataset.eng], pw = entryPW(it); if (pw) it.n = Math.max(0, +e.target.value || 0) / pw; saveDiary(); renderDay(); return; }
   else if (id === "svn") { const r = R.find(x => x.id === curRecipeId()); state.serv[r.id] = Math.max(1, Math.round(+e.target.value || 1)); renderRecipe(r.id); return; }
   else if (id === "pa" || id === "ph" || id === "pw") return;

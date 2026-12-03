@@ -867,3 +867,4 @@ html[data-motion="less"]::view-transition-group(*),html[data-motion="less"]::vie
 
 /* diary: switch a recipe or dish between servings and grams */
 .qty button.ub{width:auto;min-width:32px;padding:0 7px;font-size:12px;color:var(--muted)}
+.tpamt{display:flex;gap:8px;align-items:center}.tpamt input{width:96px;height:40px;border-radius:10px;border:0;background:var(--line);color:var(--ink);font:inherit;font-size:16px;text-align:center}

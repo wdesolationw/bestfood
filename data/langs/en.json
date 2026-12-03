@@ -414,7 +414,8 @@
     "byGrams": "Log in grams",
     "byServ": "Log in servings",
     "cwT": "Weight of the whole cooked dish, g",
-    "cwPh": "optional"
+    "cwPh": "optional",
+    "amountT": "How much"
   },
   "quick": ["pasta", "rice", "chicken", "cottage cheese", "banana", "chocolate"],
   "stop": ["with", "and", "the", "a", "of", "in"],
