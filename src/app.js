@@ -474,7 +474,8 @@ function entryName(e) {
 }
 const slotNow = () => { const h = new Date().getHours(); return h < 11 ? "b" : h < 16 ? "l" : h < 21 ? "d" : "s"; };
 const entrySlot = e => e.m || "s";
-function addToDay(e, date, slot) { const d = date || state.date; e.m = e.m || slot || slotNow(); (diary[d] = diary[d] || []).push(e); saveDiary(); toast(t().added + " · " + t().slot[e.m]); }
+function addToDay(e, date, slot) { const d = date || state.date, first = d === todayIso() && !logged(d); e.m = e.m || slot || slotNow(); (diary[d] = diary[d] || []).push(e); saveDiary();
+  toast(first ? t().fireUp.replace("{n}", streak(logged)) : t().added + " · " + t().slot[e.m]); }
 function recentFoods() {
   const seen = new Map();
   Object.keys(diary).sort().reverse().slice(0, 30).forEach(d => (diary[d] || []).slice().reverse().forEach(e => { if (e.t === "p" && e.key && FOOD[e.key] && !seen.has(e.key)) seen.set(e.key, e.g); }));
@@ -563,7 +564,7 @@ function renderDay() {
   const T = t(), list = diary[state.date] || [];
   let tot = [0, 0, 0, 0]; list.forEach(e => tot = add4(tot, entryMacros(e)));
   let h = foodSeg("day") + `<div class="daynav"><button class="iconbtn" id="dPrev" aria-label="←">‹</button><b>${esc(dateLabel())}</b><button class="iconbtn" id="dNext" aria-label="→">›</button></div>`;
-  h += daySummary(tot);
+  h += firePill() + daySummary(tot);
   if (!(+goal.k > 0)) h += `<p class="hint" style="margin-top:10px">${esc(T.noGoal)} <a href="#me">${esc(T.calcLink)}</a></p>`;
   const wv = water[state.date] || 0, wg = waterGoal();
   h += `<div class="water"><div><b>${esc(T.waterT)}</b><span class="subtle">${fnum(wv / 1000)} / ${fnum(wg / 1000)} ${esc(T.liters)}</span></div><div class="bar"><i style="width:${Math.min(100, wv / wg * 100)}%;background:#3E8ED0"></i></div>
@@ -711,12 +712,165 @@ function restoreBackup(txt) {
 }
 async function copyText(txt, msg) { try { await navigator.clipboard.writeText(txt); toast(msg); } catch (e) { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(msg); } catch (e2) {} ta.remove(); } }
 
+/* ---------- cloud (Supabase, optional) ----------
+   Sign-in by a code sent to the email; the diary and parameters then sync to the "members" table,
+   so the app's owner (emails listed in the "admins" table) sees them on #admin. Off while data/cloud.json is empty.
+   The session lives under "bfc-" keys, outside the "brfy-" keys that backups copy. */
+const CLOUD = DATA.cloud || {}, CLOUD_ON = !!(CLOUD.url && CLOUD.key);
+let csess = (() => { try { return JSON.parse(localStorage.getItem("bfc-session")); } catch (e) { return null; } })();
+const cst = {step: csess ? "in" : "email", email: "", admin: null, delArm: false, busy: false, msg: "", last: store.get("bfc-last") || "", users: null};
+const saveSess = () => { try { csess ? localStorage.setItem("bfc-session", JSON.stringify(csess)) : localStorage.removeItem("bfc-session"); } catch (e) {} };
+function setSess(o) { csess = {at: o.access_token, rt: o.refresh_token, exp: Date.now() + (o.expires_in || 3600) * 1000, uid: o.user.id, email: o.user.email}; saveSess(); }
+async function capi(path, opt = {}, auth = true) {
+  const h = Object.assign({apikey: CLOUD.key, "Content-Type": "application/json"}, opt.headers || {});
+  if (auth) { await cFresh(); if (!csess) throw Object.assign(new Error("auth"), {status: 401}); h.Authorization = "Bearer " + csess.at; }
+  const r = await fetch(CLOUD.url.replace(/\/+$/, "") + path, Object.assign({}, opt, {headers: h}));
+  if (!r.ok) throw Object.assign(new Error("http " + r.status), {status: r.status});
+  const txt = await r.text(); return txt ? JSON.parse(txt) : null;
+}
+async function cFresh() {
+  if (!csess || Date.now() < csess.exp - 60e3) return;
+  try { setSess(await capi("/auth/v1/token?grant_type=refresh_token", {method: "POST", body: JSON.stringify({refresh_token: csess.rt})}, false)); }
+  catch (e) { if (e.status >= 400 && e.status < 500) { csess = null; cst.step = "email"; saveSess(); } throw e; }
+}
+// What the coach sees: parameters, goal, weight, water and the diary as ready rows (names in the user's language).
+function cloudPayload() {
+  const days = {}, last = (o, n) => Object.fromEntries(Object.keys(o).sort().slice(-n).map(k => [k, o[k]]));
+  Object.keys(diary).sort().slice(-90).forEach(d => { const l = diary[d] || []; if (!l.length) return;
+    days[d] = l.map(e => { const m = entryMacros(e), pw = e.t === "p" ? 0 : entryPW(e), g = e.t === "p" ? e.g : e.n * (pw || 0);
+      return [entrySlot(e), e.t, e.t === "p" ? e.key || null : e.t === "r" ? e.id : null, entryName(e), Math.round(g || 0), e.t === "p" ? 0 : Math.round(e.n * 100) / 100, ...m.map(v => Math.round(v))]; }); });
+  const f = fireInfo();
+  return {v: 1, lang, prof: {sex: prof.sex, age: prof.age, h: prof.h, w: prof.w, act: prof.act, aim: prof.aim, groups: prof.groups}, goal,
+    weights: last(weights, 120), water: last(water, 30), days, streak: f.cur, best: f.best, at: new Date().toISOString()};
+}
+let cTimer = null;
+function cloudSoon() { if (!CLOUD_ON || !csess) return; clearTimeout(cTimer); cTimer = setTimeout(cloudPush, 3000); }
+async function cloudPush() {
+  cTimer = null; if (!CLOUD_ON || !csess) return;
+  try {
+    await capi("/rest/v1/members?on_conflict=user_id", {method: "POST", headers: {Prefer: "resolution=merge-duplicates,return=minimal"},
+      body: JSON.stringify({user_id: csess.uid, email: csess.email, name: store.get("bfc-name") || "", data: cloudPayload(), updated_at: new Date().toISOString()})});
+    cst.last = new Date().toISOString(); store.set("bfc-last", cst.last);
+    const el = $("#cSync"); if (el) el.textContent = syncLabel();
+  } catch (e) {}
+}
+const syncLabel = () => cst.last ? t().cloudSynced.replace("{t}", new Date(cst.last).toLocaleString(lang, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})) : "";
+async function cloudAdminCheck() {
+  if (!CLOUD_ON || !csess || cst.admin != null) return;
+  try { const r = await capi("/rest/v1/admins?select=email"); cst.admin = !!(r && r.length); } catch (e) { cst.admin = false; }
+  if (cst.admin && location.hash === "#me") { const el = $("#cAdm"); if (el) el.hidden = false; }
+}
+function cloudBox() {
+  if (!CLOUD_ON) return "";
+  const T = t(); let b = "";
+  if (cst.step === "in" && csess) {
+    b = `<p class="cin">${esc(T.cloudIn.replace("{e}", csess.email))}</p>
+      <label class="field">${esc(T.cloudName)}<input id="cName" type="text" autocomplete="name" maxlength="60" value="${esc(store.get("bfc-name") || "")}"></label>
+      <p class="hint" id="cSync">${esc(syncLabel())}</p>
+      <a class="btn main" id="cAdm" href="#admin"${cst.admin ? "" : " hidden"}>${esc(T.adminOpen)}</a>
+      <div class="row2"><button class="btn" id="cOut">${esc(T.cloudOut)}</button><button class="btn" id="cDel">${esc(cst.delArm ? T.cloudDelSure : T.cloudDel)}</button></div>`;
+  } else if (cst.step === "code") {
+    b = `<p class="hint">${esc(T.cloudSent.replace("{e}", cst.email))}</p>
+      <div class="grid2"><label class="field">${esc(T.cloudCode)}<input id="cCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="btn main" id="cVerify" style="align-self:end;height:42px">${esc(T.cloudVerify)}</button></div>
+      <button class="linkbtn" id="cBack">${esc(T.back)}</button>`;
+  } else {
+    b = `<div class="grid2"><label class="field">${esc(T.cloudEmail)}<input id="cEmail" type="email" autocomplete="email" inputmode="email" value="${esc(cst.email)}"></label><button class="btn main" id="cSend" style="align-self:end;height:42px">${esc(T.cloudSend)}</button></div>`;
+  }
+  return `<section class="mebox" id="cloud"><h2>${esc(T.cloudT)}</h2><p class="hint">${esc(T.cloudD)}</p>${b}${cst.msg ? `<p class="cmsg">${esc(cst.msg)}</p>` : ""}</section>`;
+}
+const cRedraw = () => { const el = $("#cloud"); if (el) el.outerHTML = cloudBox(); };
+async function cloudAct(fn) { if (cst.busy) return; cst.busy = true; cst.msg = ""; try { await fn(); } catch (e) { cst.msg = e.status === 401 || e.status === 403 ? t().cloudBadCode : t().cloudErr; } cst.busy = false; cRedraw(); }
+document.addEventListener("click", e => {
+  const el = e.target; if (!CLOUD_ON || !el.closest) return;
+  if (el.closest("#cSend")) { const em = ($("#cEmail").value || "").trim(); if (!/^\S+@\S+\.\S+$/.test(em)) { cst.msg = t().cloudEmail + "?"; cRedraw(); return; }
+    cloudAct(async () => { cst.email = em; await capi("/auth/v1/otp", {method: "POST", body: JSON.stringify({email: em, create_user: true})}, false); cst.step = "code"; }); }
+  else if (el.closest("#cVerify")) { const code = ($("#cCode").value || "").replace(/\D/g, ""); if (code.length < 6) { cst.msg = t().cloudBadCode; cRedraw(); return; }
+    cloudAct(async () => { try { setSess(await capi("/auth/v1/verify", {method: "POST", body: JSON.stringify({type: "email", email: cst.email, token: code})}, false)); }
+      catch (x) { if (x.status >= 400 && x.status < 500) x.status = 401; throw x; }
+      cst.step = "in"; cst.admin = null; await cloudPush(); cloudAdminCheck(); }); }
+  else if (el.closest("#cBack")) { cst.step = "email"; cst.msg = ""; cRedraw(); }
+  else if (el.closest("#cOut")) { csess = null; saveSess(); cst.step = "email"; cst.admin = null; cst.delArm = false; cRedraw(); }
+  else if (el.closest("#cDel")) { if (!cst.delArm) { cst.delArm = true; cRedraw(); return; }
+    cloudAct(async () => { await capi("/rest/v1/members?user_id=eq." + csess.uid, {method: "DELETE"}); csess = null; saveSess(); cst.step = "email"; cst.delArm = false; cst.admin = null; toast(t().cloudDeleted); }); }
+});
+document.addEventListener("change", e => { if (e.target.id === "cName") { store.set("bfc-name", e.target.value.trim()); cloudSoon(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && cTimer) { clearTimeout(cTimer); cloudPush(); } });
+{ const set0 = store.set; store.set = (k, v) => { const ok = set0(k, v); if (/^brfy-(day|goal|prof|weight|water|dishes|pw)$/.test(k)) cloudSoon(); return ok; }; }
+
+/* Admin: every member's parameters, streak and diary. Only rows the database lets this account read come back. */
+const ago = s => { const m = Math.round((Date.now() - new Date(s)) / 6e4), T = t(); return m < 60 ? T.agoM.replace("{n}", Math.max(1, m)) : m < 1440 ? T.agoH.replace("{n}", Math.round(m / 60)) : T.agoD.replace("{n}", Math.round(m / 1440)); };
+function uName(row) {
+  const [, tp, ref, name] = row;
+  if (tp === "p" && ref && FOOD[ref]) return fname(ref);
+  if (tp === "r" && ref != null) { const r = R.find(x => x.id === ref); if (r) return RX(r).title; }
+  return name || "—";
+}
+function memberCard(m) {
+  const T = t(), d = m.data || {}, days = d.days || {}, ds = Object.keys(days).sort().reverse(), set = new Set(ds);
+  const f = runInfo(x => set.has(x)), p = d.prof || {}, g = d.goal || {}, wk = Object.keys(d.weights || {}).sort(), lw = wk.length ? d.weights[wk[wk.length - 1]] : null;
+  const tot = rows => rows.reduce((a, r) => [a[0] + r[6], a[1] + r[7], a[2] + r[8], a[3] + r[9]], [0, 0, 0, 0]);
+  const td = days[todayIso()] ? tot(days[todayIso()]) : null;
+  const par = [[T.sexT, p.sex === "m" ? T.male : p.sex === "f" ? T.female : "–"], [T.age, p.age || "–"], [T.height, p.h || "–"], [T.weight, (lw || p.w) ? fnum(+(lw || p.w)) : "–"],
+    [T.activity, (T.acts || [])[[1.2, 1.375, 1.55, 1.725].indexOf(+p.act)] || "–"], [T.aimT, (T.aims || {})[p.aim] || "–"], [T.goalK, +g.k ? r0(+g.k) + " " + T.kcal : "–"], [macName(0), +g.p ? r0(+g.p) + " " + T.grams : "–"]];
+  const wl = wk.slice(-8).reverse().map(k => `<li><span>${esc(k.slice(8) + "." + k.slice(5, 7))}</span><b>${esc(fnum(+d.weights[k]))} ${esc(T.kg)}</b></li>`).join("");
+  const dl = ds.slice(0, 14).map(day => { const rows = days[day], tt = tot(rows);
+    return `<details class="uday"><summary><span>${esc(day.slice(8) + "." + day.slice(5, 7))}</span><b>${r0(ek(tt[0]))} ${esc(T.kcal)}</b><small>${esc(T.p)} ${r0(tt[1])} · ${esc(T.fL)} ${r0(tt[2])} · ${esc(T.cL)} ${r0(tt[3])}</small></summary>
+      <ul>${SLOTS.map(s => { const rs = rows.filter(r => r[0] === s); return rs.length ? `<li class="us"><b>${esc(T.slot[s])}</b></li>` + rs.map(r => `<li><span>${esc(uName(r))}</span><small>${r[4] ? esc(gfmt(r[4])) + " · " : r[5] ? esc(fnum(r[5]) + " " + T.portions) + " · " : ""}${r0(ek(r[6]))} ${esc(T.kcal)} · ${esc(T.p)} ${r0(r[7])}</small></li>`).join("") : ""; }).join("")}</ul></details>`; }).join("");
+  return `<details class="ucard"><summary>${flame(f.cur, f.cur > 0, f.today ? "" : "dim")}<div class="uh"><b>${esc(m.name || m.email || "—")}</b><span>${esc(m.name ? m.email : "")}${m.name ? " · " : ""}${esc(T.adminLast)}: ${esc(ago(m.updated_at))}</span></div><div class="un"><b>${f.cur}</b><small>${td ? r0(ek(td[0])) + " " + esc(T.kcal) : "—"}</small></div></summary>
+    <div class="ubody"><h3>${esc(T.adminParams)}</h3><div class="ugrid">${par.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(String(b))}</b></div>`).join("")}</div>
+    ${wl ? `<h3>${esc(T.adminWeights)}</h3><ul class="uw">${wl}</ul>` : ""}
+    <h3>${esc(T.adminDiary)}</h3>${dl || `<p class="hint">${esc(T.adminEmptyDay)}</p>`}
+    <p class="hint">${esc(T.fireBest.replace("{n}", Math.max(d.best || 0, bestRun(ds))))}</p></div></details>`;
+}
+async function renderAdmin() {
+  const T = t(), head = `<a class="back" href="#me">${esc(T.adminBack)}</a><div class="ahd"><h2>${esc(T.adminT)}</h2><button class="btn" id="aRef">${esc(T.adminRefresh)}</button></div>`;
+  if (!CLOUD_ON || !csess) { $("#app").innerHTML = head + `<p class="hint">${esc(CLOUD_ON ? T.adminNo : T.cloudOff)}</p>`; return; }
+  $("#app").innerHTML = head + `<p class="hint">…</p>`;
+  let rows; try { rows = await capi("/rest/v1/members?select=user_id,email,name,data,updated_at&order=updated_at.desc"); } catch (e) { rows = null; }
+  if (location.hash !== "#admin") return;
+  const others = (rows || []).filter(r => r.user_id !== csess.uid);
+  $("#app").innerHTML = head + (!rows ? `<p class="cmsg">${esc(T.cloudErr)}</p>` : rows.length && (cst.admin || others.length) ? `<p class="hint">${esc(T.adminCount.replace("{n}", rows.length))}</p><div class="ulist">${rows.map(memberCard).join("")}</div>` : `<p class="hint">${esc(cst.admin ? T.adminNone : T.adminNo)}</p>`);
+}
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#aRef")) renderAdmin(); });
+if (CLOUD_ON && csess) { cloudSoon(); cloudAdminCheck(); }
+
 /* ---------- progress ---------- */
 const isoAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
 const dayTot = d => (diary[d] || []).reduce((a, e) => add4(a, entryMacros(e)), [0, 0, 0, 0]);
 const logged = d => (diary[d] || []).length > 0;
 const onTarget = d => { const g = +goal.k, tt = dayTot(d); return logged(d) && g > 0 && Math.abs(tt[0] - g) <= g * .1 && (!(+goal.p > 0) || tt[1] >= +goal.p * .9); };
 function streak(fn) { let n = 0, i = logged(todayIso()) ? 0 : 1; while (fn(isoAgo(i))) { n++; i++; } return n; }
+/* Streak flame: grows and changes colour with the streak (1, 3, 7, 14, 30 days); grey when the streak is out. */
+const FIRE_M = [3, 7, 14, 30, 60, 100, 365];
+const fireLv = n => n >= 30 ? 5 : n >= 14 ? 4 : n >= 7 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0;
+// Current and best run of days for which has(date) is true; today may still be empty without breaking the run.
+function runInfo(has) {
+  let cur = 0, i = has(todayIso()) ? 0 : 1; while (has(isoAgo(i))) { cur++; i++; }
+  return {cur, today: has(todayIso())};
+}
+function bestRun(dates) {
+  const ds = [...dates].sort(); let best = 0, run = 0, prev = null;
+  ds.forEach(d => { const t = Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8)); run = prev != null && t - prev === 864e5 ? run + 1 : 1; prev = t; best = Math.max(best, run); });
+  return best;
+}
+const flame = (n, lit, cls = "") => `<svg class="flame lv${lit ? fireLv(n) : 0} ${cls}" viewBox="0 0 32 40" aria-hidden="true"><path class="f1" d="M16 1.5c1.6 6.6 10.5 11 10.5 22.3a10.5 10.5 0 0 1-21 0c0-6 3-9.6 5.4-12.4.1 3.6 1.6 5.6 3.6 6.3-.9-6.1.5-11.4 1.5-16.2z"/><path class="f2" d="M16.3 18.5c.9 3.6 5.2 5.9 5.2 11a5.5 5.5 0 0 1-11 0c0-3.1 1.8-5 3.1-6.2.2 1.7.9 2.8 1.9 3.2-.3-2.9.2-5.6.8-8z"/></svg>`;
+function fireInfo() { const r = runInfo(logged); return {...r, best: Math.max(r.cur, bestRun(Object.keys(diary).filter(logged)))}; }
+function firePill() {
+  const T = t(), f = fireInfo(), lit = f.today;
+  const sub = f.cur ? (lit ? T.streakLog : T.fireKeep) : T.fireStart;
+  return `<a class="fpill${lit ? " on" : ""}" href="#stats">${flame(f.cur, f.cur > 0, lit ? "" : "dim")}<b>${f.cur}</b><span>${esc(sub)}</span></a>`;
+}
+function fireCard() {
+  const T = t(), f = fireInfo(), nx = FIRE_M.find(m => m > f.cur), mon = isoAgo((new Date().getDay() + 6) % 7);
+  const wk = [...Array(7)].map((_, i) => { const d = new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, +mon.slice(8) + i), ds = iso(d), fut = ds > todayIso();
+    return `<div class="fday${ds === todayIso() ? " now" : ""}${fut ? " fut" : ""}">${logged(ds) ? flame(1, true) : `<i></i>`}<span>${esc(wdName(i))}</span></div>`; }).join("");
+  const pct = nx ? Math.round(f.cur / nx * 100) : 100;
+  return `<section class="fcard lv${fireLv(f.cur)}"><div class="fhero">${flame(f.cur, f.cur > 0, f.today ? "big" : "big dim")}<div><b>${f.cur}</b><span>${esc(T.streakLog)}</span></div></div>
+    <p class="fmsg">${esc(f.cur ? (f.today ? T.fireLit : T.fireKeep) : T.fireStart)}</p>
+    <div class="fweek">${wk}</div>
+    ${nx ? `<div class="fnext"><span>${esc(T.fireNext.replace("{n}", nx - f.cur).replace("{m}", nx))}</span><div class="bar"><i style="width:${pct}%"></i></div></div>` : ""}
+    <p class="fbest">${esc(T.fireBest.replace("{n}", f.best))}</p></section>`;
+}
 function weightAvg(from, to) { const v = Object.keys(weights).filter(d => d >= isoAgo(to) && d <= isoAgo(from)).map(d => +weights[d]).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
 function checkIn() {
   const T = t(), gk = +goal.k; if (!(gk > 0)) return {msg: T.noGoal};
@@ -752,7 +906,7 @@ function renderStats() {
   const T = t(), n = state.statN || 7, ds = [...Array(n)].map((_, i) => isoAgo(i)).filter(logged);
   const avg = i => ds.length ? r0(ds.reduce((a, d) => a + dayTot(d)[i], 0) / ds.length) : "–";
   let h = foodSeg("stats");
-  h += `<div class="streaks"><div><b>${streak(logged)}</b><span>${esc(T.streakLog)}</span></div><div><b>${streak(onTarget)}</b><span>${esc(T.streakNorm)}</span></div></div>`;
+  h += fireCard() + `<div class="streaks one"><div><b>${streak(onTarget)}</b><span>${esc(T.streakNorm)}</span></div></div>`;
   h += `<div class="seg" role="group"><button data-sn="7" aria-pressed="${n === 7}">${esc(T.days7)}</button><button data-sn="30" aria-pressed="${n === 30}">${esc(T.days30)}</button></div>`;
   h += `<div class="mebox schartbox">${barChart(n)}</div>`;
   h += `<div class="rstats sx"><div><span>${esc(T.avgK)}</span><b>${ds.length ? r0(ek(avg(0))) : "–"}</b></div><div><span>${esc(T.avgP)}</span><b>${avg(1)} ${esc(T.grams)}</b></div><div><span>${esc(T.daysLogged)}</span><b>${ds.length}/${n}</b></div></div>`;
@@ -807,6 +961,7 @@ function renderMe(focus) {
   h += `<section class="mebox"><h2>${esc(T.backupT)}</h2><p class="hint">${esc(T.backupD)}</p>
     <div class="row2"><button class="btn main" id="bkSave">${esc(T.bkSave)}</button><button class="btn" id="bkCode">${esc(T.bkCode)}</button><label class="btn" for="bkFile">${esc(T.bkLoad)}</label><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
     <div class="bkpaste"><textarea id="bkIn" rows="2" placeholder="${esc(T.bkPaste)}"></textarea><button class="btn" id="bkRestore">${esc(state.bkArm ? T.bkSure : T.bkRestore)}</button></div></section>`;
+  h += cloudBox();
   h += `<section class="mebox coach" id="coach"><h2>${esc(T.coachT)}</h2><p>${esc(T.coachIntro)}</p><ul class="tips">${T.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     <div class="row2">${links.length ? links.map(([n, u]) => `<a class="btn main" href="${esc(u)}" target="_blank" rel="noopener">${esc(T.wantProg)} · ${n[0].toUpperCase() + n.slice(1)}</a>`).join("") : `<p class="subtle">${esc(T.coachSoon)}</p>`}</div></section>`;
   h += `<p class="note2">${esc(T.storageNote)}</p>`;
@@ -1650,7 +1805,7 @@ function route() {
 }
 function routeNow(h, prev) {
   const home = (h === "" || h === "#");
-  const nav = /^#(day|stats|plan|shop|prep)$/.test(h) ? "day" : /^#(mine|dish-)/.test(h) ? "mine" : /^#me/.test(h) ? "me" : "r";
+  const nav = /^#(day|stats|plan|shop|prep)$/.test(h) ? "day" : /^#(mine|dish-)/.test(h) ? "mine" : /^#(me|admin)/.test(h) ? "me" : "r";
   chrome(nav);
   $("#tabs").hidden = !home; $("#searchBox").hidden = !home;
   if (/^#recipe-\d+$/.test(h)) renderRecipe(+h.slice(8));
@@ -1662,6 +1817,7 @@ function routeNow(h, prev) {
   else if (h === "#shop") renderShop();
   else if (h === "#me") renderMe();
   else if (h === "#me-coach") renderMe("coach");
+  else if (h === "#admin") renderAdmin();
   else if (h === "#mine") { draft = null; renderMine(); }
   else if (h === "#dish-new") { if (!draft || draft.id) draft = draft && !draft.id ? draft : {id: null, name: "", serv: 1, items: []}; renderBuilder(); }
   else if (/^#dish-\w+$/.test(h)) { const id = h.slice(6); const d = dishes.find(x => x.id === id); if (!d) { location.hash = "mine"; return; } if (!draft || draft.id !== id) draft = JSON.parse(JSON.stringify(d)); renderBuilder(); }
