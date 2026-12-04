@@ -427,7 +427,7 @@
     "cloudD": "Melde dich mit deiner E-Mail an – Tagebuch und Werte werden in der Cloud gespeichert, und der Autor der App (Coach) sieht sie, um dir zu helfen. Ohne Anmeldung bleibt alles nur auf diesem Gerät.",
     "cloudEmail": "E-Mail",
     "cloudSend": "Code anfordern",
-    "cloudSent": "Code an {e} gesendet. Schau auch im Spam nach.",
+    "cloudSent": "E-Mail an {e} gesendet. Tippe auf den Anmeldelink oder gib den Code ein, falls vorhanden. Schau auch im Spam nach.",
     "cloudCode": "Code aus der E-Mail",
     "cloudVerify": "Anmelden",
     "cloudIn": "Angemeldet als {e}",
@@ -456,7 +456,8 @@
     "agoH": "vor {n} Std.",
     "agoD": "vor {n} T.",
     "sexT": "Geschlecht",
-    "aimT": "Ziel"
+    "aimT": "Ziel",
+    "cloudBadLink": "Der Link ist abgelaufen oder wurde schon benutzt. Fordere eine neue E-Mail an"
   },
   "quick": ["Pasta", "Reis", "Hähnchen", "Quark", "Banane", "Schokolade"],
   "stop": ["mit", "und", "der", "die", "das", "ein", "eine", "im", "in"],

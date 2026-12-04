@@ -427,7 +427,7 @@
     "cloudD": "Sign in with your email — your diary and parameters will be saved in the cloud, and the app's author (coach) will see them to help you. Without signing in, everything stays on this device only.",
     "cloudEmail": "Email",
     "cloudSend": "Get a code",
-    "cloudSent": "Code sent to {e}. Check your spam folder too.",
+    "cloudSent": "Email sent to {e}. Tap the sign-in link in it, or enter the code if there is one. Check your spam folder too.",
     "cloudCode": "Code from the email",
     "cloudVerify": "Sign in",
     "cloudIn": "Signed in as {e}",
@@ -456,7 +456,8 @@
     "agoH": "{n} h ago",
     "agoD": "{n} d ago",
     "sexT": "Sex",
-    "aimT": "Goal"
+    "aimT": "Goal",
+    "cloudBadLink": "The link has expired or was already used. Request a new email"
   },
   "quick": ["pasta", "rice", "chicken", "cottage cheese", "banana", "chocolate"],
   "stop": ["with", "and", "the", "a", "of", "in"],

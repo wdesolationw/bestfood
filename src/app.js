@@ -783,7 +783,7 @@ async function cloudAct(fn) { if (cst.busy) return; cst.busy = true; cst.msg = "
 document.addEventListener("click", e => {
   const el = e.target; if (!CLOUD_ON || !el.closest) return;
   if (el.closest("#cSend")) { const em = ($("#cEmail").value || "").trim(); if (!/^\S+@\S+\.\S+$/.test(em)) { cst.msg = t().cloudEmail + "?"; cRedraw(); return; }
-    cloudAct(async () => { cst.email = em; await capi("/auth/v1/otp", {method: "POST", body: JSON.stringify({email: em, create_user: true})}, false); cst.step = "code"; }); }
+    cloudAct(async () => { cst.email = em; await capi("/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname), {method: "POST", body: JSON.stringify({email: em, create_user: true})}, false); cst.step = "code"; }); }
   else if (el.closest("#cVerify")) { const code = ($("#cCode").value || "").replace(/\D/g, ""); if (code.length < 6) { cst.msg = t().cloudBadCode; cRedraw(); return; }
     cloudAct(async () => { try { setSess(await capi("/auth/v1/verify", {method: "POST", body: JSON.stringify({type: "email", email: cst.email, token: code})}, false)); }
       catch (x) { if (x.status >= 400 && x.status < 500) x.status = 401; throw x; }
@@ -832,6 +832,16 @@ async function renderAdmin() {
   $("#app").innerHTML = head + (!rows ? `<p class="cmsg">${esc(T.cloudErr)}</p>` : rows.length && (cst.admin || others.length) ? `<p class="hint">${esc(T.adminCount.replace("{n}", rows.length))}</p><div class="ulist">${rows.map(memberCard).join("")}</div>` : `<p class="hint">${esc(cst.admin ? T.adminNone : T.adminNo)}</p>`);
 }
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#aRef")) renderAdmin(); });
+// The standard Supabase email holds a link instead of a code: it returns here with the session in the hash.
+if (CLOUD_ON && /^#(access_token|error)=|[#&](access_token|error_description)=/.test(location.hash)) {
+  const q = new URLSearchParams(location.hash.slice(1)); history.replaceState(null, "", location.pathname + "#me");
+  if (q.get("access_token")) {
+    const tok = {access_token: q.get("access_token"), refresh_token: q.get("refresh_token"), expires_in: +q.get("expires_in") || 3600};
+    fetch(CLOUD.url.replace(/\/+$/, "") + "/auth/v1/user", {headers: {apikey: CLOUD.key, Authorization: "Bearer " + tok.access_token}}).then(r => r.ok ? r.json() : Promise.reject(r))
+      .then(u => { setSess(Object.assign(tok, {user: u})); cst.step = "in"; cst.admin = null; cst.msg = ""; cRedraw(); toast(t().cloudIn.replace("{e}", u.email)); cloudPush(); cloudAdminCheck(); })
+      .catch(() => { cst.msg = t().cloudErr; cRedraw(); });
+  } else cst.msg = t().cloudBadLink;
+}
 if (CLOUD_ON && csess) { cloudSoon(); cloudAdminCheck(); }
 
 /* ---------- progress ---------- */

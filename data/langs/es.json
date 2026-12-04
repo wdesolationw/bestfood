@@ -432,7 +432,7 @@
     "cloudD": "Inicia sesión con tu correo: tu diario y tus parámetros se guardarán en la nube y el autor de la app (entrenador) los verá para ayudarte. Sin iniciar sesión, todo se queda solo en este dispositivo.",
     "cloudEmail": "Correo",
     "cloudSend": "Recibir código",
-    "cloudSent": "Código enviado a {e}. Revisa también el spam.",
+    "cloudSent": "Correo enviado a {e}. Pulsa el enlace de acceso o introduce el código si lo hay. Revisa también el spam.",
     "cloudCode": "Código del correo",
     "cloudVerify": "Entrar",
     "cloudIn": "Has entrado como {e}",
@@ -461,7 +461,8 @@
     "agoH": "hace {n} h",
     "agoD": "hace {n} d",
     "sexT": "Sexo",
-    "aimT": "Objetivo"
+    "aimT": "Objetivo",
+    "cloudBadLink": "El enlace ha caducado o ya se usó. Pide un correo nuevo"
   },
   "quick": ["pasta", "arroz", "pollo", "requesón", "plátano", "chocolate"],
   "stop": ["con", "y", "de", "el", "la", "en", "un", "una"],
