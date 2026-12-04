@@ -438,6 +438,7 @@
     "cloudDelSure": "Delete for sure? Tap again",
     "cloudDeleted": "Data deleted from the cloud",
     "cloudErr": "That didn't work. Check your connection and try again",
+    "cloudLimit": "Can't send an email right now: too many were sent recently. Try again in an hour. If an email with a link already arrived, just tap the link",
     "cloudBadCode": "Wrong or expired code",
     "cloudOff": "The cloud isn't set up yet",
     "adminT": "Users",

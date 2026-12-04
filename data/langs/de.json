@@ -438,6 +438,7 @@
     "cloudDelSure": "Wirklich löschen? Nochmal tippen",
     "cloudDeleted": "Daten aus der Cloud gelöscht",
     "cloudErr": "Hat nicht geklappt. Prüf die Verbindung und versuch es erneut",
+    "cloudLimit": "Gerade kann keine E-Mail gesendet werden: zu viele in letzter Zeit. Versuch es in einer Stunde erneut. Ist schon eine E-Mail mit Link da, tipp einfach auf den Link",
     "cloudBadCode": "Falscher oder abgelaufener Code",
     "cloudOff": "Die Cloud ist noch nicht eingerichtet",
     "adminT": "Nutzer",

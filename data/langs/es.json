@@ -443,6 +443,7 @@
     "cloudDelSure": "¿Seguro? Pulsa otra vez",
     "cloudDeleted": "Datos borrados de la nube",
     "cloudErr": "No ha funcionado. Revisa la conexión e inténtalo de nuevo",
+    "cloudLimit": "Ahora no se puede enviar el correo: se han enviado demasiados. Inténtalo dentro de una hora. Si ya te llegó un correo con enlace, solo pulsa el enlace",
     "cloudBadCode": "Código incorrecto o caducado",
     "cloudOff": "La nube aún no está configurada",
     "adminT": "Usuarios",

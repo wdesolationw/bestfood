@@ -779,7 +779,7 @@ function cloudBox() {
   return `<section class="mebox" id="cloud"><h2>${esc(T.cloudT)}</h2><p class="hint">${esc(T.cloudD)}</p>${b}${cst.msg ? `<p class="cmsg">${esc(cst.msg)}</p>` : ""}</section>`;
 }
 const cRedraw = () => { const el = $("#cloud"); if (el) el.outerHTML = cloudBox(); };
-async function cloudAct(fn) { if (cst.busy) return; cst.busy = true; cst.msg = ""; try { await fn(); } catch (e) { cst.msg = e.status === 401 || e.status === 403 ? t().cloudBadCode : t().cloudErr; } cst.busy = false; cRedraw(); }
+async function cloudAct(fn) { if (cst.busy) return; cst.busy = true; cst.msg = ""; try { await fn(); } catch (e) { cst.msg = e.status === 429 ? t().cloudLimit : e.status === 401 || e.status === 403 ? t().cloudBadCode : t().cloudErr; } cst.busy = false; cRedraw(); }
 document.addEventListener("click", e => {
   const el = e.target; if (!CLOUD_ON || !el.closest) return;
   if (el.closest("#cSend")) { const em = ($("#cEmail").value || "").trim(); if (!/^\S+@\S+\.\S+$/.test(em)) { cst.msg = t().cloudEmail + "?"; cRedraw(); return; }
