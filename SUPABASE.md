@@ -35,6 +35,10 @@ create policy "see own admin row" on public.admins for select
   using (email = auth.jwt() ->> 'email');
 
 insert into public.admins (email) values ('ТВОЯ@ПОЧТА');
+
+-- доступ к таблицам для вошедших пользователей (в новых проектах он не выдаётся сам)
+grant select, insert, update, delete on public.members to authenticated;
+grant select on public.admins to authenticated;
 ```
 
 Чтобы добавить ещё одного админа, выполни `insert into public.admins (email) values ('другая@почта');`.
